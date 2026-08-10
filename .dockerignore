@@ -9,10 +9,7 @@ node_modules
 *.pem
 README.md
 deploy.sh
-validate_spots.js
-validate_spots_v2.js
-validate_spots_v3.js
-apply_corrections.js
-corrections.json
+# 开发/校验脚本不进镜像（已在 scripts/ 下）
+scripts/
 validation_report.json
 validation_log*.txt

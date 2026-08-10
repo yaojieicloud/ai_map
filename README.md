@@ -28,34 +28,61 @@
 
 1. **零依赖、单文件可部署**：后端只用 Node 原生 `http` 模块，数据层用 Node 内置 `node:sqlite`。**无需 `npm install`、无 lockfile、无构建步骤**，镜像极小，部署极简。
 2. **数据从数据库驱动，而非前端硬编码**：原始原型把 108 个点写死在 `index.html` 里。改为 SQLite 后，搜索 / 筛选 / 收藏 / 打卡都可服务端完成，未来扩展（增删点、更多字段）不碰前端。
-3. **公开仓库但源码零密钥**：仓库是 **public**。三个高德 Key 一律环境变量注入，`index.html` 用占位符 `__AMAP_JS_KEY__` / `__AMAP_JS_SECURITY__`，由 `server.js` 在**响应 HTML 时**替换 → 磁盘上的源文件永远不含明文 Key。
+3. **公开仓库但源码零密钥**：仓库是 **public**。三个高德 Key 一律环境变量注入，`public/index.html` 用占位符 `__AMAP_JS_KEY__` / `__AMAP_JS_SECURITY__`，由 `src/server.js` 在**响应 HTML 时**替换 → 磁盘上的源文件永远不含明文 Key。
 4. **写接口轻量鉴权**：收藏 / 打卡属个人数据，用一个 `AUTH_TOKEN` 口令（`X-Auth-Token` 请求头）保护。采用**等长比较**降低时序侧信道风险，足够个人项目，不引入完整账号体系。
-5. **数据库持久化与代码分离**：SQLite 文件挂在 Docker 卷上，收藏 / 打卡记录不随容器重建丢失；种子数据 `seed/spots.json` 进仓库，数据库文件不进仓库。
+5. **数据库持久化与代码分离**：SQLite 文件挂在 Docker 卷上，收藏 / 打卡记录不随容器重建丢失；种子数据 `src/seed/spots.json` 进仓库，数据库文件不进仓库。
 
 ---
 
 ## 三、技术栈与架构
 
 ```
-浏览器 (index.html, 原生 JS)
+浏览器 (public/index.html, 原生 JS)
    │  fetch /api/spots …             ┌─────────────────────────────┐
-   ▼                                 │  server.js (Node http)      │
+   ▼                                 │  src/server.js (Node http)  │
 高德 JS API 2.0  ── 底图/路线 ───────▶│  · 静态资源 + 占位符注入      │
-                                      │  · /api/* 路由 + 鉴权        │──▶ db.js (node:sqlite)
+                                      │  · /api/* 路由 + 鉴权        │──▶ src/db.js (node:sqlite)
 curl /api/driving ──▶ 高德 Web 服务   │  · /api/driving 代理          │      spots / visits 表
 (驾车路线, strategy=7)                └─────────────────────────────┘      data/spots.db (卷)
 ```
 
 | 组件 | 文件 | 职责 |
 |---|---|---|
-| 前端 | `index.html` | 单文件；AMapLoader 异步加载高德；运行时从 `/api/spots` 拉数据；搜索 / 收藏 / 打卡弹窗 |
-| 服务入口 | `server.js` | 静态服务 + HTML 占位符注入 + `/api/*` 路由 + 写接口鉴权 + 驾车代理 |
-| 数据层 | `db.js` | `node:sqlite` 封装；建表、种子导入、搜索筛选、收藏、打卡、统计、限行区读写 |
-| 限行区拉取 | `zone_seed.js` / `seed_zones.js` | 服务端调高德行政区 API 拉真实边界写入 `ban_zones`；服务启动自动补种，亦可 `node seed_zones.js` 手动覆盖 |
-| 种子数据 | `seed/spots.json` | 108 条去处（name/lat/lng/province/category/description/addr/verified） |
+| 前端 | `public/index.html` | 单文件；AMapLoader 异步加载高德；运行时从 `/api/spots` 拉数据；搜索 / 收藏 / 打卡弹窗 |
+| 服务入口 | `src/server.js` | 静态服务 + HTML 占位符注入 + `/api/*` 路由 + 写接口鉴权 + 驾车代理 |
+| 数据层 | `src/db.js` | `node:sqlite` 封装；建表、种子导入、搜索筛选、收藏、打卡、统计、限行区读写 |
+| 限行区拉取 | `src/zone_seed.js` / `src/seed_zones.js` | 服务端调高德行政区 API 拉真实边界写入 `ban_zones`；服务启动自动补种，亦可 `node src/seed_zones.js` 手动覆盖 |
+| 种子数据 | `src/seed/spots.json` | 108 条去处（name/lat/lng/province/category/description/addr/verified） |
 | 容器 | `Dockerfile` / `docker-compose.yml` / `.dockerignore` | `node:24-alpine`，挂 `moto-data` 卷 |
 | 凭据模板 | `.env.example` | 4 个环境变量模板（不提交真实值） |
-| 校验工具 | `validate_spots_v3.js` / `apply_corrections.js` / `corrections.json` | 高德 POI 批量校验坐标 |
+| 校验工具 | `scripts/validate_spots_v3.js` / `scripts/apply_corrections.js` / `scripts/corrections.json` | 高德 POI 批量校验坐标（开发期，不进镜像） |
+
+### 目录结构
+
+```
+ai_map/
+├── src/                  # 服务端运行时代码（进镜像）
+│   ├── server.js         # 入口：静态服务 + API 路由 + 鉴权 + 驾车代理
+│   ├── db.js             # node:sqlite 数据层
+│   ├── zone_seed.js      # 高德行政区边界拉取（自动补种逻辑）
+│   ├── seed_zones.js     # 手动触发补种的 CLI 壳
+│   └── seed/spots.json   # 108 条去处种子数据
+├── public/               # 前端静态资源（静态根，进镜像）
+│   └── index.html        # 地图单页
+├── scripts/              # 开发期校验工具（不进镜像）
+│   ├── validate_spots_v3.js
+│   ├── apply_corrections.js
+│   └── corrections.json
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
+├── .env.example
+├── .gitignore
+├── README.md
+└── deploy.sh
+```
+
+> 数据库文件落在 `data/`（项目根，镜像内即 `/app/data`），由 `moto-data` 卷持久化；`src/` 与 `public/` 在构建时烤入镜像，`scripts/` 等不进镜像。
 
 ### 数据模型
 
@@ -110,7 +137,7 @@ cp .env.example .env
 
 ## 五、本地开发（Docker，与线上同一套流程）
 
-> 自 2026-08-11 起，本地开发 / 调试**统一用 Docker 容器**，不再直接 `node server.js`。
+> 自 2026-08-11 起，本地开发 / 调试**统一用 Docker 容器**，不再直接 `node src/server.js`。
 > 本地与 ECS 部署命令完全一致，仅 `.env` 来源不同。
 
 ```bash
@@ -133,9 +160,9 @@ docker compose down -v           # 停止并删除卷（清空数据库，回到
 ```
 
 **关键约定（务必记住）**：
-- **代码在镜像构建时烤入容器**，改完 `server.js` / `index.html` / `db.js` 等后，**必须重新 `docker compose up -d --build`** 才能生效；只改文件不重建不会更新运行中的容器。
-- 限行区边界在首次启动（或 `ban_zones` 为空）时由 `server.js` 自动从高德拉取并写入 `moto-data` 卷；需要强制刷新边界时：
-  `docker compose exec -T moto node seed_zones.js`
+- **代码在镜像构建时烤入容器**，改完 `src/server.js` / `public/index.html` / `src/db.js` 等后，**必须重新 `docker compose up -d --build`** 才能生效；只改文件不重建不会更新运行中的容器。
+- 限行区边界在首次启动（或 `ban_zones` 为空）时由 `src/server.js` 自动从高德拉取并写入 `moto-data` 卷；需要强制刷新边界时：
+  `docker compose exec -T moto node src/seed_zones.js`
 - 数据库挂在 `moto-data` 命名卷，与代码分离，重启 / 重建镜像都不丢数据。
 
 **注意**：必须走 `http://localhost`，`file://` 打开会触发高德安全源限制导致底图失败。
@@ -146,13 +173,12 @@ docker compose down -v           # 停止并删除卷（清空数据库，回到
 ## 六、容器部署（ECS 与生产）
 
 与「五、本地开发」完全相同的 Docker 流程，仅 `.env` 在服务器常驻（权限 600，**不随代码覆盖**）。
-远端目录 `/opt/moto-map/`，推送清单含 `db.js` 与 `seed/`：
+远端目录 `/opt/moto-map/`，推送 `src/`、`public/` 与根配置文件：
 
 ```bash
 # 1. 推送代码（保留远端 .env，勿覆盖）
-scp -P 2222 -i <pem> index.html server.js db.js Dockerfile docker-compose.yml \
+scp -P 2222 -i <pem> -r src public Dockerfile docker-compose.yml \
     .dockerignore .env.example deploy.sh README.md root@localhost:/opt/moto-map/
-scp -P 2222 -i <pem> -r seed root@localhost:/opt/moto-map/
 
 # 2. 远端构建启动
 ssh -p 2222 -i <pem> root@localhost 'cd /opt/moto-map && docker compose up -d --build'
@@ -160,18 +186,19 @@ ssh -p 2222 -i <pem> root@localhost 'cd /opt/moto-map && docker compose up -d --
 
 部署验证：
 - `curl 127.0.0.1:9000/api/stats` → `{"total":108,...}`
-- `/db.js` `/seed/` `/data/` `/.env` 必须返回 **403**（敏感路径已拦截）
+- `curl 127.0.0.1:9000/api/zones` → 8 个限行区（含真实边界 polygon）
+- 服务端源码（如 `src/server.js`、`src/db.js`）**不对外暴露**（请求返回 404，因静态根仅为 `public/`）；路径穿越被拦截（返回 403）
 
 ---
 
 ## 七、数据校验工具
 
 ```bash
-AMAP_WEB_KEY=xxx node validate_spots_v3.js   # 高德 POI 校验 108 个去处
-node apply_corrections.js                     # 把 corrections.json 回写进源数据
+AMAP_WEB_KEY=xxx node scripts/validate_spots_v3.js   # 高德 POI 校验 108 个去处
+node scripts/apply_corrections.js                     # 把 scripts/corrections.json 回写进源数据
 ```
 
-`corrections.json`：107 条 verified（已校正为官方坐标）+ 1 条 keep_original（张家港·香山）。
+`scripts/corrections.json`：107 条 verified（已校正为官方坐标）+ 1 条 keep_original（张家港·香山）。
 
 ---
 

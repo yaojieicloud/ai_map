@@ -1,13 +1,12 @@
 const fs = require('fs');
 const https = require('https');
-// 高德 Web 服务 Key 从环境变量读取：AMAP_WEB_KEY=xxx node validate_spots_v3.js
+const path = require('path');
+// 高德 Web 服务 Key 从环境变量读取：AMAP_WEB_KEY=xxx node scripts/validate_spots_v3.js
+// 数据源已从 index.html 迁移到 src/seed/spots.json，字段名 n→name, p→province
 const KEY = process.env.AMAP_WEB_KEY || '';
 if (!KEY) { console.error('缺少环境变量 AMAP_WEB_KEY'); process.exit(1); }
-const HTML = 'index.html';
-
-const html = fs.readFileSync(HTML, 'utf8');
-const code = html.match(/const SPOTS = (\[[\s\S]*?\n\];)/)[1];
-const SPOTS = (new Function('var SPOTS = ' + code + '; return SPOTS;'))();
+const SEED = path.join(__dirname, '..', 'src', 'seed', 'spots.json');
+const SPOTS = JSON.parse(fs.readFileSync(SEED, 'utf8'));
 const corr = require('./corrections.json');
 
 function get(url){return new Promise((res,rej)=>{https.get(url,r=>{let d='';r.on('data',c=>d+=c);r.on('end',()=>{try{res(JSON.parse(d))}catch(e){rej(e)}})}).on('error',rej)})}
@@ -24,14 +23,14 @@ async function searchCity(keys,city){
 (async()=>{
   const targets = corr.items.filter(x=>x.status==='province_mismatch');
   for(const t of targets){
-    const s = SPOTS.find(x=>x.n===t.name);
+    const s = SPOTS.find(x=>x.name===t.name);
     const parts=t.name.split('·'); const place=parts[parts.length-1]; const prefix=parts.length>1?parts[0]:'';
     let pois=[];
     if(prefix && prefix!=='太浦河') pois=await searchCity(place, prefix);
     if(!pois.length) pois=await searchCity(t.name.replace('·',''), prefix);
     // 在结果里优先选本省的
-    let best = pois.find(p=>provOf(p)===s.p && p.type && POS.some(k=>p.type.includes(k)))
-            || pois.find(p=>provOf(p)===s.p)
+    let best = pois.find(p=>provOf(p)===s.province && p.type && POS.some(k=>p.type.includes(k)))
+            || pois.find(p=>provOf(p)===s.province)
             || pois.find(p=>(p.cityname||'').includes(prefix)||(p.adname||'').includes(prefix));
     if(best){
       const ll=(best.location||'').split(','); const lng=+ll[0], lat=+ll[1];
@@ -50,5 +49,5 @@ async function searchCity(keys,city){
   const ko=corr.items.filter(x=>x.status==='keep_original').length;
   const nf=corr.items.filter(x=>x.status==='notfound').length;
   console.log('\n最终: 校验通过='+v+' 保留原坐标='+ko+' 未找到='+nf);
-  fs.writeFileSync('corrections.json', JSON.stringify(corr,null,2));
+  fs.writeFileSync(path.join(__dirname, 'corrections.json'), JSON.stringify(corr,null,2));
 })();

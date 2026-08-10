@@ -12,7 +12,8 @@ const fs = require('fs');
 const path = require('path');
 const { DatabaseSync } = require('node:sqlite');
 
-const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'spots.db');
+// 数据库落在项目根 data/（镜像内即 /app/data），与 src/ 分离，便于挂卷持久化、保留历史数据
+const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'spots.db');
 const SEED_PATH = path.join(__dirname, 'seed', 'spots.json');
 
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });

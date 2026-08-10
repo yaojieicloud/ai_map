@@ -5,10 +5,10 @@ FROM node:24-alpine
 
 WORKDIR /app
 
-# 服务入口 + 数据层 + 种子 + 地图页面。凭据一律运行时注入，不进镜像层。
+# 服务代码在 src/，前端静态资源在 public/，凭据运行时注入，均不进镜像层。
 # data/ 在运行时由数据库自动创建并挂 volume 持久化（见 docker-compose.yml）。
-COPY server.js db.js index.html zone_seed.js seed_zones.js ./
-COPY seed ./seed
+COPY src/ ./src/
+COPY public/ ./public/
 
 # node:alpine 默认以 node 用户(uid 1000)运行，无法在 /app 下建 data/ 或写挂载卷。
 # 本项目为单容器个人应用，按 ECS root 运维约定以 root 运行，避免卷权限问题。
@@ -23,4 +23,4 @@ ENV PORT=9000
 #   docker run -d -p 9000:9000 -v moto-data:/app/data \
 #     -e AMAP_WEB_KEY=xxx -e AMAP_JS_KEY=yyy -e AMAP_JS_SECURITY=zzz -e AUTH_TOKEN=zzz \
 #     motorcycle-map:latest
-CMD ["node", "server.js"]
+CMD ["node", "src/server.js"]

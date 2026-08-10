@@ -1,3 +1,7 @@
+// ⚠️ 已废弃（2026-08-11 重构后）
+// 数据源已从 index.html 中的 const SPOTS 迁移到 src/seed/spots.json，
+// SPOTS 不再写进前端 HTML。此脚本保留作历史参考，运行无意义。
+// 若需要把 corrections.json 的校正坐标回写，应改为更新 src/seed/spots.json。
 const fs = require('fs');
 const HTML = 'index.html';
 let html = fs.readFileSync(HTML, 'utf8');

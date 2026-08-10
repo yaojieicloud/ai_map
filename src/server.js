@@ -2,7 +2,7 @@
  * 服务端：静态文件 + 高德驾车路线代理 + 去处数据 REST API
  *
  * 全部凭据均从环境变量读取，源码不含任何明文 Key。
- * 本地开发：复制 .env.example 为 .env 填入真实值，再 node server.js
+ * 本地开发：复制 .env.example 为 .env 填入真实值，再 `docker compose up -d --build`
  * 容器部署：docker compose 会自动读取同目录 .env
  *
  * 必需环境变量：
@@ -25,10 +25,12 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-// 无 .env 支持库依赖，手动解析同目录 .env（仅在未由外部注入时生效）
+// 无 .env 支持库依赖，手动解析项目根目录 .env（仅在未由外部注入时生效）
+// server.js 位于 src/，.env 在项目根（src 的上级目录）
 (function loadDotEnv() {
-  const envPath = path.join(__dirname, '.env');
-  if (!fs.existsSync(envPath)) return;
+  const envPath = [path.join(__dirname, '..', '.env'), path.join(__dirname, '.env')]
+    .find(p => fs.existsSync(p));
+  if (!envPath) return;
   fs.readFileSync(envPath, 'utf8').split(/\r?\n/).forEach(line => {
     const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
     if (!m) return;
@@ -40,7 +42,7 @@ const path = require('path');
 
 const PORT = process.env.PORT || 9000;
 const HOST = process.env.HOST || '0.0.0.0';
-const DIR = __dirname;
+const PUBLIC_DIR = path.join(__dirname, '..', 'public');  // 前端静态资源目录（index.html 等）
 const AMAP_KEY = process.env.AMAP_WEB_KEY || '';
 const AMAP_JS_KEY = process.env.AMAP_JS_KEY || '';
 const AMAP_JS_SECURITY = process.env.AMAP_JS_SECURITY || '';
@@ -229,11 +231,11 @@ const server = http.createServer((req, res) => {
 
   let p = decodeURIComponent(u.pathname);
   if (p === '/' || p === '/index.html' || p === '/index') p = '/index.html';
-  const fp = path.join(DIR, p);
-  if (!fp.startsWith(DIR)) { res.writeHead(403); return res.end('forbidden'); }
+  const fp = path.join(PUBLIC_DIR, p);
+  if (!fp.startsWith(PUBLIC_DIR)) { res.writeHead(403); return res.end('forbidden'); }
 
   // 阻断对敏感目录/文件的 HTTP 访问：数据库、种子、服务端脚本源码（均不含密钥，但无需对外暴露）
-  const rel = fp.slice(DIR.length + 1).replace(/\\/g, '/');
+  const rel = fp.slice(PUBLIC_DIR.length + 1).replace(/\\/g, '/');
   const blocked = /^(data|seed)\//.test(rel) ||
                   /\.db(-wal|-shm)?$/.test(rel) ||
                   /^(db|db\.js|zone_seed\.js|seed_zones\.js|server\.js|\.env)$/.test(rel);
