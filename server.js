@@ -232,11 +232,11 @@ const server = http.createServer((req, res) => {
   const fp = path.join(DIR, p);
   if (!fp.startsWith(DIR)) { res.writeHead(403); return res.end('forbidden'); }
 
-  // 阻断对敏感目录/文件的 HTTP 访问：数据库、种子、数据访问层源码
+  // 阻断对敏感目录/文件的 HTTP 访问：数据库、种子、服务端脚本源码（均不含密钥，但无需对外暴露）
   const rel = fp.slice(DIR.length + 1).replace(/\\/g, '/');
   const blocked = /^(data|seed)\//.test(rel) ||
                   /\.db(-wal|-shm)?$/.test(rel) ||
-                  /^(db|db\.js|\.env)$/.test(rel);
+                  /^(db|db\.js|zone_seed\.js|seed_zones\.js|server\.js|\.env)$/.test(rel);
   if (blocked) { res.writeHead(403); return res.end('forbidden'); }
 
   fs.readFile(fp, (err, data) => {
