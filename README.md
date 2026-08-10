@@ -108,25 +108,45 @@ cp .env.example .env
 
 ---
 
-## 五、本地开发
+## 五、本地开发（Docker，与线上同一套流程）
+
+> 自 2026-08-11 起，本地开发 / 调试**统一用 Docker 容器**，不再直接 `node server.js`。
+> 本地与 ECS 部署命令完全一致，仅 `.env` 来源不同。
 
 ```bash
 cd C:/Users/Yaojie/Documents/GitHub/ai_map
-cp .env.example .env          # 填入 4 个变量
-# Node 22 需实验标志；Node 24+ 免标志
-node --experimental-sqlite server.js
+cp .env.example .env          # 首次，填入 4 个变量（AMAP_WEB_KEY / AMAP_JS_KEY / AMAP_JS_SECURITY / AUTH_TOKEN）
+
+docker compose up -d --build  # 构建镜像并启动，映射 0.0.0.0:9000->9000
 ```
 
 打开 <http://localhost:9000/>
+
+常用操作：
+
+```bash
+docker compose ps                 # 查看容器状态（容器名 moto）
+docker compose logs -f moto       # 实时看日志（启动时的种子导入 / 限行区补种都在这里）
+docker compose restart moto       # 改了 .env 后重启生效
+docker compose down               # 停止（保留 moto-data 卷，收藏/打卡不丢）
+docker compose down -v           # 停止并删除卷（清空数据库，回到初始状态）
+```
+
+**关键约定（务必记住）**：
+- **代码在镜像构建时烤入容器**，改完 `server.js` / `index.html` / `db.js` 等后，**必须重新 `docker compose up -d --build`** 才能生效；只改文件不重建不会更新运行中的容器。
+- 限行区边界在首次启动（或 `ban_zones` 为空）时由 `server.js` 自动从高德拉取并写入 `moto-data` 卷；需要强制刷新边界时：
+  `docker compose exec -T moto node seed_zones.js`
+- 数据库挂在 `moto-data` 命名卷，与代码分离，重启 / 重建镜像都不丢数据。
 
 **注意**：必须走 `http://localhost`，`file://` 打开会触发高德安全源限制导致底图失败。
 前端「写入口令」框填 `.env` 中的 `AUTH_TOKEN` 即可使用收藏 / 打卡（浏览器 localStorage 本地保存，不上传）。
 
 ---
 
-## 六、容器部署（ECS）
+## 六、容器部署（ECS 与生产）
 
-远端目录 `/opt/moto-map/`，`.env` 常驻服务器（权限 600，**不随代码覆盖**）。推送清单含 `db.js` 与 `seed/`：
+与「五、本地开发」完全相同的 Docker 流程，仅 `.env` 在服务器常驻（权限 600，**不随代码覆盖**）。
+远端目录 `/opt/moto-map/`，推送清单含 `db.js` 与 `seed/`：
 
 ```bash
 # 1. 推送代码（保留远端 .env，勿覆盖）
