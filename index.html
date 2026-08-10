@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>西岑 250km 摩托车可骑地图 · 高德版</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#161d26; --panel2:#1d2630; --line:#2a3542;
+    --txt:#e6edf3; --txt2:#9fb0c0; --accent:#36c5f0; --ban:#e5484d; --ok:#3fb950;
+    --c-lake:#3b9eff; --c-river:#22d3ee; --c-town:#b889f0; --c-mtn:#5fd38a; --c-other:#f0a45f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt)}
+  #map{position:absolute;inset:0}
+  #side{position:absolute;top:0;right:0;width:360px;max-width:88vw;height:100%;background:var(--panel);
+        border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:1000;
+        box-shadow:-8px 0 24px rgba(0,0,0,.35)}
+  #side h1{font-size:15px;margin:0;padding:14px 16px 10px;border-bottom:1px solid var(--line);font-weight:600}
+  #side h1 small{display:block;color:var(--txt2);font-weight:400;font-size:11px;margin-top:4px;line-height:1.5}
+  .sec{padding:12px 16px;border-bottom:1px solid var(--line)}
+  .sec-title{font-size:12px;color:var(--txt2);margin:0 0 8px;font-weight:600;letter-spacing:.3px}
+  #donutWrap{display:flex;align-items:center;gap:14px}
+  #donut{flex:0 0 96px}
+  .legend{font-size:12px;line-height:1.9}
+  .legend span.k{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+  .filters{display:flex;flex-wrap:wrap;gap:6px}
+  .filters button{background:var(--panel2);color:var(--txt2);border:1px solid var(--line);
+        border-radius:14px;padding:4px 11px;font-size:12px;cursor:pointer;transition:.15s}
+  .filters button:hover{color:var(--txt)}
+  .filters button.active{background:var(--accent);color:#04121a;border-color:var(--accent);font-weight:600}
+  #listSec{flex:1;overflow:hidden;display:flex;flex-direction:column;padding:0}
+  #listHead{padding:10px 16px 6px;color:var(--txt2);font-size:12px;display:flex;justify-content:space-between}
+  #list{overflow-y:auto;padding:0 8px 14px;flex:1}
+  .item{display:flex;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;align-items:flex-start}
+  .item:hover{background:var(--panel2)}
+  .dot{flex:0 0 10px;width:10px;height:10px;border-radius:50%;margin-top:5px}
+  .item .nm{font-size:13px;font-weight:600}
+  .item .meta{font-size:11px;color:var(--txt2);margin-top:2px}
+  .item .ds{font-size:11.5px;color:var(--txt2);margin-top:3px;line-height:1.45}
+  .badge{font-size:10px;padding:1px 6px;border-radius:8px;background:var(--panel2);border:1px solid var(--line);color:var(--txt2);margin-left:6px}
+  #banner{position:absolute;top:12px;left:54px;z-index:1000;max-width:calc(100% - 430px);
+        background:rgba(22,29,38,.92);border:1px solid var(--line);border-left:3px solid var(--ban);
+        border-radius:8px;padding:9px 14px;font-size:12px;color:var(--txt2);line-height:1.55;backdrop-filter:blur(4px)}
+  #banner b{color:var(--ban)}
+  #trafficBtn{position:absolute;left:10px;bottom:18px;z-index:1000;background:rgba(22,29,38,.92);
+        border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 12px;font-size:12px;cursor:pointer}
+  #trafficBtn.on{background:var(--accent);color:#04121a;font-weight:600}
+  .amap-info-content{background:var(--panel)!important;color:var(--txt)!important;border:1px solid var(--line)!important;
+        border-radius:8px!important;padding:10px 12px!important;box-shadow:none!important;font-size:12px}
+  .amap-info-sharp{display:none!important}
+  .amap-info-close{color:var(--txt2)!important;top:4px!important;right:4px!important}
+  .pop h3{margin:0 0 6px;font-size:14px}
+  .pop .row{font-size:12px;color:var(--txt2);margin:2px 0}
+  .pop .tag{display:inline-block;font-size:10px;padding:1px 7px;border-radius:8px;margin:4px 4px 0 0;border:1px solid var(--line);color:var(--txt)}
+  .pop .desc{font-size:12.5px;margin-top:7px;line-height:1.5;color:var(--txt)}
+  .pop .ok{color:var(--ok);font-weight:600}
+  .pop .ban{color:var(--ban);font-weight:600}
+  .pop .navbtn{display:inline-block;margin-top:8px;background:var(--accent);color:#04121a;
+        padding:5px 11px;border-radius:6px;font-weight:600;text-decoration:none;font-size:12px}
+  .pop .navbtn:hover{opacity:.9}
+  .pop .navbtn.alt{background:#5fd38a;color:#04121a}
+  #sideToggle{position:absolute;top:10px;right:10px;z-index:1001;background:var(--panel);color:var(--txt);
+        border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;display:none}
+  #mapErr{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:30px;
+        background:#0f1419;color:var(--txt);z-index:5;text-align:left}
+  #mapErr .box{max-width:520px;border:1px solid var(--ban);border-radius:10px;padding:18px 20px;background:#161d26}
+  #mapErr h2{margin:0 0 10px;font-size:15px;color:var(--ban)}
+  #mapErr p{font-size:13px;line-height:1.7;margin:6px 0;color:var(--txt2)}
+  #mapErr code{background:#0f1419;padding:1px 6px;border-radius:4px;color:var(--accent)}
+  #mapErr b{color:var(--txt)}
+  @media(max-width:720px){#side{width:100%;height:55%}#banner{max-width:calc(100% - 20px)}}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="mapErr"><div class="box">
+  <h2>高德地图底图加载失败</h2>
+  <p id="mapErrMsg" style="color:#ff6b6b;font-weight:600;margin:0 0 10px"></p>
+  <p>侧栏的 <b>108 个去处清单与省份统计照常可用</b>，只是大图区域无法显示。常见原因与排查：</p>
+  <p>1. <b>Key / 安全密钥填反或错误</b>：检查源码第 102 行 <code>securityJsCode</code> 与第 105 行 <code>key=</code> 是否与你高德控制台一致（两者都是 32 位，容易颠倒）。</p>
+  <p>2. <b>域名白名单</b>：去高德控制台给该 Key 的「授权域名」加一条 <code>localhost</code>（或 <code>127.0.0.1</code>）。</p>
+  <p>3. <b>网络拦截</b>：确认能访问 <code>webapi.amap.com</code>（公司网/防火墙可能拦截）。</p>
+  <p>4. 打开浏览器「开发者工具 → Console」把红色报错发我，即可精确定位。</p>
+</div></div>
+<div id="banner">
+  <b style="color:#e5484d">实心红＝限外牌摩托</b>（你这种车绝不可进，上海全域陆地已标）；
+  <b style="color:#ff8787">半透明红＋红虚线＝限摩托</b>（城区普遍禁/限摩，需绕行，长三角主要城市已标）。
+  圆心 <b>西岑</b>，红/橙/黄/绿/蓝圈为 50/100/150/200/250&nbsp;km；绿色虚线为合法出沪路线（沿 G318）。底图：高德地图。
+</div>
+<button id="trafficBtn">实时路况：关</button>
+<button id="sideToggle">清单</button>
+<div id="side">
+  <h1>西岑 250km 摩托车可骑地图 · 高德
+    <small>外牌禁行区已排除 · 点击地图点位或路线查看详情 · 侧栏可筛选</small>
+  </h1>
+  <div class="sec">
+    <p class="sec-title">可骑省份占比（共 <span id="total">0</span> 个去处）</p>
+    <div id="donutWrap">
+      <svg id="donut" viewBox="0 0 100 100"></svg>
+      <div class="legend" id="legend"></div>
+    </div>
+  </div>
+  <div class="sec">
+    <p class="sec-title">类型筛选</p>
+    <div class="filters" id="filters">
+      <button data-cat="all" class="active">全部</button>
+      <button data-cat="湖">沿湖</button>
+      <button data-cat="江·河">沿江/河</button>
+      <button data-cat="古镇">古镇水乡</button>
+      <button data-cat="山·溪">山/溪</button>
+      <button data-cat="其他">其他</button>
+    </div>
+  </div>
+  <div id="listSec">
+    <div id="listHead"><span>按距离由近到远</span><span id="cnt"></span></div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<!-- 高德安全密钥（securityJsCode）：必须在加载地图脚本之前设置
+     占位符由 server.js 在响应时用环境变量 AMAP_JS_SECURITY 注入，源码不含明文密钥 -->
+<script type="text/javascript">
+  window._AMapSecurityConfig = { securityJsCode: '__AMAP_JS_SECURITY__' };
+</script>
+<!-- 高德 JS API 2.0（官方推荐 loader 异步加载方式） -->
+<script type="text/javascript" src="https://webapi.amap.com/loader.js"></script>
+<script>
+/* ============ 数据：108个可骑好去处（坐标近似，规划用） ============ */
+/* c 类型: 湖 / 江·河 / 古镇 / 山·溪 / 其他 ; p 省份 ; 坐标 lat,lng */
+const SPOTS = [
+  {n:'苏州·东山',lat:31.08395,lng:120.38886,p:'江苏',c:'湖',d:'太湖东岸渔港半岛，环湖公路溜车极佳',addr:'吴中区',v:1},
+  {n:'苏州·西山(金庭)',lat:31.12072,lng:120.28573,p:'江苏',c:'湖',d:'太湖最大岛，林屋洞与缥缈峰环线',addr:'金庭镇林屋路158号',v:1},
+  {n:'苏州·光福',lat:31.28681,lng:120.36827,p:'江苏',c:'湖',d:'太湖渔港+香雪海，湖山小道',addr:'倪巷村福湖路',v:1},
+  {n:'无锡·马山',lat:31.46314,lng:120.12332,p:'江苏',c:'湖',d:'灵山胜境与十里明珠堤环太湖',addr:'梅梁路16号',v:1},
+  {n:'无锡·鼋头渚',lat:31.52308,lng:120.22655,p:'江苏',c:'湖',d:'太湖第一名胜，充山隐秀',addr:'鼋渚路1号',v:1},
+  {n:'无锡·蠡湖',lat:31.52142,lng:120.24859,p:'江苏',c:'湖',d:'城市内湖，环湖绿道',addr:'双虹路151号',v:1},
+  {n:'无锡·十八湾',lat:31.53594,lng:120.17213,p:'江苏',c:'湖',d:'太湖岸线最美公路之一',addr:'蠡园街道环太湖公路华藏寺对面',v:1},
+  {n:'宜兴·竺山湖',lat:31.47783,lng:120.05658,p:'江苏',c:'湖',d:'太湖西岸，周铁镇湖鲜',addr:'竺山路1号太湖湾旅游度假区(西南角)',v:1},
+  {n:'常州·太湖湾',lat:31.47783,lng:120.05658,p:'江苏',c:'湖',d:'嬉戏谷+百水深游，滨湖大道',addr:'竺山路1号太湖湾旅游度假区(西南角)',v:1},
+  {n:'吴江·东太湖',lat:31.14886,lng:120.5985,p:'江苏',c:'湖',d:'苏州湾，东太湖生态园骑行',addr:'苏震桃公路',v:1},
+  {n:'吴江·苏州湾',lat:31.13585,lng:120.58605,p:'江苏',c:'湖',d:'太湖东岸新城，滨水绿道',addr:'东太湖苏州湾畔',v:1},
+  {n:'湖州·南太湖',lat:30.95733,lng:120.10817,p:'浙江',c:'湖',d:'太湖旅游度假区，渔人码头',addr:'滨湖街道太湖路5788号南太湖旅游度假区',v:1},
+  {n:'湖州·渔人码头',lat:30.95535,lng:120.11199,p:'浙江',c:'湖',d:'太湖边看日落',addr:'滨湖街道湖滨路1号',v:1},
+  {n:'长兴·图影湿地',lat:30.96504,lng:120.08679,p:'浙江',c:'湖',d:'太湖湿地，龙之梦旁',addr:'太湖图影旅游度假区图影大道与横山路交汇处',v:1},
+  {n:'苏州·石湖',lat:31.24363,lng:120.59437,p:'江苏',c:'湖',d:'上方山下一汪清水，城市近郊',addr:'吴中区',v:1},
+  {n:'阳澄湖(唯亭)',lat:31.37519,lng:120.78643,p:'江苏',c:'湖',d:'环湖大堤，大闸蟹季',addr:'工业园区阳澄湖大道188号',v:1},
+  {n:'昆山·阳澄湖',lat:31.45061,lng:120.85773,p:'江苏',c:'湖',d:'巴城湖滨，环湖路',addr:'巴城镇巴解路巴解园内(西北角)',v:1},
+  {n:'常熟·尚湖',lat:31.64438,lng:120.68872,p:'江苏',c:'湖',d:'虞山脚下，十里青山半入城',addr:'虞山街道',v:1},
+  {n:'常熟·昆承湖',lat:31.58532,lng:120.74971,p:'江苏',c:'湖',d:'城南湖滨新区',addr:'常熟市',v:1},
+  {n:'常州·滆湖',lat:31.6417,lng:119.8889,p:'江苏',c:'湖',d:'西太湖，长堤驾车',addr:'清影路与阳湖西路交叉口',v:1},
+  {n:'金坛·长荡湖',lat:31.62261,lng:119.5605,p:'江苏',c:'湖',d:'水乡湖泊，环湖大道',addr:'金坛区',v:1},
+  {n:'溧阳·天目湖',lat:31.31521,lng:119.43456,p:'江苏',c:'湖',d:'沙河/大溪水库，山水茶园',addr:'天目湖镇环湖东路1号',v:1},
+  {n:'南京·玄武湖',lat:32.06945,lng:118.81269,p:'江苏',c:'湖',d:'六朝烟水，环湖骑行',addr:'玄武门路1号钟山风景名胜区西侧',v:1},
+  {n:'南京·莫愁湖',lat:32.03383,lng:118.75954,p:'江苏',c:'湖',d:'闹市名湖',addr:'莫愁湖街道莫愁湖街道水西门大街132号莫愁湖',v:1},
+  {n:'扬州·瘦西湖',lat:32.40963,lng:119.4202,p:'江苏',c:'湖',d:'园林湖上，骑行于城墙外',addr:'大虹桥路28号',v:1},
+  {n:'高邮湖',lat:33.00733,lng:119.39383,p:'江苏',c:'湖',d:'淮扬大湖，湖西大堤',addr:'高邮市',v:1},
+  {n:'南京·石臼湖',lat:31.46746,lng:118.88254,p:'江苏',c:'湖',d:'天空之镜，跨湖大桥',addr:'高淳区',v:1},
+  {n:'无锡·鹅湖',lat:31.50797,lng:120.54531,p:'江苏',c:'湖',d:'荡口古镇旁水网',addr:'鹅湖镇新梁路58号',v:1},
+  {n:'吴江·元荡',lat:31.0684,lng:120.87533,p:'江苏',c:'湖',d:'沪苏界湖，紧邻西岑，可环湖',addr:'吴江区',v:1},
+  {n:'吴江·汾湖',lat:31.00908,lng:120.83302,p:'江苏',c:'湖',d:'两省一市交界湖，芦墟',addr:'芦墟镇汾湖园路303号',v:1},
+  {n:'嘉兴·南北湖',lat:30.37251,lng:120.8474,p:'浙江',c:'湖',d:'山海湖俱全，杭州湾畔',addr:'澉浦镇331县道',v:1},
+  {n:'江阴·鹅鼻嘴(长江)',lat:31.9351,lng:120.27683,p:'江苏',c:'江·河',d:'黄山炮台看长江入海',addr:'山前路288号',v:1},
+  {n:'靖江·牧城公园(长江)',lat:31.97916,lng:120.30862,p:'江苏',c:'江·河',d:'对岸江滨湿地',addr:'滨江新城',v:1},
+  {n:'南通·狼山(长江)',lat:31.96286,lng:120.87914,p:'江苏',c:'江·河',d:'江海交汇，五山滨江',addr:'长江南路南通联盈公寓酒店',v:1},
+  {n:'如皋·长江镇',lat:32.10334,lng:120.60394,p:'江苏',c:'江·河',d:'长青沙岛江堤',addr:'长江镇华江中路88号',v:1},
+  {n:'张家港·香山',lat:31.87,lng:120.55,p:'江苏',c:'江·河',d:'临江小山，香山梅岭'},
+  {n:'南京·幕燕滨江',lat:32.12843,lng:118.79622,p:'江苏',c:'江·河',d:'幕府山滨江风光带',addr:'永济大道9号',v:1},
+  {n:'镇江·北固山',lat:32.21664,lng:119.4573,p:'江苏',c:'江·河',d:'长江三山，江山一览',addr:'东吴路3号',v:1},
+  {n:'扬州·瓜洲古渡',lat:32.24975,lng:119.39143,p:'江苏',c:'江·河',d:'长江古渡口',addr:'瓜洲镇古运河下游与长江交汇处',v:1},
+  {n:'太仓·郑和公园',lat:31.59841,lng:121.24865,p:'江苏',c:'江·河',d:'长江口南岸',addr:'南环路1号',v:1},
+  {n:'常熟·铁黄沙',lat:31.79355,lng:120.8496,p:'江苏',c:'江·河',d:'长江洲岛(开放情况需确认)',addr:'海虞镇望虞河口外侧',v:1},
+  {n:'苏州·枫桥(运河)',lat:31.31203,lng:120.56628,p:'江苏',c:'江·河',d:'京杭运河古渡寒山寺',addr:'苏州市枫桥风景名胜区(西北角)',v:1},
+  {n:'无锡·清名桥(运河)',lat:31.55733,lng:120.31856,p:'江苏',c:'江·河',d:'运河水弄堂',addr:'永乐路与南长街交汇处',v:1},
+  {n:'常州·运河五号',lat:31.78819,lng:119.93671,p:'江苏',c:'江·河',d:'运河工业遗存',addr:'三堡街141号(近西仓桥)',v:1},
+  {n:'扬州·古运河',lat:31.56609,lng:120.30797,p:'江苏',c:'江·河',d:'城南运河夜游',addr:'南长街与永乐路交汇处(南禅寺地铁站8号口步行130米)',v:1},
+  {n:'吴江·太浦河(平望)',lat:30.9813,lng:120.64114,p:'江苏',c:'江·河',d:'太浦河沿线，你最爱的沿河溜车段',addr:'莺湖路76号',v:1},
+  {n:'太浦河·芦墟段',lat:31.02025,lng:120.80418,p:'江苏',c:'江·河',d:'太浦河下游，水清岸绿',addr:'黎里镇318国道芦墟段南侧太浦河桥东400米',v:1},
+  {n:'太浦河·横扇段',lat:30.99956,lng:120.59749,p:'江苏',c:'江·河',d:'太浦河东岸田园',addr:'吴江区',v:1},
+  {n:'海宁·盐官(钱塘江)',lat:30.40199,lng:120.5512,p:'浙江',c:'江·河',d:'钱塘江观潮第一镇',addr:'盐官镇春熙路80号',v:1},
+  {n:'杭州·钱塘江(之江)',lat:30.19633,lng:120.13453,p:'浙江',c:'江·河',d:'九溪烟树入江',addr:'西湖街道之江路200号',v:1},
+  {n:'富阳·富春江',lat:29.87616,lng:119.78399,p:'浙江',c:'江·河',d:'天下佳山水，古今推富春',addr:'富阳区',v:1},
+  {n:'桐庐·富春江',lat:29.71647,lng:119.65353,p:'浙江',c:'江·河',d:'桐君山严子陵钓台',addr:'富春江镇春江路1号',v:1},
+  {n:'建德·新安江',lat:29.49557,lng:119.38384,p:'浙江',c:'江·河',d:'水清雾奇，清凉江城',addr:'建德市',v:1},
+  {n:'绍兴·曹娥江',lat:30.11459,lng:120.65661,p:'浙江',c:'江·河',d:'上虞江畔',addr:'越城区',v:1},
+  {n:'宁波·三江口',lat:29.87348,lng:121.56023,p:'浙江',c:'江·河',d:'甬江姚江奉化江汇流',addr:'外马路17号(老外滩)50米内',v:1},
+  {n:'嘉兴·月河(运河)',lat:30.77083,lng:120.74998,p:'浙江',c:'江·河',d:'古运河水街',addr:'新嘉街道建国北路22号',v:1},
+  {n:'金华·婺江',lat:29.08897,lng:119.62659,p:'浙江',c:'江·河',d:'三江交汇城市江滨',addr:'婺城区',v:1},
+  {n:'义乌·江滨',lat:29.31343,lng:120.0978,p:'浙江',c:'江·河',d:'义乌江绿道',addr:'江滨北路333号',v:1},
+  {n:'泾县·桃花潭(青弋江)',lat:31.32161,lng:118.3728,p:'安徽',c:'江·河',d:'青弋江上，李白桃花潭',addr:'镜湖区',v:1},
+  {n:'周庄',lat:31.11474,lng:120.85091,p:'江苏',c:'古镇',d:'中国第一水乡',addr:'周庄镇全福路43号',v:1},
+  {n:'同里',lat:31.155,lng:120.72377,p:'江苏',c:'古镇',d:'退思园与水巷',addr:'中川南路1号',v:1},
+  {n:'甪直',lat:31.26952,lng:120.87308,p:'江苏',c:'古镇',d:'江南桥都',addr:'光辉路28号',v:1},
+  {n:'锦溪',lat:31.17512,lng:120.90059,p:'江苏',c:'古镇',d:'陈墓水乡，古莲桥',addr:'邵甸港路18号',v:1},
+  {n:'千灯',lat:31.26526,lng:121.00125,p:'江苏',c:'古镇',d:'昆曲故里',addr:'尚书路1号',v:1},
+  {n:'震泽',lat:30.91483,lng:120.50515,p:'江苏',c:'古镇',d:'太湖畔丝业古镇',addr:'宝塔街10号',v:1},
+  {n:'黎里',lat:30.98895,lng:120.71139,p:'江苏',c:'古镇',d:'六角亭长廊',addr:'浒泾街30号',v:1},
+  {n:'芦墟',lat:31.00754,lng:120.83813,p:'江苏',c:'古镇',d:'太浦河边的老镇',addr:'吴江区',v:1},
+  {n:'木渎',lat:31.2524,lng:120.51207,p:'江苏',c:'古镇',d:'吴中古镇，灵岩山脚',addr:'木渎镇山塘街188号',v:1},
+  {n:'桐乡·乌镇',lat:30.74898,lng:120.48617,p:'浙江',c:'古镇',d:'枕水江南',addr:'石佛南路18号',v:1},
+  {n:'嘉善·西塘',lat:30.94294,lng:120.8937,p:'浙江',c:'古镇',d:'烟雨长廊',addr:'西塘镇南苑路258号',v:1},
+  {n:'湖州·南浔',lat:30.88091,lng:120.4399,p:'浙江',c:'古镇',d:'丝商巨宅，百间楼',addr:'南浔镇东塘路古镇东大门',v:1},
+  {n:'湖州·新市',lat:30.61204,lng:120.28847,p:'浙江',c:'古镇',d:'运河活水老镇',addr:'胡家文路',v:1},
+  {n:'湖州·荻港',lat:30.75825,lng:120.15877,p:'浙江',c:'古镇',d:'桑基鱼塘古村',addr:'和孚镇荻港村南浔荻港景区附近',v:1},
+  {n:'千岛湖·芹川',lat:29.51872,lng:118.6082,p:'浙江',c:'古镇',d:'明清徽派古村(距圆心约263km，远途备选)',addr:'浪川乡芹川村213号2楼东北方向170米',v:1},
+  {n:'兰溪·诸葛八卦村',lat:29.24785,lng:119.29643,p:'浙江',c:'古镇',d:'徽派八卦古村(衢江畔)',addr:'330国道',v:1},
+  {n:'泾县·查济',lat:30.51368,lng:118.03439,p:'安徽',c:'古镇',d:'徽州千年古村(约258km，远途备选)',addr:'桃花潭镇查济村',v:1},
+  {n:'德清·莫干山',lat:30.60708,lng:119.86647,p:'浙江',c:'山·溪',d:'竹海民宿，盘山公路',addr:'莫干山',v:1},
+  {n:'德清·下渚湖',lat:30.51516,lng:120.05142,p:'浙江',c:'山·溪',d:'江南最大湿地',addr:'德清县',v:1},
+  {n:'安吉·竹海(灵峰)',lat:30.54155,lng:119.68345,p:'浙江',c:'山·溪',d:'中国大竹海，浒溪',addr:'灵峰街道霞泉村上村自然村014号',v:1},
+  {n:'安吉·赋石水库',lat:30.62771,lng:119.49317,p:'浙江',c:'山·溪',d:'西苕溪上水库',addr:'安吉县',v:1},
+  {n:'安吉·龙王山',lat:30.38145,lng:119.40396,p:'浙江',c:'山·溪',d:'西苕溪源头，原始森林',addr:'安吉县',v:1},
+  {n:'临安·青山湖',lat:30.23536,lng:119.77506,p:'浙江',c:'山·溪',d:'水上森林',addr:'锦北街道柳庄驿站出入口',v:1},
+  {n:'临安·太湖源',lat:30.40716,lng:119.55953,p:'浙江',c:'山·溪',d:'东苕溪源头',addr:'太湖源镇白沙村郑家坪1号',v:1},
+  {n:'临安·天目山',lat:30.32979,lng:119.44181,p:'浙江',c:'山·溪',d:'大树华盖，禅源寺',addr:'',v:1},
+  {n:'桐庐·瑶琳',lat:29.8858,lng:119.53815,p:'浙江',c:'山·溪',d:'分水江畔溶洞',addr:'瑶琳镇仙境路',v:1},
+  {n:'建德·大慈岩',lat:29.31273,lng:119.29018,p:'浙江',c:'山·溪',d:'江南悬空寺，新安江畔',addr:'大慈岩镇大慈岩景区',v:1},
+  {n:'诸暨·五泄',lat:29.72643,lng:120.04841,p:'浙江',c:'山·溪',d:'五叠飞瀑，浦阳江源',addr:'五泄镇',v:1},
+  {n:'浦江·仙华山',lat:29.51984,lng:119.89451,p:'浙江',c:'山·溪',d:'浦阳江畔奇峰',addr:'',v:1},
+  {n:'绍兴·兰亭',lat:29.92603,lng:120.49987,p:'浙江',c:'山·溪',d:'曲水流觞，书法圣地',addr:'兰亭街道兰亭村(奇石王宫景区西北49.1公里)',v:1},
+  {n:'宁波·四明湖',lat:29.93491,lng:121.07484,p:'浙江',c:'山·溪',d:'红杉水杉，四明山脚',addr:'梁弄镇',v:1},
+  {n:'宁国·板桥',lat:30.62323,lng:118.98935,p:'安徽',c:'山·溪',d:'原始森林，西津河源',addr:'南山街道宁阳公园对面长乐路',v:1},
+  {n:'郎溪·伍员山',lat:31.24675,lng:119.36251,p:'安徽',c:'山·溪',d:'苏皖界山',addr:'402县道402县',v:1},
+  {n:'宣城·敬亭山',lat:30.97902,lng:118.72513,p:'安徽',c:'山·溪',d:'相看两不厌，水阳江畔',addr:'昭亭北路敬亭山东大门双塔寺对面',v:1},
+  {n:'广德·太极洞',lat:31.11776,lng:119.60928,p:'安徽',c:'山·溪',d:'华东第一洞，界牌',addr:'新杭镇石龙山境内',v:1},
+  {n:'杭州·西湖',lat:30.22269,lng:120.12136,p:'浙江',c:'其他',d:'三面云山一面城',addr:'西湖街道龙井路1号',v:1},
+  {n:'杭州·西溪',lat:30.25508,lng:120.06116,p:'浙江',c:'其他',d:'城市湿地，秋雪庵',addr:'天目山路518号',v:1},
+  {n:'杭州·湘湖',lat:30.13226,lng:120.21712,p:'浙江',c:'其他',d:'萧山姊妹湖',addr:'湘湖路132号',v:1},
+  {n:'绍兴·鉴湖',lat:30.04763,lng:120.47344,p:'浙江',c:'其他',d:'黄酒之源，湖塘江桥',addr:'柯岩大道558号',v:1},
+  {n:'绍兴·东湖',lat:29.99845,lng:120.63205,p:'浙江',c:'其他',d:'峭壁清池，浙东名湖',addr:'皋埠街道云东路',v:1},
+  {n:'宁波·东钱湖',lat:29.76452,lng:121.66219,p:'浙江',c:'其他',d:'浙东第一湖，环湖骑行',addr:'鄞州区',v:1},
+  {n:'慈溪·杭州湾湿地',lat:30.3144,lng:121.15945,p:'浙江',c:'其他',d:'杭州湾跨海大桥旁',addr:'滨海二路(三八江路西1000米)',v:1},
+  {n:'嘉兴·南湖',lat:30.75368,lng:120.75314,p:'浙江',c:'其他',d:'红船烟雨楼',addr:'南溪西路1号',v:1},
+  {n:'长兴·仙山湖',lat:30.89466,lng:119.6038,p:'浙江',c:'其他',d:'湖岛湿地',addr:'泗安镇仙山村仙山湖景区内',v:1},
+  {n:'千岛湖',lat:29.54508,lng:119.05517,p:'浙江',c:'其他',d:'千岛碧水，环湖赛道',addr:'千岛湖镇',v:1},
+  {n:'宣城·宛陵湖',lat:30.92379,lng:118.75379,p:'安徽',c:'其他',d:'城市湖泊',addr:'水阳江大道南侧',v:1},
+  {n:'广德·卢村水库',lat:30.79757,lng:119.44119,p:'安徽',c:'其他',d:'卢湖竹海',addr:'广德市',v:1},
+  {n:'郎溪·南漪湖',lat:31.08908,lng:118.97503,p:'安徽',c:'其他',d:'皖南大湖，湖滨',addr:'宣州区',v:1},
+  {n:'宁国·青龙湾',lat:30.50927,lng:118.82673,p:'安徽',c:'其他',d:'港口湾水库，湖光山色',addr:'竹峰街道桥头铺村周塘码头',v:1},
+];
+
+/* ============ 圆心与距离 ============ */
+const CENTER = [31.02, 120.93];           // [lat,lng] 西岑(青浦金泽)
+const RINGS  = [50,100,150,200,250];       // km
+
+/* ============ 限行区（规划近似，非精确行政边界） ============ */
+/* type: '外牌' = 外省市号牌摩托禁行（实心红）; '限摩' = 城区禁/限摩（半透明红+红虚线） */
+/* poly: [lat,lng] 列表，近似城市核心区 */
+const BAN_ZONES = [
+  {name:'上海全域 · 外牌禁行', type:'外牌',
+   poly:[[31.62,121.18],[31.55,121.30],[31.45,121.50],[31.30,121.62],[31.00,121.90],
+         [30.85,121.95],[30.88,121.80],[30.90,121.55],[30.85,121.45],[30.88,121.30],
+         [30.88,121.05],[30.95,120.93],[31.05,120.98],[31.10,120.95],[31.05,120.90],
+         [31.00,120.85],[31.15,120.93],[31.25,121.05],[31.35,121.10],[31.45,121.18]],
+   desc:'外省市号牌摩托禁止在沪太公路—沪青平公路(G318)—朱枫公路—沪杭公路及苏浙省界所围合区域通行（边界道路本身可走）。西岑本身在禁区内，合法出沪需沿 G318 向西进入江苏吴江。'},
+  {name:'苏州古城 · 限摩', type:'限摩', poly:[[31.33,120.55],[31.33,120.69],[31.24,120.69],[31.24,120.55]],
+   desc:'姑苏区古城范围普遍禁摩/限摩，外地牌与本地牌均受限。环古城河外可绕行，建议走友新高架、西环高架外侧。'},
+  {name:'杭州主城 · 限摩', type:'限摩', poly:[[30.30,120.08],[30.30,120.24],[30.20,120.24],[30.20,120.08]],
+   desc:'杭州主城区（上城、拱墅、西湖东片）摩托车限行，含本地牌。西湖景区周边常年严管，过境走绕城高速。'},
+  {name:'南京主城 · 限摩', type:'限摩', poly:[[32.10,118.72],[32.10,118.88],[31.98,118.88],[31.98,118.72]],
+   desc:'南京主城（玄武、鼓楼、秦淮）摩托车禁行区域，含本地牌。长江以南核心区普遍受限，过江走二桥/三桥绕行。'},
+  {name:'无锡市区 · 限摩', type:'限摩', poly:[[31.57,120.24],[31.57,120.36],[31.47,120.36],[31.47,120.24]],
+   desc:'无锡梁溪等主城区摩托车限行，含本地牌。太湖新城与新吴区相对宽松，环湖骑行多走外侧。'},
+  {name:'常州市区 · 限摩', type:'限摩', poly:[[31.85,119.92],[31.85,120.02],[31.77,120.02],[31.77,119.92]],
+   desc:'常州天宁、钟楼主城区摩托车限行，含本地牌。武进、新北相对宽松。'},
+  {name:'宁波市区 · 限摩', type:'限摩', poly:[[29.91,121.48],[29.91,121.62],[29.83,121.62],[29.83,121.48]],
+   desc:'宁波海曙、江北等老城区摩托车限行，含本地牌。鄞州、北仑相对宽松。'},
+  {name:'合肥市区 · 限摩', type:'限摩', poly:[[31.87,117.16],[31.87,117.30],[31.77,117.30],[31.77,117.16]],
+   desc:'合肥庐阳、包河、瑶海主城区摩托车禁行，含本地牌。绕城高速内普遍受限，过境走外环绕行。'}
+];
+function haversine(a,b){
+  const R=6371, toRad=x=>x*Math.PI/180;
+  const dLat=toRad(b[0]-a[0]), dLng=toRad(b[1]-a[1]);
+  const s=Math.sin(dLat/2)**2 + Math.cos(toRad(a[0]))*Math.cos(toRad(b[0]))*Math.sin(dLng/2)**2;
+  return R*2*Math.atan2(Math.sqrt(s),Math.sqrt(1-s));
+}
+SPOTS.forEach(s=>{ s.dist = Math.round(haversine(CENTER,[s.lat,s.lng])); });
+SPOTS.sort((a,b)=>a.dist-b.dist);
+
+/* ============ 侧栏：饼图 + 图例（不依赖高德，优先渲染） ============ */
+const provColor = {'江苏':'#3b9eff','浙江':'#5fd38a','安徽':'#f0a45f'};
+const provCnt = {};
+SPOTS.forEach(s=> provCnt[s.p]=(provCnt[s.p]||0)+1);
+const total = SPOTS.length;
+document.getElementById('total').textContent = total;
+(function(){
+  const svg=document.getElementById('donut'); let ang=0; const cx=50,cy=50,r=42,sw=16;
+  const ns='http://www.w3.org/2000/svg';
+  Object.keys(provCnt).forEach(p=>{
+    const frac=provCnt[p]/total, a0=ang*2*Math.PI, a1=(ang+frac)*2*Math.PI; ang+=frac;
+    const x0=cx+r*Math.sin(a0), y0=cy-r*Math.cos(a0);
+    const x1=cx+r*Math.sin(a1), y1=cy-r*Math.cos(a1);
+    const large=(a1-a0)>Math.PI?1:0;
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d',`M ${x0} ${y0} A ${r} ${r} 0 ${large} 1 ${x1} ${y1}`);
+    path.setAttribute('fill','none'); path.setAttribute('stroke',provColor[p]); path.setAttribute('stroke-width',sw);
+    svg.appendChild(path);
+    const t=document.createElementNS(ns,'text');
+    const mid=(a0+a1)/2, tr=r-7;
+    t.setAttribute('x',cx+tr*Math.sin(mid)); t.setAttribute('y',cy-tr*Math.cos(mid));
+    t.setAttribute('fill','#04121a'); t.setAttribute('font-size','9'); t.setAttribute('font-weight','700');
+    t.setAttribute('text-anchor','middle'); t.setAttribute('dominant-baseline','central'); t.textContent=provCnt[p];
+    svg.appendChild(t);
+  });
+  const c=document.createElementNS(ns,'circle');
+  c.setAttribute('cx',cx);c.setAttribute('cy',cy);c.setAttribute('r',r-sw/2); c.setAttribute('fill','#161d26');
+  svg.appendChild(c);
+})();
+document.getElementById('legend').innerHTML = Object.keys(provCnt).map(p=>
+  '<div><span class="k" style="background:'+provColor[p]+'"></span>'+p+'：'+provCnt[p]+' 个</div>'
+).join('') + '<div style="margin-top:6px;color:#9fb0c0">类型色见上方筛选按钮</div>';
+
+/* ============ 列表 + 筛选（不依赖高德） ============ */
+const CAT_COLOR = {'湖':'#3b9eff','江·河':'#22d3ee','古镇':'#b889f0','山·溪':'#5fd38a','其他':'#f0a45f'};
+const listEl=document.getElementById('list');
+const cntEl=document.getElementById('cnt');
+let curCat='all', map=null, info=null, markers=[];
+function popupHTML(s){
+  return '<div class="pop"><h3>'+s.n+'</h3>'+
+    '<div class="row">省份：<b>'+s.p+'</b> ｜ 距西岑：<b>'+s.dist+' km</b></div>'+
+    '<div class="row"><span class="tag" style="border-color:'+CAT_COLOR[s.c]+';color:'+CAT_COLOR[s.c]+'">'+s.c+'</span>'+
+    '<span class="tag ok">可骑 ✓</span></div>'+
+    '<div class="desc">'+s.d+'</div></div>';
+}
+function renderList(){
+  const arr = SPOTS.filter(s=> curCat==='all' || s.c===curCat);
+  listEl.innerHTML = arr.map((s)=>{
+    const gi = SPOTS.indexOf(s);
+    return '<div class="item" data-gi="'+gi+'">'+
+      '<span class="dot" style="background:'+CAT_COLOR[s.c]+'"></span>'+
+      '<div><div class="nm">'+s.n+'<span class="badge">'+s.dist+'km</span></div>'+
+      '<div class="meta">'+s.p+' · '+s.c+'</div>'+
+      '<div class="ds">'+s.d+'</div></div></div>';
+  }).join('');
+  cntEl.textContent = arr.length+' / '+total;
+  listEl.querySelectorAll('.item').forEach(el=>{
+    el.onclick=()=>{
+      const gi=+el.dataset.gi, s=SPOTS[gi];
+      if(map){ map.panTo([s.lng,s.lat]); openMenu(s); }
+    };
+  });
+  markers.forEach((m,i)=>{ const s=SPOTS[i]; if(!m) return; (curCat==='all'||s.c===curCat)? m.show() : m.hide(); });
+}
+renderList();
+document.getElementById('filters').querySelectorAll('button').forEach(b=>{
+  b.onclick=()=>{
+    document.getElementById('filters').querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); curCat=b.dataset.cat; renderList();
+  };
+});
+
+/* ============ 高德地图初始化（可能失败，单独包裹） ============ */
+function showMapError(msg){
+  document.getElementById('mapErr').style.display='flex';
+  if(msg){ document.getElementById('mapErrMsg').textContent='错误详情：'+msg; }
+}
+function buildMap(AMap){
+  try {
+    window.__AMap = AMap;
+    map = new AMap.Map('map',{center:[CENTER[1],CENTER[0]], zoom:9, viewMode:'2D'});
+    map.addControl(new AMap.Scale());
+    map.addControl(new AMap.ToolBar({position:'LT'}));
+    info = new AMap.InfoWindow({isCustom:false, offset:new AMap.Pixel(0,-6)});
+
+    /* 路线规划 + 高德跳转：高德 Driving 插件（机动车道近似摩托） */
+    let driving = (typeof AMap.Driving !== 'undefined') ? new AMap.Driving({hideMarkers:true}) : null;
+    let routeLine = null;
+    function clearRoute(){ if(routeLine){ map.remove(routeLine); routeLine=null; } }
+    function navUrlFor(s){
+      const orig = [CENTER[1], CENTER[0]];
+      return 'https://uri.amap.com/navigation?from='+orig[0]+','+orig[1]+',西岑'+
+        '&to='+s.lng+','+s.lat+','+encodeURIComponent(s.n)+
+        '&mode=car&policy=1&src=motorcycle&coordinate=gaode&callnative=1';
+    }
+    /* 悬停/点开时显示的菜单（含「规划路线」与「高德导航」），不移动地图 */
+    function buildMenuEl(s){
+      const el = document.createElement('div'); el.className='pop';
+      el.innerHTML = '<h3>'+s.n+'</h3>'+
+        '<div class="row">省份：<b>'+s.p+'</b> ｜ 直线距西岑：<b>'+s.dist+' km</b></div>'+
+        '<div class="row"><span class="tag" style="border-color:'+CAT_COLOR[s.c]+';color:'+CAT_COLOR[s.c]+'">'+s.c+'</span>'+
+        '<span class="tag ok">可骑 ✓</span></div>'+
+        '<div class="desc">'+s.d+'</div>'+
+        '<div style="margin-top:9px;display:flex;gap:8px">'+
+          '<a class="navbtn" data-act="plan" href="javascript:void(0)">规划路线</a>'+
+          '<a class="navbtn alt" data-act="nav" href="javascript:void(0)">高德导航 ›</a></div>';
+      el.querySelector('[data-act="plan"]').onclick = ()=>{ doPlan(s); };
+      el.querySelector('[data-act="nav"]').onclick = ()=>{ window.open(navUrlFor(s),'_blank'); };
+      return el;
+    }
+    /* 规划完成后的结果卡（仍保留高德导航按钮） */
+    function buildResultEl(s, route){
+      const el = document.createElement('div'); el.className='pop';
+      let r;
+      if(route){
+        const tag = route.green
+          ? '<div class="row" style="color:#19b562">🛵 已按「不走高速·不走高架」规划（省道/县道优先，更贴沿江沿湖风景）</div>'
+          : '<div class="row" style="color:#ffd43b">⚠️ 代理不可用，已用默认路线（未避高速/高架）</div>';
+        r = '<div class="row">驾车路线：<b>'+route.dist+' km</b> ｜ 约 <b>'+route.time+' 分钟</b></div>' + tag;
+      } else {
+        r = '<div class="row" style="color:#ff8787">实时路线规划暂不可用，直接用高德导航。</div>';
+      }
+      el.innerHTML = '<h3>'+s.n+'</h3>'+ r +
+        '<div class="row"><span class="tag ok">可骑 ✓</span></div>'+
+        '<div class="desc">'+s.d+'</div>'+
+        '<a class="navbtn alt" data-act="nav" href="javascript:void(0)">高德导航 ›</a>';
+      el.querySelector('[data-act="nav"]').onclick = ()=>{ window.open(navUrlFor(s),'_blank'); };
+      return el;
+    }
+    /* 画绿色路线（与高德 App 导航色一致，且按"不走高速/不走高架"规划） */
+    const ROUTE_COLOR = '#19b562';
+    function drawRoute(data, s, green){
+      const pts = (data.polyline||[]).map(p=>[p[0], p[1]]);   // [lng,lat]
+      if(!pts.length) return false;
+      clearRoute();
+      routeLine = new AMap.Polyline({ path: pts, strokeColor:ROUTE_COLOR, strokeWeight:6,
+        strokeOpacity:.95, showDir:true, zIndex:60 });
+      routeLine.setMap(map);
+      const dist = Math.round((data.distance||0)/100)/10;     // km
+      const time = Math.max(1, Math.round((data.duration||0)/60)); // 分钟
+      try{ map.setFitView([routeLine]); }catch(e){}
+      info.setContent(buildResultEl(s, {dist:dist, time:time, green:green}));
+      info.open(map, [s.lng, s.lat]);
+      return true;
+    }
+    /* 规划路线：优先走本地代理(Web服务 strategy=7 不走高速/不走高架)，失败回退 JS API */
+    function doPlan(s){
+      clearRoute();
+      const orig = [CENTER[1], CENTER[0]], dest = [s.lng, s.lat];
+      info.setContent('<div class="pop"><h3>'+s.n+'</h3><div class="row">规划路线中…</div></div>');
+      info.open(map, [s.lng, s.lat]);
+      const q = '/api/driving?origin='+orig.join(',')+'&destination='+dest.join(',');
+      fetch(q).then(r=>{ if(!r.ok) throw new Error('proxy'); return r.json(); })
+        .then(d=>{ if(!drawRoute(d, s, true)) throw new Error('no polyline'); })
+        .catch(()=>{ fallbackPlan(s, orig, dest); });
+    }
+    /* 回退：JS API Driving（不支持避高速/高架，黄色提示） */
+    function fallbackPlan(s, orig, dest){
+      if(!driving){ info.setContent(buildResultEl(s,null)); info.open(map,[s.lng,s.lat]); return; }
+      driving.search(orig, dest, function(status, result){
+        if(status==='complete' && result.routes && result.routes.length){
+          const r = result.routes[0]; const pts = [];
+          (r.steps||[]).forEach(st=>{ (st.path||[]).forEach(p=> pts.push(p)); });
+          clearRoute();
+          routeLine = new AMap.Polyline({ path: pts, strokeColor:'#ffd43b', strokeWeight:5,
+            strokeOpacity:.92, showDir:true, zIndex:60 });
+          routeLine.setMap(map);
+          const dist = Math.round(r.distance/100)/10, time = Math.max(1, Math.round(r.time/60));
+          try{ map.setFitView([routeLine]); }catch(e){}
+          info.setContent(buildResultEl(s, {dist:dist, time:time, green:false}));
+          info.open(map, [s.lng, s.lat]);
+        } else { info.setContent(buildResultEl(s, null)); info.open(map, [s.lng, s.lat]); }
+      });
+    }
+    function openMenu(s){ info.setContent(buildMenuEl(s)); info.open(map, [s.lng, s.lat]); }
+
+    const P = s => [s.lng, s.lat];
+    const ringColors=['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7'];
+
+    /* 限行区：遍历 BAN_ZONES，按 type 区分两种红色 */
+    BAN_ZONES.forEach(z=>{
+      const isWp = (z.type==='外牌');
+      const poly = new AMap.Polygon({
+        path: z.poly.map(p=>[p[1],p[0]]),
+        strokeColor: isWp ? '#e5484d' : '#ff8787',
+        strokeWeight: isWp ? 1.6 : 1.4,
+        strokeOpacity: isWp ? .85 : .9,
+        strokeStyle: isWp ? 'solid' : 'dashed',
+        fillColor: isWp ? '#e5484d' : '#ff6b6b',
+        fillOpacity: isWp ? .22 : .14
+      });
+      poly.setMap(map);
+      poly.on('click',()=>{
+        const tag = isWp
+          ? '<span class="tag ban">限外牌摩托 · 绝不可进</span>'
+          : '<span class="tag" style="border-color:#ff8787;color:#ff8787">限摩托 · 城区绕行</span>';
+        info.setContent('<div class="pop"><h3>'+z.name+'</h3>'+
+          '<div class="row">'+tag+'</div>'+
+          '<div class="desc">'+z.desc+'</div>'+
+          '<div class="row" style="margin-top:6px;color:#9fb0c0">区域为规划近似，实际限行以当地交警公告与导航为准。</div></div>');
+        const c = z.poly[0];
+        info.open(map,[c[1],c[0]]);
+      });
+    });
+
+    /* 距离同心圈 + 标签 */
+    RINGS.forEach((km,i)=>{
+      new AMap.Circle({
+        center:[CENTER[1],CENTER[0]], radius:km*1000,
+        strokeColor:ringColors[i], strokeWeight:1.2, strokeOpacity:.75, fillColor:ringColors[i], fillOpacity:0
+      }).setMap(map);
+      new AMap.Text({
+        text:km+'km', position:[CENTER[1], CENTER[0]+km/111], anchor:'center', zIndex:120,
+        style:{'background-color':'transparent','color':'#cdd9e5','font-size':'11px',
+               'font-weight':'600','text-shadow':'0 0 3px #000,0 0 3px #000','border':'none'}
+      }).setMap(map);
+    });
+
+    /* 合法出沪路线（沿 G318 沪青平公路） */
+    const ESCAPE = [[31.02,120.93],[31.03,120.90],[31.05,120.68],[30.90,120.62],[31.16,120.63]];
+    const escLine = new AMap.Polyline({
+      path: ESCAPE.map(p=>[p[1],p[0]]), strokeColor:'#3fb950', strokeWeight:3, strokeStyle:'dashed', strokeOpacity:.95
+    });
+    escLine.setMap(map);
+    escLine.on('click',()=>{
+      info.setContent('<div class="pop"><h3>合法出沪路线</h3>'+
+       '<div class="row ok">沿 G318 沪青平公路（外牌允许通行的边界道路）</div>'+
+       '<div class="row">西岑 → 金泽 → 芦墟(入江苏吴江) → 平望 → 吴江/苏州</div>'+
+       '<div class="row">跨过省界即脱离上海禁行区，进入可骑范围。</div></div>');
+      info.open(map,[120.90,31.03]);
+    });
+
+    /* 推荐骑行路线（可点击） */
+    const ROUTES = [
+      {name:'路线① 沿河+湖：太浦河→东太湖', color:'#36c5f0',
+       pts:[[31.02,120.93],[31.05,120.70],[31.04,120.62]],
+       desc:'西岑出发顺太浦河东行，至吴江东太湖滨水绿道，全程沿河+沿湖，近程首选。'},
+      {name:'路线② 山+溪：莫干山', color:'#5fd38a',
+       pts:[[31.02,120.93],[30.95,120.10],[30.62,119.72]],
+       desc:'经湖州南太湖转向德清，盘山公路上莫干山竹海，山路驾驶乐趣足。'},
+      {name:'路线③ 远途湖：千岛湖', color:'#3b9eff',
+       pts:[[31.02,120.93],[30.38,120.53],[29.80,119.68],[29.60,119.00]],
+       desc:'经盐官观潮、富春江，终到千岛湖环湖赛道，单程约240km，适合两天。'},
+      {name:'路线④ 沿江：盐官观潮', color:'#22d3ee',
+       pts:[[31.02,120.93],[30.95,120.90],[30.38,120.53]],
+       desc:'西塘转海宁盐官，钱塘江观潮，沿江短途。'}
+    ];
+    ROUTES.forEach(r=>{
+      const rl = new AMap.Polyline({
+        path: r.pts.map(p=>[p[1],p[0]]), strokeColor:r.color, strokeWeight:2.5, strokeOpacity:.85
+      });
+      rl.setMap(map);
+      rl.on('click',()=>{
+        info.setContent('<div class="pop"><h3>'+r.name+'</h3><div class="row">'+r.desc+'</div>'+
+          '<div class="row"><span class="tag">推荐路线</span></div></div>');
+        info.open(map, r.pts[r.pts.length-1].slice().reverse());
+      });
+    });
+
+    /* 点位 markers */
+    SPOTS.forEach((s,i)=>{
+      const cm = new AMap.CircleMarker({
+        center:[s.lng,s.lat], radius:5.5, fillColor:CAT_COLOR[s.c], fillOpacity:1,
+        strokeColor:'#04121a', strokeWeight:1, cursor:'pointer', zIndex:50
+      });
+      cm.setMap(map);
+      cm.on('mouseover',()=>{ cm.setOptions({strokeColor:'#fff', strokeWeight:2}); openMenu(s); });
+      cm.on('mouseout', ()=>cm.setOptions({strokeColor:'#04121a', strokeWeight:1}));
+      cm.on('click',()=>openMenu(s));
+      markers[i]=cm;
+    });
+    renderList(); // 同步一次显隐
+  } catch(e){
+    console.error('高德地图初始化失败：', e);
+    showMapError((e&&e.message)||String(e));
+  }
+}
+/* 官方推荐的异步加载方式（自带成功/失败回调，避免时序竞态） */
+if (typeof AMapLoader === 'undefined'){
+  showMapError('高德 loader.js 未能加载：请确认网络可访问 webapi.amap.com（公司网/防火墙可能拦截）。');
+} else {
+  AMapLoader.load({
+    key: '__AMAP_JS_KEY__',
+    version: '2.0',
+    plugins: ['AMap.Scale','AMap.ToolBar','AMap.Driving']
+  }).then(buildMap).catch(function(e){ showMapError((e&&e.message)||String(e)); });
+}
+
+/* ============ 实时路况开关 ============ */
+let traffic=null, trafficOn=false;
+document.getElementById('trafficBtn').onclick=()=>{
+  if(!map) return;
+  const AMap = window.__AMap;
+  if(!AMap) return;
+  if(!traffic) traffic=new AMap.TileLayer.Traffic({autoRefresh:true, interval:180});
+  if(trafficOn){ map.remove(traffic); trafficOn=false; document.getElementById('trafficBtn').classList.remove('on');
+    document.getElementById('trafficBtn').textContent='实时路况：关'; }
+  else{ map.add(traffic); trafficOn=true; document.getElementById('trafficBtn').classList.add('on');
+    document.getElementById('trafficBtn').textContent='实时路况：开'; }
+};
+
+/* ============ 移动端清单开合 ============ */
+const toggle=document.getElementById('sideToggle');
+if(window.innerWidth<=720){ toggle.style.display='block'; document.getElementById('side').style.display='none'; }
+toggle.onclick=()=>{ const s=document.getElementById('side'); s.style.display = s.style.display==='none'?'flex':'none'; };
+</script>
+</body>
+</html>

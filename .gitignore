@@ -216,3 +216,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ===== 本项目补充 =====
+# 环境变量文件（含高德真实凭据），模板 .env.example 必须保留
+!.env.example
+.env.local
+.env.*.local
+
+# Node
+node_modules/
+
+# 校验运行产物
+validation_log*.txt
+validation_report*.json
+
+# SSH 私钥临时副本
+*.pem
+.ssh_key_tmp
