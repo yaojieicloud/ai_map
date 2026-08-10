@@ -63,6 +63,10 @@ const dao = require('./db.js');
 const seedResult = dao.seedIfEmpty();
 if (seedResult.seeded) console.log('[初始化] 已导入种子数据 ' + seedResult.count + ' 条');
 
+// 限行区：ban_zones 为空时自动从高德拉真实行政区边界补种（最佳努力，不阻塞启动）
+const { seedZonesIfEmpty } = require('./zone_seed');
+seedZonesIfEmpty().catch(e => console.warn('[初始化] 限行区补种失败（可稍后手动 node seed_zones.js）：', e.message));
+
 const MIME = { '.html':'text/html', '.js':'application/javascript', '.css':'text/css',
   '.json':'application/json', '.png':'image/png', '.jpg':'image/jpeg', '.svg':'image/svg+xml' };
 
@@ -145,6 +149,11 @@ async function handleApi(req, res, u) {
   }
 
   if (p === '/api/stats' && m === 'GET') { sendJson(res, 200, dao.stats()); return true; }
+
+  if (p === '/api/zones' && m === 'GET') {
+    sendJson(res, 200, dao.listZones());
+    return true;
+  }
 
   let mt = p.match(/^\/api\/spots\/(\d+)$/);
   if (mt && m === 'GET') {

@@ -50,7 +50,8 @@ curl /api/driving ──▶ 高德 Web 服务   │  · /api/driving 代理     
 |---|---|---|
 | 前端 | `index.html` | 单文件；AMapLoader 异步加载高德；运行时从 `/api/spots` 拉数据；搜索 / 收藏 / 打卡弹窗 |
 | 服务入口 | `server.js` | 静态服务 + HTML 占位符注入 + `/api/*` 路由 + 写接口鉴权 + 驾车代理 |
-| 数据层 | `db.js` | `node:sqlite` 封装；建表、种子导入、搜索筛选、收藏、打卡、统计 |
+| 数据层 | `db.js` | `node:sqlite` 封装；建表、种子导入、搜索筛选、收藏、打卡、统计、限行区读写 |
+| 限行区拉取 | `zone_seed.js` / `seed_zones.js` | 服务端调高德行政区 API 拉真实边界写入 `ban_zones`；服务启动自动补种，亦可 `node seed_zones.js` 手动覆盖 |
 | 种子数据 | `seed/spots.json` | 108 条去处（name/lat/lng/province/category/description/addr/verified） |
 | 容器 | `Dockerfile` / `docker-compose.yml` / `.dockerignore` | `node:24-alpine`，挂 `moto-data` 卷 |
 | 凭据模板 | `.env.example` | 4 个环境变量模板（不提交真实值） |
@@ -64,6 +65,11 @@ curl /api/driving ──▶ 高德 Web 服务   │  · /api/driving 代理     
 **visits**（打卡骑行记录，一个去处可多条，级联删除）
 `id, spot_id→spots.id, visited_on(YYYY-MM-DD), distance, weather, note, created_at`
 
+**ban_zones**（限行区：上海外牌禁行 + 7 个长三角城市限摩）
+`id, name, type(外牌|限摩), adcodes(JSON 数组), boundary(JSON：真实行政区 polygon 数组，点序 [lng,lat]), desc, created_at, updated_at`
+
+> 边界**不是手绘方框**，而是服务端调高德「行政区查询」API 拉取的**真实行政区轮廓** polygon，缓存进 SQLite；前端从 `/api/zones` 读取后绘制。高德无专门的「禁摩区」数据产品，这里以对应行政区边界近似表达限行范围。
+
 ### REST API 一览
 
 | 方法 | 路径 | 说明 | 鉴权 |
@@ -71,6 +77,7 @@ curl /api/driving ──▶ 高德 Web 服务   │  · /api/driving 代理     
 | GET | `/api/spots?q=&cat=&province=&fav=` | 列表 + 搜索 + 筛选（`fav=1` 仅收藏） | 否 |
 | GET | `/api/spots/:id` | 详情（含 `visits` 数组） | 否 |
 | GET | `/api/stats` | 汇总：总数 / 收藏数 / 去过数 / 打卡次数 / 累计里程 | 否 |
+| GET | `/api/zones` | 限行区列表（含真实行政区边界 polygon） | 否 |
 | PUT | `/api/spots/:id/favorite` | 收藏 / 取消收藏（body `{favorited:bool}`） | **是** |
 | POST | `/api/spots/:id/visits` | 新增打卡（body `visited_on` 必填，其余可选） | **是** |
 | DELETE | `/api/visits/:id` | 删除一条打卡 | **是** |
@@ -155,6 +162,7 @@ node apply_corrections.js                     # 把 corrections.json 回写进�
 - 前端 JS Key 属必然暴露凭据，安全性依赖高德控制台域名白名单。
 - **外网访问前需用户控制台操作**：①阿里云安全组放行 TCP 9000；②高德 JS Key 白名单加服务器公网 IP。
 - 收藏 / 打卡目前为全局单用户（无多账号），`AUTH_TOKEN` 即唯一写权限。
+- 限行区边界为**真实行政区轮廓**近似，非逐条道路红线；范围按对应行政区（如苏州=姑苏区、杭州=上城+拱墅+西湖）划定，精确限行以当地交警公告为准。
 
 ---
 

@@ -51,6 +51,17 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_spots_province  ON spots(province);
   CREATE INDEX IF NOT EXISTS idx_spots_favorited ON spots(favorited);
   CREATE INDEX IF NOT EXISTS idx_visits_spot     ON visits(spot_id);
+
+  CREATE TABLE IF NOT EXISTS ban_zones (
+    id        INTEGER PRIMARY KEY AUTOINCREMENT,
+    name      TEXT    NOT NULL,
+    type      TEXT    NOT NULL DEFAULT '限摩',   -- 外牌 | 限摩
+    adcodes   TEXT    NOT NULL DEFAULT '[]',      -- JSON 数组：用于重新拉取的行政区 adcode
+    boundary  TEXT    NOT NULL DEFAULT '[]',      -- JSON 数组：每个元素是一个 polygon（[lng,lat] 点数组）
+    desc      TEXT    NOT NULL DEFAULT '',
+    created_at TEXT   NOT NULL DEFAULT (datetime('now','localtime')),
+    updated_at TEXT   NOT NULL DEFAULT (datetime('now','localtime'))
+  );
 `);
 
 function seedIfEmpty() {
@@ -140,7 +151,29 @@ function stats() {
   return { total, favorited: fav, visitedSpots: visited, visitCount, totalKm };
 }
 
+/** 限行区：返回全部（含真实行政区边界 polygon） */
+function listZones() {
+  return db.prepare('SELECT id,name,type,boundary,desc FROM ban_zones ORDER BY id').all()
+    .map(z => ({ ...z, boundary: JSON.parse(z.boundary || '[]') }));
+}
+
+/** 限行区：写入/更新（boundary 为 polygon 数组，原点为 [lng,lat]） */
+function upsertZone({ name, type = '限摩', adcodes = [], boundary = [], desc = '' }) {
+  const existing = db.prepare('SELECT id FROM ban_zones WHERE name = ?').get(name);
+  if (existing) {
+    db.prepare(`UPDATE ban_zones SET type=?, adcodes=?, boundary=?, desc=?, updated_at=datetime('now','localtime')
+                WHERE id=?`)
+      .run(type, JSON.stringify(adcodes), JSON.stringify(boundary), desc, existing.id);
+    return existing.id;
+  }
+  const r = db.prepare(`INSERT INTO ban_zones (name,type,adcodes,boundary,desc)
+                        VALUES (?,?,?,?,?)`)
+    .run(name, type, JSON.stringify(adcodes), JSON.stringify(boundary), desc);
+  return r.lastInsertRowid;
+}
+
 module.exports = {
   db, DB_PATH, seedIfEmpty, listSpots, getSpot,
-  setFavorite, listVisits, addVisit, deleteVisit, stats
+  setFavorite, listVisits, addVisit, deleteVisit, stats,
+  listZones, upsertZone
 };

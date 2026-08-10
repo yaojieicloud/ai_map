@@ -183,29 +183,7 @@ const RINGS  = [50,100,150,200,250];       // km
 const CAT_COLOR = {'湖':'#3b9eff','江·河':'#22d3ee','古镇':'#b889f0','山·溪':'#5fd38a','其他':'#f0a45f'};
 const provColor = {'江苏':'#3b9eff','浙江':'#5fd38a','安徽':'#f0a45f'};
 
-/* ============ 限行区（规划近似，非精确行政边界） ============ */
-const BAN_ZONES = [
-  {name:'上海全域 · 外牌禁行', type:'外牌',
-   poly:[[31.62,121.18],[31.55,121.30],[31.45,121.50],[31.30,121.62],[31.00,121.90],
-         [30.85,121.95],[30.88,121.80],[30.90,121.55],[30.85,121.45],[30.88,121.30],
-         [30.88,121.05],[30.95,120.93],[31.05,120.98],[31.10,120.95],[31.05,120.90],
-         [31.00,120.85],[31.15,120.93],[31.25,121.05],[31.35,121.10],[31.45,121.18]],
-   desc:'外省市号牌摩托禁止在沪太公路—沪青平公路(G318)—朱枫公路—沪杭公路及苏浙省界所围合区域通行（边界道路本身可走）。西岑本身在禁区内，合法出沪需沿 G318 向西进入江苏吴江。'},
-  {name:'苏州古城 · 限摩', type:'限摩', poly:[[31.33,120.55],[31.33,120.69],[31.24,120.69],[31.24,120.55]],
-   desc:'姑苏区古城范围普遍禁摩/限摩，外地牌与本地牌均受限。环古城河外可绕行，建议走友新高架、西环高架外侧。'},
-  {name:'杭州主城 · 限摩', type:'限摩', poly:[[30.30,120.08],[30.30,120.24],[30.20,120.24],[30.20,120.08]],
-   desc:'杭州主城区（上城、拱墅、西湖东片）摩托车限行，含本地牌。西湖景区周边常年严管，过境走绕城高速。'},
-  {name:'南京主城 · 限摩', type:'限摩', poly:[[32.10,118.72],[32.10,118.88],[31.98,118.88],[31.98,118.72]],
-   desc:'南京主城（玄武、鼓楼、秦淮）摩托车禁行区域，含本地牌。长江以南核心区普遍受限，过江走二桥/三桥绕行。'},
-  {name:'无锡市区 · 限摩', type:'限摩', poly:[[31.57,120.24],[31.57,120.36],[31.47,120.36],[31.47,120.24]],
-   desc:'无锡梁溪等主城区摩托车限行，含本地牌。太湖新城与新吴区相对宽松，环湖骑行多走外侧。'},
-  {name:'常州市区 · 限摩', type:'限摩', poly:[[31.85,119.92],[31.85,120.02],[31.77,120.02],[31.77,119.92]],
-   desc:'常州天宁、钟楼主城区摩托车限行，含本地牌。武进、新北相对宽松。'},
-  {name:'宁波市区 · 限摩', type:'限摩', poly:[[29.91,121.48],[29.91,121.62],[29.83,121.62],[29.83,121.48]],
-   desc:'宁波海曙、江北等老城区摩托车限行，含本地牌。鄞州、北仑相对宽松。'},
-  {name:'合肥市区 · 限摩', type:'限摩', poly:[[31.87,117.16],[31.87,117.30],[31.77,117.30],[31.77,117.16]],
-   desc:'合肥庐阳、包河、瑶海主城区摩托车禁行，含本地牌。绕城高速内普遍受限，过境走外环绕行。'}
-];
+/* ============ 限行区：真实行政区边界由 /api/zones 提供（见 drawBanZones） ============ */
 
 function haversine(a,b){
   const R=6371, toRad=x=>x*Math.PI/180;
@@ -221,6 +199,38 @@ function hl(text, q){
   while(true){ const i=lower.indexOf(ql, idx); if(i<0){ out+=escapeHtml(text.slice(idx)); break; }
     out+=escapeHtml(text.slice(idx,i))+'<mark>'+escapeHtml(text.slice(i,i+q.length))+'</mark>'; idx=i+q.length; }
   return out;
+}
+
+/* ============ 限行区：从 /api/zones 拉真实行政区边界绘制 ============ */
+function drawBanZones(){
+  if(!map) return;
+  fetch('/api/zones').then(r=>r.ok?r.json():[]).then(zones=>{
+    (zones||[]).forEach(z=>{
+      const isWp=(z.type==='外牌');
+      const list=Array.isArray(z.boundary)?z.boundary:[];
+      list.forEach(ring=>{
+        if(!ring||ring.length<3) return;
+        const poly=new AMap.Polygon({
+          path:ring,                                  // 边界点已是 [lng,lat]
+          strokeColor:isWp?'#e5484d':'#ff8787', strokeWeight:isWp?1.6:1.4,
+          strokeOpacity:isWp?.85:.9, strokeStyle:isWp?'solid':'dashed',
+          fillColor:isWp?'#e5484d':'#ff6b6b', fillOpacity:isWp?.2:.12, zIndex:isWp?40:30
+        });
+        poly.setMap(map);
+        poly.on('click',()=>{
+          const tag=isWp
+            ? '<span class="tag ban">限外牌摩托 · 绝不可进</span>'
+            : '<span class="tag" style="border-color:#ff8787;color:#ff8787">限摩托 · 城区绕行</span>';
+          info.setContent('<div class="pop"><h3>'+escapeHtml(z.name)+'</h3>'+
+            '<div class="row">'+tag+'</div>'+
+            '<div class="desc">'+escapeHtml(z.desc)+'</div>'+
+            '<div class="row" style="margin-top:6px;color:#9fb0c0">边界为真实行政区轮廓（高德数据），实际限行以当地交警公告与导航为准。</div></div>');
+          const c=ring[Math.floor(ring.length/2)];
+          info.open(map,[c[1],c[0]]);
+        });
+      });
+    });
+  }).catch(()=>{});
 }
 
 /* ============ 全局状态 ============ */
@@ -526,26 +536,7 @@ function buildMap(AMap){
     const P=s=>[+s.lng,+s.lat];
     const ringColors=['#ff6b6b','#ffa94d','#ffe066','#69db7c','#4dabf7'];
 
-    BAN_ZONES.forEach(z=>{
-      const isWp=(z.type==='外牌');
-      const poly=new AMap.Polygon({
-        path:z.poly.map(p=>[p[1],p[0]]),
-        strokeColor:isWp?'#e5484d':'#ff8787', strokeWeight:isWp?1.6:1.4,
-        strokeOpacity:isWp?.85:.9, strokeStyle:isWp?'solid':'dashed',
-        fillColor:isWp?'#e5484d':'#ff6b6b', fillOpacity:isWp?.22:.14
-      });
-      poly.setMap(map);
-      poly.on('click',()=>{
-        const tag=isWp
-          ? '<span class="tag ban">限外牌摩托 · 绝不可进</span>'
-          : '<span class="tag" style="border-color:#ff8787;color:#ff8787">限摩托 · 城区绕行</span>';
-        info.setContent('<div class="pop"><h3>'+z.name+'</h3>'+
-          '<div class="row">'+tag+'</div>'+
-          '<div class="desc">'+z.desc+'</div>'+
-          '<div class="row" style="margin-top:6px;color:#9fb0c0">区域为规划近似，实际限行以当地交警公告与导航为准。</div></div>');
-        const c=z.poly[0]; info.open(map,[c[1],c[0]]);
-      });
-    });
+    drawBanZones();
 
     RINGS.forEach((km,i)=>{
       new AMap.Circle({ center:[CENTER[1],CENTER[0]], radius:km*1000,

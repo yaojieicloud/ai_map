@@ -7,7 +7,7 @@ WORKDIR /app
 
 # 服务入口 + 数据层 + 种子 + 地图页面。凭据一律运行时注入，不进镜像层。
 # data/ 在运行时由数据库自动创建并挂 volume 持久化（见 docker-compose.yml）。
-COPY server.js db.js index.html ./
+COPY server.js db.js index.html zone_seed.js seed_zones.js ./
 COPY seed ./seed
 
 # node:alpine 默认以 node 用户(uid 1000)运行，无法在 /app 下建 data/ 或写挂载卷。
