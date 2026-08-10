@@ -226,6 +226,12 @@ __marimo__/
 # Node
 node_modules/
 
+# SQLite 数据库文件（运行时生成，挂 volume 持久化，不进版本库）
+data/
+*.db
+*.db-wal
+*.db-shm
+
 # 校验运行产物
 validation_log*.txt
 validation_report*.json

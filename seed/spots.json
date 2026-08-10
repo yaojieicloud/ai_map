@@ -1,0 +1,1082 @@
+[
+  {
+    "name": "苏州·东山",
+    "lat": 31.08395,
+    "lng": 120.38886,
+    "province": "江苏",
+    "category": "湖",
+    "description": "太湖东岸渔港半岛，环湖公路溜车极佳",
+    "addr": "吴中区",
+    "verified": 1
+  },
+  {
+    "name": "苏州·西山(金庭)",
+    "lat": 31.12072,
+    "lng": 120.28573,
+    "province": "江苏",
+    "category": "湖",
+    "description": "太湖最大岛，林屋洞与缥缈峰环线",
+    "addr": "金庭镇林屋路158号",
+    "verified": 1
+  },
+  {
+    "name": "苏州·光福",
+    "lat": 31.28681,
+    "lng": 120.36827,
+    "province": "江苏",
+    "category": "湖",
+    "description": "太湖渔港+香雪海，湖山小道",
+    "addr": "倪巷村福湖路",
+    "verified": 1
+  },
+  {
+    "name": "无锡·马山",
+    "lat": 31.46314,
+    "lng": 120.12332,
+    "province": "江苏",
+    "category": "湖",
+    "description": "灵山胜境与十里明珠堤环太湖",
+    "addr": "梅梁路16号",
+    "verified": 1
+  },
+  {
+    "name": "无锡·鼋头渚",
+    "lat": 31.52308,
+    "lng": 120.22655,
+    "province": "江苏",
+    "category": "湖",
+    "description": "太湖第一名胜，充山隐秀",
+    "addr": "鼋渚路1号",
+    "verified": 1
+  },
+  {
+    "name": "无锡·蠡湖",
+    "lat": 31.52142,
+    "lng": 120.24859,
+    "province": "江苏",
+    "category": "湖",
+    "description": "城市内湖，环湖绿道",
+    "addr": "双虹路151号",
+    "verified": 1
+  },
+  {
+    "name": "无锡·十八湾",
+    "lat": 31.53594,
+    "lng": 120.17213,
+    "province": "江苏",
+    "category": "湖",
+    "description": "太湖岸线最美公路之一",
+    "addr": "蠡园街道环太湖公路华藏寺对面",
+    "verified": 1
+  },
+  {
+    "name": "宜兴·竺山湖",
+    "lat": 31.47783,
+    "lng": 120.05658,
+    "province": "江苏",
+    "category": "湖",
+    "description": "太湖西岸，周铁镇湖鲜",
+    "addr": "竺山路1号太湖湾旅游度假区(西南角)",
+    "verified": 1
+  },
+  {
+    "name": "常州·太湖湾",
+    "lat": 31.47783,
+    "lng": 120.05658,
+    "province": "江苏",
+    "category": "湖",
+    "description": "嬉戏谷+百水深游，滨湖大道",
+    "addr": "竺山路1号太湖湾旅游度假区(西南角)",
+    "verified": 1
+  },
+  {
+    "name": "吴江·东太湖",
+    "lat": 31.14886,
+    "lng": 120.5985,
+    "province": "江苏",
+    "category": "湖",
+    "description": "苏州湾，东太湖生态园骑行",
+    "addr": "苏震桃公路",
+    "verified": 1
+  },
+  {
+    "name": "吴江·苏州湾",
+    "lat": 31.13585,
+    "lng": 120.58605,
+    "province": "江苏",
+    "category": "湖",
+    "description": "太湖东岸新城，滨水绿道",
+    "addr": "东太湖苏州湾畔",
+    "verified": 1
+  },
+  {
+    "name": "湖州·南太湖",
+    "lat": 30.95733,
+    "lng": 120.10817,
+    "province": "浙江",
+    "category": "湖",
+    "description": "太湖旅游度假区，渔人码头",
+    "addr": "滨湖街道太湖路5788号南太湖旅游度假区",
+    "verified": 1
+  },
+  {
+    "name": "湖州·渔人码头",
+    "lat": 30.95535,
+    "lng": 120.11199,
+    "province": "浙江",
+    "category": "湖",
+    "description": "太湖边看日落",
+    "addr": "滨湖街道湖滨路1号",
+    "verified": 1
+  },
+  {
+    "name": "长兴·图影湿地",
+    "lat": 30.96504,
+    "lng": 120.08679,
+    "province": "浙江",
+    "category": "湖",
+    "description": "太湖湿地，龙之梦旁",
+    "addr": "太湖图影旅游度假区图影大道与横山路交汇处",
+    "verified": 1
+  },
+  {
+    "name": "苏州·石湖",
+    "lat": 31.24363,
+    "lng": 120.59437,
+    "province": "江苏",
+    "category": "湖",
+    "description": "上方山下一汪清水，城市近郊",
+    "addr": "吴中区",
+    "verified": 1
+  },
+  {
+    "name": "阳澄湖(唯亭)",
+    "lat": 31.37519,
+    "lng": 120.78643,
+    "province": "江苏",
+    "category": "湖",
+    "description": "环湖大堤，大闸蟹季",
+    "addr": "工业园区阳澄湖大道188号",
+    "verified": 1
+  },
+  {
+    "name": "昆山·阳澄湖",
+    "lat": 31.45061,
+    "lng": 120.85773,
+    "province": "江苏",
+    "category": "湖",
+    "description": "巴城湖滨，环湖路",
+    "addr": "巴城镇巴解路巴解园内(西北角)",
+    "verified": 1
+  },
+  {
+    "name": "常熟·尚湖",
+    "lat": 31.64438,
+    "lng": 120.68872,
+    "province": "江苏",
+    "category": "湖",
+    "description": "虞山脚下，十里青山半入城",
+    "addr": "虞山街道",
+    "verified": 1
+  },
+  {
+    "name": "常熟·昆承湖",
+    "lat": 31.58532,
+    "lng": 120.74971,
+    "province": "江苏",
+    "category": "湖",
+    "description": "城南湖滨新区",
+    "addr": "常熟市",
+    "verified": 1
+  },
+  {
+    "name": "常州·滆湖",
+    "lat": 31.6417,
+    "lng": 119.8889,
+    "province": "江苏",
+    "category": "湖",
+    "description": "西太湖，长堤驾车",
+    "addr": "清影路与阳湖西路交叉口",
+    "verified": 1
+  },
+  {
+    "name": "金坛·长荡湖",
+    "lat": 31.62261,
+    "lng": 119.5605,
+    "province": "江苏",
+    "category": "湖",
+    "description": "水乡湖泊，环湖大道",
+    "addr": "金坛区",
+    "verified": 1
+  },
+  {
+    "name": "溧阳·天目湖",
+    "lat": 31.31521,
+    "lng": 119.43456,
+    "province": "江苏",
+    "category": "湖",
+    "description": "沙河/大溪水库，山水茶园",
+    "addr": "天目湖镇环湖东路1号",
+    "verified": 1
+  },
+  {
+    "name": "南京·玄武湖",
+    "lat": 32.06945,
+    "lng": 118.81269,
+    "province": "江苏",
+    "category": "湖",
+    "description": "六朝烟水，环湖骑行",
+    "addr": "玄武门路1号钟山风景名胜区西侧",
+    "verified": 1
+  },
+  {
+    "name": "南京·莫愁湖",
+    "lat": 32.03383,
+    "lng": 118.75954,
+    "province": "江苏",
+    "category": "湖",
+    "description": "闹市名湖",
+    "addr": "莫愁湖街道莫愁湖街道水西门大街132号莫愁湖",
+    "verified": 1
+  },
+  {
+    "name": "扬州·瘦西湖",
+    "lat": 32.40963,
+    "lng": 119.4202,
+    "province": "江苏",
+    "category": "湖",
+    "description": "园林湖上，骑行于城墙外",
+    "addr": "大虹桥路28号",
+    "verified": 1
+  },
+  {
+    "name": "高邮湖",
+    "lat": 33.00733,
+    "lng": 119.39383,
+    "province": "江苏",
+    "category": "湖",
+    "description": "淮扬大湖，湖西大堤",
+    "addr": "高邮市",
+    "verified": 1
+  },
+  {
+    "name": "南京·石臼湖",
+    "lat": 31.46746,
+    "lng": 118.88254,
+    "province": "江苏",
+    "category": "湖",
+    "description": "天空之镜，跨湖大桥",
+    "addr": "高淳区",
+    "verified": 1
+  },
+  {
+    "name": "无锡·鹅湖",
+    "lat": 31.50797,
+    "lng": 120.54531,
+    "province": "江苏",
+    "category": "湖",
+    "description": "荡口古镇旁水网",
+    "addr": "鹅湖镇新梁路58号",
+    "verified": 1
+  },
+  {
+    "name": "吴江·元荡",
+    "lat": 31.0684,
+    "lng": 120.87533,
+    "province": "江苏",
+    "category": "湖",
+    "description": "沪苏界湖，紧邻西岑，可环湖",
+    "addr": "吴江区",
+    "verified": 1
+  },
+  {
+    "name": "吴江·汾湖",
+    "lat": 31.00908,
+    "lng": 120.83302,
+    "province": "江苏",
+    "category": "湖",
+    "description": "两省一市交界湖，芦墟",
+    "addr": "芦墟镇汾湖园路303号",
+    "verified": 1
+  },
+  {
+    "name": "嘉兴·南北湖",
+    "lat": 30.37251,
+    "lng": 120.8474,
+    "province": "浙江",
+    "category": "湖",
+    "description": "山海湖俱全，杭州湾畔",
+    "addr": "澉浦镇331县道",
+    "verified": 1
+  },
+  {
+    "name": "江阴·鹅鼻嘴(长江)",
+    "lat": 31.9351,
+    "lng": 120.27683,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "黄山炮台看长江入海",
+    "addr": "山前路288号",
+    "verified": 1
+  },
+  {
+    "name": "靖江·牧城公园(长江)",
+    "lat": 31.97916,
+    "lng": 120.30862,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "对岸江滨湿地",
+    "addr": "滨江新城",
+    "verified": 1
+  },
+  {
+    "name": "南通·狼山(长江)",
+    "lat": 31.96286,
+    "lng": 120.87914,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "江海交汇，五山滨江",
+    "addr": "长江南路南通联盈公寓酒店",
+    "verified": 1
+  },
+  {
+    "name": "如皋·长江镇",
+    "lat": 32.10334,
+    "lng": 120.60394,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "长青沙岛江堤",
+    "addr": "长江镇华江中路88号",
+    "verified": 1
+  },
+  {
+    "name": "张家港·香山",
+    "lat": 31.87,
+    "lng": 120.55,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "临江小山，香山梅岭",
+    "addr": "",
+    "verified": 0
+  },
+  {
+    "name": "南京·幕燕滨江",
+    "lat": 32.12843,
+    "lng": 118.79622,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "幕府山滨江风光带",
+    "addr": "永济大道9号",
+    "verified": 1
+  },
+  {
+    "name": "镇江·北固山",
+    "lat": 32.21664,
+    "lng": 119.4573,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "长江三山，江山一览",
+    "addr": "东吴路3号",
+    "verified": 1
+  },
+  {
+    "name": "扬州·瓜洲古渡",
+    "lat": 32.24975,
+    "lng": 119.39143,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "长江古渡口",
+    "addr": "瓜洲镇古运河下游与长江交汇处",
+    "verified": 1
+  },
+  {
+    "name": "太仓·郑和公园",
+    "lat": 31.59841,
+    "lng": 121.24865,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "长江口南岸",
+    "addr": "南环路1号",
+    "verified": 1
+  },
+  {
+    "name": "常熟·铁黄沙",
+    "lat": 31.79355,
+    "lng": 120.8496,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "长江洲岛(开放情况需确认)",
+    "addr": "海虞镇望虞河口外侧",
+    "verified": 1
+  },
+  {
+    "name": "苏州·枫桥(运河)",
+    "lat": 31.31203,
+    "lng": 120.56628,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "京杭运河古渡寒山寺",
+    "addr": "苏州市枫桥风景名胜区(西北角)",
+    "verified": 1
+  },
+  {
+    "name": "无锡·清名桥(运河)",
+    "lat": 31.55733,
+    "lng": 120.31856,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "运河水弄堂",
+    "addr": "永乐路与南长街交汇处",
+    "verified": 1
+  },
+  {
+    "name": "常州·运河五号",
+    "lat": 31.78819,
+    "lng": 119.93671,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "运河工业遗存",
+    "addr": "三堡街141号(近西仓桥)",
+    "verified": 1
+  },
+  {
+    "name": "扬州·古运河",
+    "lat": 31.56609,
+    "lng": 120.30797,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "城南运河夜游",
+    "addr": "南长街与永乐路交汇处(南禅寺地铁站8号口步行130米)",
+    "verified": 1
+  },
+  {
+    "name": "吴江·太浦河(平望)",
+    "lat": 30.9813,
+    "lng": 120.64114,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "太浦河沿线，你最爱的沿河溜车段",
+    "addr": "莺湖路76号",
+    "verified": 1
+  },
+  {
+    "name": "太浦河·芦墟段",
+    "lat": 31.02025,
+    "lng": 120.80418,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "太浦河下游，水清岸绿",
+    "addr": "黎里镇318国道芦墟段南侧太浦河桥东400米",
+    "verified": 1
+  },
+  {
+    "name": "太浦河·横扇段",
+    "lat": 30.99956,
+    "lng": 120.59749,
+    "province": "江苏",
+    "category": "江·河",
+    "description": "太浦河东岸田园",
+    "addr": "吴江区",
+    "verified": 1
+  },
+  {
+    "name": "海宁·盐官(钱塘江)",
+    "lat": 30.40199,
+    "lng": 120.5512,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "钱塘江观潮第一镇",
+    "addr": "盐官镇春熙路80号",
+    "verified": 1
+  },
+  {
+    "name": "杭州·钱塘江(之江)",
+    "lat": 30.19633,
+    "lng": 120.13453,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "九溪烟树入江",
+    "addr": "西湖街道之江路200号",
+    "verified": 1
+  },
+  {
+    "name": "富阳·富春江",
+    "lat": 29.87616,
+    "lng": 119.78399,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "天下佳山水，古今推富春",
+    "addr": "富阳区",
+    "verified": 1
+  },
+  {
+    "name": "桐庐·富春江",
+    "lat": 29.71647,
+    "lng": 119.65353,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "桐君山严子陵钓台",
+    "addr": "富春江镇春江路1号",
+    "verified": 1
+  },
+  {
+    "name": "建德·新安江",
+    "lat": 29.49557,
+    "lng": 119.38384,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "水清雾奇，清凉江城",
+    "addr": "建德市",
+    "verified": 1
+  },
+  {
+    "name": "绍兴·曹娥江",
+    "lat": 30.11459,
+    "lng": 120.65661,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "上虞江畔",
+    "addr": "越城区",
+    "verified": 1
+  },
+  {
+    "name": "宁波·三江口",
+    "lat": 29.87348,
+    "lng": 121.56023,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "甬江姚江奉化江汇流",
+    "addr": "外马路17号(老外滩)50米内",
+    "verified": 1
+  },
+  {
+    "name": "嘉兴·月河(运河)",
+    "lat": 30.77083,
+    "lng": 120.74998,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "古运河水街",
+    "addr": "新嘉街道建国北路22号",
+    "verified": 1
+  },
+  {
+    "name": "金华·婺江",
+    "lat": 29.08897,
+    "lng": 119.62659,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "三江交汇城市江滨",
+    "addr": "婺城区",
+    "verified": 1
+  },
+  {
+    "name": "义乌·江滨",
+    "lat": 29.31343,
+    "lng": 120.0978,
+    "province": "浙江",
+    "category": "江·河",
+    "description": "义乌江绿道",
+    "addr": "江滨北路333号",
+    "verified": 1
+  },
+  {
+    "name": "泾县·桃花潭(青弋江)",
+    "lat": 31.32161,
+    "lng": 118.3728,
+    "province": "安徽",
+    "category": "江·河",
+    "description": "青弋江上，李白桃花潭",
+    "addr": "镜湖区",
+    "verified": 1
+  },
+  {
+    "name": "周庄",
+    "lat": 31.11474,
+    "lng": 120.85091,
+    "province": "江苏",
+    "category": "古镇",
+    "description": "中国第一水乡",
+    "addr": "周庄镇全福路43号",
+    "verified": 1
+  },
+  {
+    "name": "同里",
+    "lat": 31.155,
+    "lng": 120.72377,
+    "province": "江苏",
+    "category": "古镇",
+    "description": "退思园与水巷",
+    "addr": "中川南路1号",
+    "verified": 1
+  },
+  {
+    "name": "甪直",
+    "lat": 31.26952,
+    "lng": 120.87308,
+    "province": "江苏",
+    "category": "古镇",
+    "description": "江南桥都",
+    "addr": "光辉路28号",
+    "verified": 1
+  },
+  {
+    "name": "锦溪",
+    "lat": 31.17512,
+    "lng": 120.90059,
+    "province": "江苏",
+    "category": "古镇",
+    "description": "陈墓水乡，古莲桥",
+    "addr": "邵甸港路18号",
+    "verified": 1
+  },
+  {
+    "name": "千灯",
+    "lat": 31.26526,
+    "lng": 121.00125,
+    "province": "江苏",
+    "category": "古镇",
+    "description": "昆曲故里",
+    "addr": "尚书路1号",
+    "verified": 1
+  },
+  {
+    "name": "震泽",
+    "lat": 30.91483,
+    "lng": 120.50515,
+    "province": "江苏",
+    "category": "古镇",
+    "description": "太湖畔丝业古镇",
+    "addr": "宝塔街10号",
+    "verified": 1
+  },
+  {
+    "name": "黎里",
+    "lat": 30.98895,
+    "lng": 120.71139,
+    "province": "江苏",
+    "category": "古镇",
+    "description": "六角亭长廊",
+    "addr": "浒泾街30号",
+    "verified": 1
+  },
+  {
+    "name": "芦墟",
+    "lat": 31.00754,
+    "lng": 120.83813,
+    "province": "江苏",
+    "category": "古镇",
+    "description": "太浦河边的老镇",
+    "addr": "吴江区",
+    "verified": 1
+  },
+  {
+    "name": "木渎",
+    "lat": 31.2524,
+    "lng": 120.51207,
+    "province": "江苏",
+    "category": "古镇",
+    "description": "吴中古镇，灵岩山脚",
+    "addr": "木渎镇山塘街188号",
+    "verified": 1
+  },
+  {
+    "name": "桐乡·乌镇",
+    "lat": 30.74898,
+    "lng": 120.48617,
+    "province": "浙江",
+    "category": "古镇",
+    "description": "枕水江南",
+    "addr": "石佛南路18号",
+    "verified": 1
+  },
+  {
+    "name": "嘉善·西塘",
+    "lat": 30.94294,
+    "lng": 120.8937,
+    "province": "浙江",
+    "category": "古镇",
+    "description": "烟雨长廊",
+    "addr": "西塘镇南苑路258号",
+    "verified": 1
+  },
+  {
+    "name": "湖州·南浔",
+    "lat": 30.88091,
+    "lng": 120.4399,
+    "province": "浙江",
+    "category": "古镇",
+    "description": "丝商巨宅，百间楼",
+    "addr": "南浔镇东塘路古镇东大门",
+    "verified": 1
+  },
+  {
+    "name": "湖州·新市",
+    "lat": 30.61204,
+    "lng": 120.28847,
+    "province": "浙江",
+    "category": "古镇",
+    "description": "运河活水老镇",
+    "addr": "胡家文路",
+    "verified": 1
+  },
+  {
+    "name": "湖州·荻港",
+    "lat": 30.75825,
+    "lng": 120.15877,
+    "province": "浙江",
+    "category": "古镇",
+    "description": "桑基鱼塘古村",
+    "addr": "和孚镇荻港村南浔荻港景区附近",
+    "verified": 1
+  },
+  {
+    "name": "千岛湖·芹川",
+    "lat": 29.51872,
+    "lng": 118.6082,
+    "province": "浙江",
+    "category": "古镇",
+    "description": "明清徽派古村(距圆心约263km，远途备选)",
+    "addr": "浪川乡芹川村213号2楼东北方向170米",
+    "verified": 1
+  },
+  {
+    "name": "兰溪·诸葛八卦村",
+    "lat": 29.24785,
+    "lng": 119.29643,
+    "province": "浙江",
+    "category": "古镇",
+    "description": "徽派八卦古村(衢江畔)",
+    "addr": "330国道",
+    "verified": 1
+  },
+  {
+    "name": "泾县·查济",
+    "lat": 30.51368,
+    "lng": 118.03439,
+    "province": "安徽",
+    "category": "古镇",
+    "description": "徽州千年古村(约258km，远途备选)",
+    "addr": "桃花潭镇查济村",
+    "verified": 1
+  },
+  {
+    "name": "德清·莫干山",
+    "lat": 30.60708,
+    "lng": 119.86647,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "竹海民宿，盘山公路",
+    "addr": "莫干山",
+    "verified": 1
+  },
+  {
+    "name": "德清·下渚湖",
+    "lat": 30.51516,
+    "lng": 120.05142,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "江南最大湿地",
+    "addr": "德清县",
+    "verified": 1
+  },
+  {
+    "name": "安吉·竹海(灵峰)",
+    "lat": 30.54155,
+    "lng": 119.68345,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "中国大竹海，浒溪",
+    "addr": "灵峰街道霞泉村上村自然村014号",
+    "verified": 1
+  },
+  {
+    "name": "安吉·赋石水库",
+    "lat": 30.62771,
+    "lng": 119.49317,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "西苕溪上水库",
+    "addr": "安吉县",
+    "verified": 1
+  },
+  {
+    "name": "安吉·龙王山",
+    "lat": 30.38145,
+    "lng": 119.40396,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "西苕溪源头，原始森林",
+    "addr": "安吉县",
+    "verified": 1
+  },
+  {
+    "name": "临安·青山湖",
+    "lat": 30.23536,
+    "lng": 119.77506,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "水上森林",
+    "addr": "锦北街道柳庄驿站出入口",
+    "verified": 1
+  },
+  {
+    "name": "临安·太湖源",
+    "lat": 30.40716,
+    "lng": 119.55953,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "东苕溪源头",
+    "addr": "太湖源镇白沙村郑家坪1号",
+    "verified": 1
+  },
+  {
+    "name": "临安·天目山",
+    "lat": 30.32979,
+    "lng": 119.44181,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "大树华盖，禅源寺",
+    "addr": "",
+    "verified": 1
+  },
+  {
+    "name": "桐庐·瑶琳",
+    "lat": 29.8858,
+    "lng": 119.53815,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "分水江畔溶洞",
+    "addr": "瑶琳镇仙境路",
+    "verified": 1
+  },
+  {
+    "name": "建德·大慈岩",
+    "lat": 29.31273,
+    "lng": 119.29018,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "江南悬空寺，新安江畔",
+    "addr": "大慈岩镇大慈岩景区",
+    "verified": 1
+  },
+  {
+    "name": "诸暨·五泄",
+    "lat": 29.72643,
+    "lng": 120.04841,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "五叠飞瀑，浦阳江源",
+    "addr": "五泄镇",
+    "verified": 1
+  },
+  {
+    "name": "浦江·仙华山",
+    "lat": 29.51984,
+    "lng": 119.89451,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "浦阳江畔奇峰",
+    "addr": "",
+    "verified": 1
+  },
+  {
+    "name": "绍兴·兰亭",
+    "lat": 29.92603,
+    "lng": 120.49987,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "曲水流觞，书法圣地",
+    "addr": "兰亭街道兰亭村(奇石王宫景区西北49.1公里)",
+    "verified": 1
+  },
+  {
+    "name": "宁波·四明湖",
+    "lat": 29.93491,
+    "lng": 121.07484,
+    "province": "浙江",
+    "category": "山·溪",
+    "description": "红杉水杉，四明山脚",
+    "addr": "梁弄镇",
+    "verified": 1
+  },
+  {
+    "name": "宁国·板桥",
+    "lat": 30.62323,
+    "lng": 118.98935,
+    "province": "安徽",
+    "category": "山·溪",
+    "description": "原始森林，西津河源",
+    "addr": "南山街道宁阳公园对面长乐路",
+    "verified": 1
+  },
+  {
+    "name": "郎溪·伍员山",
+    "lat": 31.24675,
+    "lng": 119.36251,
+    "province": "安徽",
+    "category": "山·溪",
+    "description": "苏皖界山",
+    "addr": "402县道402县",
+    "verified": 1
+  },
+  {
+    "name": "宣城·敬亭山",
+    "lat": 30.97902,
+    "lng": 118.72513,
+    "province": "安徽",
+    "category": "山·溪",
+    "description": "相看两不厌，水阳江畔",
+    "addr": "昭亭北路敬亭山东大门双塔寺对面",
+    "verified": 1
+  },
+  {
+    "name": "广德·太极洞",
+    "lat": 31.11776,
+    "lng": 119.60928,
+    "province": "安徽",
+    "category": "山·溪",
+    "description": "华东第一洞，界牌",
+    "addr": "新杭镇石龙山境内",
+    "verified": 1
+  },
+  {
+    "name": "杭州·西湖",
+    "lat": 30.22269,
+    "lng": 120.12136,
+    "province": "浙江",
+    "category": "其他",
+    "description": "三面云山一面城",
+    "addr": "西湖街道龙井路1号",
+    "verified": 1
+  },
+  {
+    "name": "杭州·西溪",
+    "lat": 30.25508,
+    "lng": 120.06116,
+    "province": "浙江",
+    "category": "其他",
+    "description": "城市湿地，秋雪庵",
+    "addr": "天目山路518号",
+    "verified": 1
+  },
+  {
+    "name": "杭州·湘湖",
+    "lat": 30.13226,
+    "lng": 120.21712,
+    "province": "浙江",
+    "category": "其他",
+    "description": "萧山姊妹湖",
+    "addr": "湘湖路132号",
+    "verified": 1
+  },
+  {
+    "name": "绍兴·鉴湖",
+    "lat": 30.04763,
+    "lng": 120.47344,
+    "province": "浙江",
+    "category": "其他",
+    "description": "黄酒之源，湖塘江桥",
+    "addr": "柯岩大道558号",
+    "verified": 1
+  },
+  {
+    "name": "绍兴·东湖",
+    "lat": 29.99845,
+    "lng": 120.63205,
+    "province": "浙江",
+    "category": "其他",
+    "description": "峭壁清池，浙东名湖",
+    "addr": "皋埠街道云东路",
+    "verified": 1
+  },
+  {
+    "name": "宁波·东钱湖",
+    "lat": 29.76452,
+    "lng": 121.66219,
+    "province": "浙江",
+    "category": "其他",
+    "description": "浙东第一湖，环湖骑行",
+    "addr": "鄞州区",
+    "verified": 1
+  },
+  {
+    "name": "慈溪·杭州湾湿地",
+    "lat": 30.3144,
+    "lng": 121.15945,
+    "province": "浙江",
+    "category": "其他",
+    "description": "杭州湾跨海大桥旁",
+    "addr": "滨海二路(三八江路西1000米)",
+    "verified": 1
+  },
+  {
+    "name": "嘉兴·南湖",
+    "lat": 30.75368,
+    "lng": 120.75314,
+    "province": "浙江",
+    "category": "其他",
+    "description": "红船烟雨楼",
+    "addr": "南溪西路1号",
+    "verified": 1
+  },
+  {
+    "name": "长兴·仙山湖",
+    "lat": 30.89466,
+    "lng": 119.6038,
+    "province": "浙江",
+    "category": "其他",
+    "description": "湖岛湿地",
+    "addr": "泗安镇仙山村仙山湖景区内",
+    "verified": 1
+  },
+  {
+    "name": "千岛湖",
+    "lat": 29.54508,
+    "lng": 119.05517,
+    "province": "浙江",
+    "category": "其他",
+    "description": "千岛碧水，环湖赛道",
+    "addr": "千岛湖镇",
+    "verified": 1
+  },
+  {
+    "name": "宣城·宛陵湖",
+    "lat": 30.92379,
+    "lng": 118.75379,
+    "province": "安徽",
+    "category": "其他",
+    "description": "城市湖泊",
+    "addr": "水阳江大道南侧",
+    "verified": 1
+  },
+  {
+    "name": "广德·卢村水库",
+    "lat": 30.79757,
+    "lng": 119.44119,
+    "province": "安徽",
+    "category": "其他",
+    "description": "卢湖竹海",
+    "addr": "广德市",
+    "verified": 1
+  },
+  {
+    "name": "郎溪·南漪湖",
+    "lat": 31.08908,
+    "lng": 118.97503,
+    "province": "安徽",
+    "category": "其他",
+    "description": "皖南大湖，湖滨",
+    "addr": "宣州区",
+    "verified": 1
+  },
+  {
+    "name": "宁国·青龙湾",
+    "lat": 30.50927,
+    "lng": 118.82673,
+    "province": "安徽",
+    "category": "其他",
+    "description": "港口湾水库，湖光山色",
+    "addr": "竹峰街道桥头铺村周塘码头",
+    "verified": 1
+  }
+]

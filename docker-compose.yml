@@ -1,7 +1,7 @@
 # 西岑摩托车可骑地图 —— 容器编排
 #
 # 用法（在有 Docker 的机器 / ECS 上）：
-#   1. 复制 .env.example 为 .env，填入真实高德凭据
+#   1. 复制 .env.example 为 .env，填入真实高德凭据与写入口令
 #   2. docker compose up -d --build
 #
 # compose 会自动读取同目录 .env 文件，镜像内不含任何密钥。
@@ -18,3 +18,10 @@ services:
       - AMAP_WEB_KEY=${AMAP_WEB_KEY:?请在 .env 中配置 AMAP_WEB_KEY}
       - AMAP_JS_KEY=${AMAP_JS_KEY:?请在 .env 中配置 AMAP_JS_KEY}
       - AMAP_JS_SECURITY=${AMAP_JS_SECURITY:?请在 .env 中配置 AMAP_JS_SECURITY}
+      - AUTH_TOKEN=${AUTH_TOKEN:?请在 .env 中配置 AUTH_TOKEN（收藏/打卡写接口口令）}
+    volumes:
+      # 数据库持久化：收藏/打卡记录不随容器重建丢失
+      - moto-data:/app/data
+
+volumes:
+  moto-data:

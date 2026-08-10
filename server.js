@@ -1,7 +1,7 @@
 /**
- * 服务端：静态文件 + 高德驾车路线代理(/api/driving)
+ * 服务端：静态文件 + 高德驾车路线代理 + 去处数据 REST API
  *
- * 全部高德凭据均从环境变量读取，源码不含任何明文 Key。
+ * 全部凭据均从环境变量读取，源码不含任何明文 Key。
  * 本地开发：复制 .env.example 为 .env 填入真实值，再 node server.js
  * 容器部署：docker compose 会自动读取同目录 .env
  *
@@ -9,6 +9,16 @@
  *   AMAP_WEB_KEY      高德 Web 服务 Key —— 仅服务端使用，不下发浏览器
  *   AMAP_JS_KEY       高德 JS API Key —— 注入前端，需在高德控制台配域名白名单
  *   AMAP_JS_SECURITY  高德 JS 安全密钥 —— 注入前端，与上面的 JS Key 配对
+ *   AUTH_TOKEN        写接口口令 —— 收藏/打卡等修改操作需在请求头带 X-Auth-Token
+ *
+ * 接口一览：
+ *   GET    /api/spots?q=&cat=&province=&fav=   列表 + 搜索 + 筛选
+ *   GET    /api/spots/:id                      详情（含打卡记录）
+ *   GET    /api/stats                          汇总统计
+ *   PUT    /api/spots/:id/favorite   [鉴权]    收藏 / 取消收藏
+ *   POST   /api/spots/:id/visits     [鉴权]    新增打卡
+ *   DELETE /api/visits/:id           [鉴权]    删除打卡
+ *   GET    /api/driving                        驾车路线代理
  */
 const http = require('http');
 const https = require('https');
@@ -34,6 +44,7 @@ const DIR = __dirname;
 const AMAP_KEY = process.env.AMAP_WEB_KEY || '';
 const AMAP_JS_KEY = process.env.AMAP_JS_KEY || '';
 const AMAP_JS_SECURITY = process.env.AMAP_JS_SECURITY || '';
+const AUTH_TOKEN = process.env.AUTH_TOKEN || '';
 const STRATEGY = 7; // 不走高架且不走高速
 
 // 启动即校验，避免带着空 Key 跑起来后才在浏览器里报错
@@ -41,14 +52,48 @@ const missing = [];
 if (!AMAP_KEY) missing.push('AMAP_WEB_KEY');
 if (!AMAP_JS_KEY) missing.push('AMAP_JS_KEY');
 if (!AMAP_JS_SECURITY) missing.push('AMAP_JS_SECURITY');
+if (!AUTH_TOKEN) missing.push('AUTH_TOKEN');
 if (missing.length) {
   console.error('[启动失败] 缺少环境变量: ' + missing.join(', '));
-  console.error('请复制 .env.example 为 .env 并填入高德凭据，或在容器运行时用 -e 注入。');
+  console.error('请复制 .env.example 为 .env 并填入配置，或在容器运行时用 -e 注入。');
   process.exit(1);
 }
 
+const dao = require('./db.js');
+const seedResult = dao.seedIfEmpty();
+if (seedResult.seeded) console.log('[初始化] 已导入种子数据 ' + seedResult.count + ' 条');
+
 const MIME = { '.html':'text/html', '.js':'application/javascript', '.css':'text/css',
   '.json':'application/json', '.png':'image/png', '.jpg':'image/jpeg', '.svg':'image/svg+xml' };
+
+function sendJson(res, code, obj) {
+  res.writeHead(code, {'Content-Type':'application/json; charset=utf-8'});
+  res.end(JSON.stringify(obj));
+}
+
+/** 写接口鉴权：请求头 X-Auth-Token 需与 AUTH_TOKEN 一致。用等长比较降低时序侧信道风险 */
+function authorized(req) {
+  const got = req.headers['x-auth-token'] || '';
+  if (got.length !== AUTH_TOKEN.length) return false;
+  let diff = 0;
+  for (let i = 0; i < AUTH_TOKEN.length; i++) diff |= got.charCodeAt(i) ^ AUTH_TOKEN.charCodeAt(i);
+  return diff === 0;
+}
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let b = '';
+    req.on('data', c => {
+      b += c;
+      if (b.length > 1e6) { reject(new Error('body too large')); req.destroy(); }
+    });
+    req.on('end', () => {
+      if (!b) return resolve({});
+      try { resolve(JSON.parse(b)); } catch (e) { reject(new Error('invalid json')); }
+    });
+    req.on('error', reject);
+  });
+}
 
 function amapDriving(origin, destination) {
   return new Promise((resolve, reject) => {
@@ -84,8 +129,78 @@ function amapDriving(origin, destination) {
   });
 }
 
+/** 去处数据 API 路由。返回 true 表示已处理该请求 */
+async function handleApi(req, res, u) {
+  const p = u.pathname;
+  const m = req.method;
+
+  if (p === '/api/spots' && m === 'GET') {
+    sendJson(res, 200, dao.listSpots({
+      q:        (u.searchParams.get('q') || '').trim(),
+      category: u.searchParams.get('cat') || '',
+      province: u.searchParams.get('province') || '',
+      favorited: u.searchParams.get('fav') || ''
+    }));
+    return true;
+  }
+
+  if (p === '/api/stats' && m === 'GET') { sendJson(res, 200, dao.stats()); return true; }
+
+  let mt = p.match(/^\/api\/spots\/(\d+)$/);
+  if (mt && m === 'GET') {
+    const s = dao.getSpot(+mt[1]);
+    s ? sendJson(res, 200, s) : sendJson(res, 404, { error: '去处不存在' });
+    return true;
+  }
+
+  // ↓↓↓ 以下为写操作，一律需要口令 ↓↓↓
+  mt = p.match(/^\/api\/spots\/(\d+)\/favorite$/);
+  if (mt && m === 'PUT') {
+    if (!authorized(req)) { sendJson(res, 401, { error: '口令无效' }); return true; }
+    const body = await readBody(req);
+    const ok = dao.setFavorite(+mt[1], !!body.favorited);
+    ok ? sendJson(res, 200, { id: +mt[1], favorited: !!body.favorited })
+       : sendJson(res, 404, { error: '去处不存在' });
+    return true;
+  }
+
+  mt = p.match(/^\/api\/spots\/(\d+)\/visits$/);
+  if (mt && m === 'POST') {
+    if (!authorized(req)) { sendJson(res, 401, { error: '口令无效' }); return true; }
+    const body = await readBody(req);
+    if (!body.visited_on || !/^\d{4}-\d{2}-\d{2}$/.test(body.visited_on)) {
+      sendJson(res, 400, { error: '缺少或格式错误的 visited_on，应为 YYYY-MM-DD' });
+      return true;
+    }
+    const dist = body.distance === '' || body.distance == null ? null : Number(body.distance);
+    if (dist !== null && (!isFinite(dist) || dist < 0)) {
+      sendJson(res, 400, { error: 'distance 应为非负数字' });
+      return true;
+    }
+    const v = dao.addVisit(+mt[1], {
+      visited_on: body.visited_on,
+      distance: dist,
+      weather: String(body.weather || '').slice(0, 50),
+      note: String(body.note || '').slice(0, 500)
+    });
+    v ? sendJson(res, 201, v) : sendJson(res, 404, { error: '去处不存在' });
+    return true;
+  }
+
+  mt = p.match(/^\/api\/visits\/(\d+)$/);
+  if (mt && m === 'DELETE') {
+    if (!authorized(req)) { sendJson(res, 401, { error: '口令无效' }); return true; }
+    dao.deleteVisit(+mt[1]) ? sendJson(res, 200, { deleted: +mt[1] })
+                            : sendJson(res, 404, { error: '记录不存在' });
+    return true;
+  }
+
+  return false;
+}
+
 const server = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://localhost');
+
   if (u.pathname === '/api/driving') {
     const origin = u.searchParams.get('origin');
     const destination = u.searchParams.get('destination');
@@ -95,10 +210,26 @@ const server = http.createServer((req, res) => {
       .catch(e => { res.writeHead(502, {'Content-Type':'application/json'}); res.end(JSON.stringify({error:String(e.message||e)})); });
     return;
   }
+
+  if (u.pathname.startsWith('/api/')) {
+    handleApi(req, res, u)
+      .then(handled => { if (!handled) sendJson(res, 404, { error: '接口不存在' }); })
+      .catch(e => sendJson(res, 400, { error: String(e.message || e) }));
+    return;
+  }
+
   let p = decodeURIComponent(u.pathname);
   if (p === '/' || p === '/index.html' || p === '/index') p = '/index.html';
   const fp = path.join(DIR, p);
   if (!fp.startsWith(DIR)) { res.writeHead(403); return res.end('forbidden'); }
+
+  // 阻断对敏感目录/文件的 HTTP 访问：数据库、种子、数据访问层源码
+  const rel = fp.slice(DIR.length + 1).replace(/\\/g, '/');
+  const blocked = /^(data|seed)\//.test(rel) ||
+                  /\.db(-wal|-shm)?$/.test(rel) ||
+                  /^(db|db\.js|\.env)$/.test(rel);
+  if (blocked) { res.writeHead(403); return res.end('forbidden'); }
+
   fs.readFile(fp, (err, data) => {
     if (err) { res.writeHead(404); return res.end('not found'); }
     const ext = path.extname(fp);
