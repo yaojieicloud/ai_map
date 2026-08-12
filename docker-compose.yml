@@ -19,6 +19,13 @@ services:
       - AMAP_JS_KEY=${AMAP_JS_KEY:?请在 .env 中配置 AMAP_JS_KEY}
       - AMAP_JS_SECURITY=${AMAP_JS_SECURITY:?请在 .env 中配置 AMAP_JS_SECURITY}
       - AUTH_TOKEN=${AUTH_TOKEN:?请在 .env 中配置 AUTH_TOKEN（收藏/打卡写接口口令）}
+      # LLM 智能路线规划（仅服务端使用，前端不接触）
+      - LLM_BASE_URL=${LLM_BASE_URL}
+      - LLM_API_KEY=${LLM_API_KEY}
+      - LLM_MODEL=${LLM_MODEL:-qwen3.7-plus}
+      - LLM_FALLBACK_BASE_URL=${LLM_FALLBACK_BASE_URL}
+      - LLM_FALLBACK_API_KEY=${LLM_FALLBACK_API_KEY}
+      - LLM_FALLBACK_MODEL=${LLM_FALLBACK_MODEL:-deepseek-v4-flash}
     volumes:
       # 数据库持久化：收藏/打卡记录不随容器重建丢失
       - moto-data:/app/data

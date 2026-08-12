@@ -152,8 +152,21 @@
     <select id="province" class="sel"><option value="all">全部省份</option></select>
   </div>
   <div class="sec">
-    <p class="sec-title">写入口令（收藏 / 打卡需填）</p>
-    <input id="token" class="inp" type="password" placeholder="AUTH_TOKEN，仅本地保存" autocomplete="off" />
+    <p class="sec-title">智能路线规划（LLM）</p>
+    <div class="filters" id="modeSel">
+      <button data-mode="时间优先">时间优先</button>
+      <button data-mode="风景优先" class="active">风景优先</button>
+      <button data-mode="自定义">自定义</button>
+    </div>
+    <textarea id="intent" class="inp" style="margin-top:8px;min-height:46px;display:none;width:100%;resize:vertical" placeholder="描述你的要求（如：想沿湖边走，午餐在太湖边）"></textarea>
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button class="btn-primary" id="pickEnd" style="flex:1">点地图选终点</button>
+      <button class="btn-primary" id="pickVia" style="flex:1;background:#5fd38a;color:#04121a">加途经点</button>
+    </div>
+    <div id="planPts" style="font-size:11px;color:var(--txt2);margin-top:8px;line-height:1.7"></div>
+    <button class="btn-primary" id="doPlan2" style="margin-top:10px">规划路线</button>
+    <div id="planResult" style="margin-top:10px;font-size:12px;line-height:1.6"></div>
+    <button id="logoutBtn" style="margin-top:14px;width:100%;background:transparent;color:var(--txt2);border:1px solid var(--line);border-radius:7px;padding:7px;font-size:12px;cursor:pointer">退出登录</button>
   </div>
   <div id="listSec">
     <div id="listHead"><span>按距离由近到远</span><span id="cnt"></span></div>
@@ -182,6 +195,7 @@ const CENTER = [31.02, 120.93];           // [lat,lng] 西岑(青浦金泽)
 const RINGS  = [50,100,150,200,250];       // km
 const CAT_COLOR = {'湖':'#3b9eff','江·河':'#22d3ee','古镇':'#b889f0','山·溪':'#5fd38a','其他':'#f0a45f'};
 const provColor = {'江苏':'#3b9eff','浙江':'#5fd38a','安徽':'#f0a45f'};
+const MODE_STRATEGY = {'时间优先':6,'风景优先':11,'自定义':7};
 
 /* ============ 限行区：真实行政区边界由 /api/zones 提供（见 drawBanZones） ============ */
 
@@ -240,18 +254,6 @@ let total = 0;
 let curCat = 'all', curProv = 'all', showFav = false, curQuery = '';
 let map=null, info=null, driving=null, routeLine=null;
 const markersById = {};
-
-/* ============ 口令（localStorage 持久化，仅存浏览器本地） ============ */
-function getToken(){
-  const inp=document.getElementById('token');
-  let t=(inp.value||'').trim();
-  if(t){ localStorage.setItem('moto_token', t); return t; }
-  t=(localStorage.getItem('moto_token')||'').trim();
-  if(t) return t;
-  t=(prompt('请输入写入口令（AUTH_TOKEN）')||'').trim();
-  if(t){ inp.value=t; localStorage.setItem('moto_token', t); }
-  return t;
-}
 
 /* ============ 数据加载 ============ */
 function applyFilters(){
@@ -406,9 +408,8 @@ function renderDetail(d){
 }
 
 function toggleFav(d){
-  const t=getToken(); if(!t) return;
   fetch('/api/spots/'+d.id+'/favorite',{
-    method:'PUT', headers:{'X-Auth-Token':t,'Content-Type':'application/json'},
+    method:'PUT', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({favorited:!d.favorited})
   }).then(r=>r.json()).then(j=>{
     if(j.error){ alert(j.error); return; }
@@ -420,14 +421,13 @@ function toggleFav(d){
   });
 }
 function submitVisit(d){
-  const t=getToken(); if(!t) return;
   const date=document.getElementById('vDate').value;
   if(!date){ alert('请填写打卡日期'); return; }
   const distRaw=document.getElementById('vDist').value;
   const body={ visited_on:date, distance: distRaw==='' ? null : Number(distRaw),
     weather:document.getElementById('vWeather').value, note:document.getElementById('vNote').value };
   fetch('/api/spots/'+d.id+'/visits',{
-    method:'POST', headers:{'X-Auth-Token':t,'Content-Type':'application/json'},
+    method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify(body)
   }).then(r=>r.json()).then(j=>{
     if(j.error){ alert(j.error); return; }
@@ -435,9 +435,8 @@ function submitVisit(d){
   });
 }
 function deleteVisit(d, vid){
-  const t=getToken(); if(!t) return;
   if(!confirm('确认删除这条打卡记录？')) return;
-  fetch('/api/visits/'+vid, {method:'DELETE', headers:{'X-Auth-Token':t}})
+  fetch('/api/visits/'+vid, {method:'DELETE'})
     .then(r=>r.json()).then(()=>openDetail(d));
 }
 
@@ -449,8 +448,8 @@ function showMapError(msg){
 function navUrlFor(s){
   const orig=[CENTER[1],CENTER[0]];
   return 'https://uri.amap.com/navigation?from='+orig[0]+','+orig[1]+',西岑'+
-    '&to='+s.lng+','+s.lat+','+encodeURIComponent(s.name)+
-    '&mode=car&policy=1&src=motorcycle&coordinate=gaode&callnative=1';
+    '&to='+s.lng+','+s.lat+','+encodeURIComponent(s.name||'终点')+
+    '&mode=motorcycle&policy=1&src=motorcycle&coordinate=gaode&callnative=1';
 }
 const ROUTE_COLOR='#19b562';
 function clearRoute(){ if(routeLine){ map.remove(routeLine); routeLine=null; } }
@@ -509,6 +508,101 @@ function fallbackPlan(s, orig, dest){
     } else { info.setContent(buildResultEl(s, null)); info.open(map,[+s.lng,+s.lat]); }
   });
 }
+/* ============ 智能规划（LLM） ============ */
+let planMode = '风景优先';
+let pickMode = null;          // null | 'end' | 'via'
+let planEnd = null;           // {lng,lat,name}
+let planVia = [];             // [{lng,lat,name}]
+let pickMarkers = [];         // 选点临时 marker
+
+document.querySelectorAll('#modeSel button').forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll('#modeSel button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    planMode = b.dataset.mode;
+    document.getElementById('intent').style.display = (planMode==='自定义') ? 'block' : 'none';
+  };
+});
+document.getElementById('pickEnd').onclick=()=>{
+  if(!map){ alert('地图尚未加载'); return; }
+  pickMode = (pickMode==='end') ? null : 'end';
+  document.getElementById('planPts').innerHTML = pickMode==='end'
+    ? '<span style="color:#36c5f0">点击地图设置终点…（再次点此取消）</span>'
+    : renderPlanPtsText();
+};
+document.getElementById('pickVia').onclick=()=>{
+  if(!map){ alert('地图尚未加载'); return; }
+  pickMode = (pickMode==='via') ? null : 'via';
+  document.getElementById('planPts').innerHTML = pickMode==='via'
+    ? '<span style="color:#5fd38a">点击地图追加途经点…（再次点此取消）</span>'
+    : renderPlanPtsText();
+};
+function renderPlanPtsText(){
+  let s = '起点：西岑 ('+CENTER[1].toFixed(4)+','+CENTER[0].toFixed(4)+')<br>';
+  if(planEnd) s += '终点：('+planEnd.lng.toFixed(4)+','+planEnd.lat.toFixed(4)+')<br>';
+  if(planVia.length) s += '途经点：' + planVia.map((w,i)=>'<span data-delvia="'+i+' style="cursor:pointer;color:#ff8787">✕'+(i+1)+'</span>').join(' ') + '<br>';
+  return s || '尚未选点';
+}
+function clearPickMarkers(){ pickMarkers.forEach(m=>map.remove(m)); pickMarkers=[]; }
+function addPickMarker(lng,lat,color){
+  const AMap=window.__AMap; if(!AMap||!map) return;
+  const m=new AMap.Marker({ position:[lng,lat], content:'<div style="width:12px;height:12px;border-radius:50%;background:'+color+';border:2px solid #04121a"></div>', offset:new AMap.Pixel(-6,-6) });
+  m.setMap(map); pickMarkers.push(m);
+}
+function onMapPick(e){
+  if(!pickMode) return;
+  const lng=e.lnglat.getLng(), lat=e.lnglat.getLat();
+  if(pickMode==='end'){ planEnd={lng:lng,lat:lat,name:'终点'}; addPickMarker(lng,lat,'#36c5f0'); }
+  else if(pickMode==='via'){ planVia.push({lng:lng,lat:lat,name:'途经点'+(planVia.length+1)}); addPickMarker(lng,lat,'#5fd38a'); }
+  pickMode=null;
+  document.getElementById('planPts').innerHTML = renderPlanPtsText();
+  bindDelVia();
+}
+function bindDelVia(){
+  document.querySelectorAll('#planPts [data-delvia]').forEach(el=>{
+    el.onclick=()=>{ const i=+el.dataset.delvia; planVia.splice(i,1); clearPickMarkers();
+      if(planEnd) addPickMarker(planEnd.lng,planEnd.lat,'#36c5f0');
+      planVia.forEach(w=>addPickMarker(w.lng,w.lat,'#5fd38a'));
+      document.getElementById('planPts').innerHTML=renderPlanPtsText(); bindDelVia(); };
+  });
+}
+document.getElementById('doPlan2').onclick=()=>{
+  if(!map){ alert('地图尚未加载'); return; }
+  if(!planEnd){ alert('请先点地图选择终点'); return; }
+  const intent=document.getElementById('intent').value.trim();
+  const body={ mode:planMode, text:intent,
+    origin:{name:'西岑',lng:CENTER[1],lat:CENTER[0]},
+    destination:planEnd, waypoints:planVia };
+  document.getElementById('planResult').innerHTML='<span style="color:#9fb0c0">规划中…（调用 LLM）</span>';
+  fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(r=>r.json().then(j=>({ok:r.ok,j:j})))
+    .then(({ok,j})=>{
+      if(!ok){ let msg='<span style="color:#e5484d">'+(j.error||'规划失败')+'</span>';
+        if(j.fallback) msg+='<br>可改用手动选点 + 详情页「规划路线」。';
+        document.getElementById('planResult').innerHTML=msg; return; }
+      showPlan(j);
+    })
+    .catch(()=>{ document.getElementById('planResult').innerHTML='<span style="color:#e5484d">网络错误</span>'; });
+};
+function showPlan(j){
+  const plan=j.plan||{}, hits=j.zoneHits||[];
+  const orig=[CENTER[1],CENTER[0]];
+  const dest=[+plan.destination.lng, +plan.destination.lat];
+  const wps=(plan.waypoints||[]).map(w=>(+w.lng)+','+(+w.lat)).join(';');
+  const strat=MODE_STRATEGY[plan.mode]||7;
+  const q='/api/driving?origin='+orig.join(',')+'&destination='+dest.join(',')+
+    (wps?'&waypoints='+encodeURIComponent(wps):'')+'&strategy='+strat;
+  fetch(q).then(r=>r.ok?r.json():Promise.reject()).then(d=>{ drawRoute(d, {lng:dest[0],lat:dest[1],name:plan.destination.name}, true); }).catch(()=>{});
+  let html='<div style="color:#19b562;font-weight:600">'+(escapeHtml(plan.summary||'') || '已生成路线')+'</div>';
+  if(plan.notes) html+='<div style="color:#9fb0c0;margin-top:4px">'+escapeHtml(plan.notes)+'</div>';
+  if(hits.length) html+='<div style="color:#e5484d;margin-top:6px;background:rgba(229,72,77,.1);padding:6px 8px;border-radius:6px">⚠ 路线经过禁行区：'+
+    hits.map(h=>escapeHtml(h.zone)+'（'+escapeHtml(h.point)+'）').join('、')+'<br>跳转高德前请确认，外牌摩托不可进入。</div>';
+  html+='<a class="navbtn alt" data-act="pnav" href="javascript:void(0)" style="margin-top:8px">高德导航 ›</a>';
+  document.getElementById('planResult').innerHTML=html;
+  const nav=document.querySelector('#planResult [data-act="pnav"]');
+  if(nav) nav.onclick=()=>window.open(navUrlFor({lng:dest[0],lat:dest[1],name:plan.destination.name}),'_blank');
+}
+
 function openMenu(s){
   const col=CAT_COLOR[s.category]||'#888';
   const el=document.createElement('div'); el.className='pop';
@@ -577,6 +671,7 @@ function buildMap(AMap){
     });
 
     updateMarkers(); // 全部 marker 已随首次 applyFilters 建好，这里同步一次显隐
+    map.on('click', onMapPick); // 智能规划选点
   } catch(e){
     console.error('高德地图初始化失败：', e);
     showMapError((e&&e.message)||String(e));
@@ -597,9 +692,11 @@ document.getElementById('filters').querySelectorAll('button').forEach(b=>{
     applyFilters();
   };
 });
-// 恢复本地保存的口令
-document.getElementById('token').value = localStorage.getItem('moto_token')||'';
-document.getElementById('token').addEventListener('change', e=>{ localStorage.setItem('moto_token', e.target.value.trim()); });
+// 退出登录
+document.getElementById('logoutBtn').onclick=()=>{
+  if(!confirm('确认退出登录？')) return;
+  fetch('/api/logout',{method:'POST'}).then(()=>{ location.href='/'; }).catch(()=>{ location.href='/'; });
+};
 
 function debounce(fn, ms){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), ms); }; }
 
