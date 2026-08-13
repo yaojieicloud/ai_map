@@ -142,6 +142,7 @@
     padding:12px; box-shadow:0 10px 34px rgba(0,0,0,.55); }
   #pickMenu .pm-title{ font-size:12px; color:var(--txt2); text-align:center; }
   #pickMenu button{ padding:12px; border:none; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; }
+  #pickMenu .pm-start{ background:#ffd43b; color:#04121a; }
   #pickMenu .pm-end{ background:#36c5f0; color:#04121a; }
   #pickMenu .pm-via{ background:#5fd38a; color:#04121a; }
   #pickMenu .pm-cancel{ background:transparent; border:1px solid var(--line); color:var(--txt2); font-weight:400; }
@@ -164,6 +165,13 @@
   圆心 <b>西岑</b>，红/橙/黄/绿/蓝圈为 50/100/150/200/250&nbsp;km；绿色虚线为合法出沪路线（沿 G318）。底图：高德地图。
 </div>
 <button id="trafficBtn">实时路况：关</button>
+<div id="pickMenu">
+  <div class="pm-title">将该点设为</div>
+  <button class="pm-start" data-act="start">起点</button>
+  <button class="pm-end" data-act="end">终点（目的地）</button>
+  <button class="pm-via" data-act="via">途经点</button>
+  <button class="pm-cancel" data-act="cancel">取消</button>
+</div>
 <div id="side">
   <div id="sheetHandle"><span class="pill"></span><span class="lbl">西岑 250km 可骑地图 · 点击展开</span></div>
   <h1>西岑 250km 摩托车可骑地图 · 高德
@@ -487,7 +495,7 @@ function showMapError(msg){
   if(msg){ document.getElementById('mapErrMsg').textContent='错误详情：'+msg; }
 }
 function navUrlFor(s){
-  const orig=[CENTER[1],CENTER[0]];
+  const o=originPoint(); const orig=[o.lng,o.lat];
   return 'https://uri.amap.com/navigation?from='+orig[0]+','+orig[1]+',西岑'+
     '&to='+s.lng+','+s.lat+','+encodeURIComponent(s.name||'终点')+
     '&mode=motorcycle&policy=1&src=motorcycle&coordinate=gaode&callnative=1';
@@ -555,7 +563,14 @@ let pickMode = null;          // null | 'end' | 'via'
 let planEnd = null;           // {lng,lat,name}
 let planVia = [];             // [{lng,lat,name}]
 let pickMarkers = [];
-let pmLng = null, pmLat = null; // 普通点地图弹菜单时记录的临时坐标         // 选点临时 marker
+let pmLng = null, pmLat = null; // 普通点地图弹菜单时记录的临时坐标
+let planStart = null;           // 用户点选的起点（null=未指定，用定位/西岑兜底）
+let myLoc = null;               // 浏览器定位到的「我的位置」
+function originPoint(){
+  if(planStart) return planStart;
+  if(myLoc) return myLoc;
+  return { lng:CENTER[1], lat:CENTER[0], name:'西岑' };
+}         // 选点临时 marker
 
 document.querySelectorAll('#modeSel button').forEach(b=>{
   b.onclick=()=>{
@@ -582,7 +597,8 @@ document.getElementById('pickVia').onclick=()=>{
     : renderPlanPtsText();
 };
 function renderPlanPtsText(){
-  let s = '起点：西岑 ('+CENTER[1].toFixed(4)+','+CENTER[0].toFixed(4)+')<br>';
+  const o=originPoint();
+  let s = '起点：'+escapeHtml(o.name)+' ('+o.lng.toFixed(4)+','+o.lat.toFixed(4)+')<br>';
   if(planEnd) s += '终点：('+planEnd.lng.toFixed(4)+','+planEnd.lat.toFixed(4)+')<br>';
   if(planVia.length) s += '途经点：' + planVia.map((w,i)=>'<span data-delvia="'+i+'" style="cursor:pointer;color:#ff8787">✕'+(i+1)+'</span>').join(' ') + '<br>';
   else s += '<span style="color:var(--txt2)">点地图任意位置可设为终点 / 途经点</span><br>';
@@ -605,6 +621,8 @@ function onMapPick(e){
 }
 function refreshPick(){
   clearPickMarkers();
+  if(planStart) addPickMarker(planStart.lng, planStart.lat, '#ffd43b');
+  else if(myLoc) addPickMarker(myLoc.lng, myLoc.lat, '#ffd43b');
   if(planEnd) addPickMarker(planEnd.lng, planEnd.lat, '#36c5f0');
   planVia.forEach(w=>addPickMarker(w.lng, w.lat, '#5fd38a'));
   document.getElementById('planPts').innerHTML = renderPlanPtsText();
@@ -612,10 +630,19 @@ function refreshPick(){
 }
 (function bindPickMenu(){
   const pm=document.getElementById('pickMenu');
+  pm.querySelector('[data-act="start"]').onclick=()=>{ planStart={lng:pmLng,lat:pmLat,name:'起点'}; pm.style.display='none'; refreshPick(); };
   pm.querySelector('[data-act="end"]').onclick=()=>{ planEnd={lng:pmLng,lat:pmLat,name:'终点'}; pm.style.display='none'; refreshPick(); };
   pm.querySelector('[data-act="via"]').onclick=()=>{ planVia.push({lng:pmLng,lat:pmLat,name:'途经点'+(planVia.length+1)}); pm.style.display='none'; refreshPick(); };
   pm.querySelector('[data-act="cancel"]').onclick=()=>{ pm.style.display='none'; };
 })();
+function tryLocate(){
+  if(!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(p=>{
+    myLoc={lng:p.coords.longitude, lat:p.coords.latitude, name:'我的位置'};
+    if(planStart) document.getElementById('planPts').innerHTML = renderPlanPtsText();
+    else refreshPick();
+  }, ()=>{ /* 定位失败/被拒：静默回退西岑 */ }, {enableHighAccuracy:true, timeout:6000});
+}
 function bindDelVia(){
   document.querySelectorAll('#planPts [data-delvia]').forEach(el=>{
     el.onclick=()=>{ const i=+el.dataset.delvia; planVia.splice(i,1); clearPickMarkers();
@@ -628,8 +655,9 @@ document.getElementById('doPlan2').onclick=()=>{
   if(!map){ alert('地图尚未加载'); return; }
   if(!planEnd){ alert('请先点地图选择终点'); return; }
   const intent=document.getElementById('intent').value.trim();
+  const o=originPoint();
   const body={ mode:planMode, text:intent,
-    origin:{name:'西岑',lng:CENTER[1],lat:CENTER[0]},
+    origin:o,
     destination:planEnd, waypoints:planVia };
   document.getElementById('planResult').innerHTML='<span style="color:#9fb0c0">规划中…（调用 LLM）</span>';
   fetch('/api/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -645,7 +673,7 @@ document.getElementById('doPlan2').onclick=()=>{
 function showPlan(j){
   const plan=j.plan||{}, hits=j.zoneHits||[];
   const q=j.quality||null, cr=j.critique||null;
-  const orig=[CENTER[1],CENTER[0]];
+  const orig=[originPoint().lng, originPoint().lat];
   const dest=[+plan.destination.lng, +plan.destination.lat];
   const wps=(plan.waypoints||[]).map(w=>(+w.lng)+','+(+w.lat)).join(';');
   const strat=MODE_STRATEGY[plan.mode]||7;
@@ -763,6 +791,7 @@ function buildMap(AMap){
 
     updateMarkers(); // 全部 marker 已随首次 applyFilters 建好，这里同步一次显隐
     map.on('click', onMapPick); // 智能规划选点
+    tryLocate();
   } catch(e){
     console.error('高德地图初始化失败：', e);
     showMapError((e&&e.message)||String(e));
