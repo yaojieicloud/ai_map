@@ -493,7 +493,7 @@ const server = http.createServer((req, res) => {
   let fp = decodeURIComponent(p);
   if (fp === '/' || fp === '/index.html' || fp === '/index') {
     if (!validSession(req)) {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
       return res.end(LOGIN_HTML);
     }
     fp = '/index.html';
@@ -516,10 +516,10 @@ const server = http.createServer((req, res) => {
       const html = data.toString('utf8')
         .split('__AMAP_JS_KEY__').join(AMAP_JS_KEY)
         .split('__AMAP_JS_SECURITY__').join(AMAP_JS_SECURITY);
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
       return res.end(html);
     }
-    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     res.end(data);
   });
 });
