@@ -135,6 +135,16 @@
     #mapErr .box{ max-width:94vw; }
     .modal-card{ max-width:94vw; }
   }
+  /* 地图点选角色浮层（PC/移动通用，固定在底部居中） */
+  #pickMenu{ position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:1200;
+    display:none; flex-direction:column; gap:8px; width:min(300px,88vw);
+    background:rgba(4,18,26,.95); border:1px solid var(--line); border-radius:14px;
+    padding:12px; box-shadow:0 10px 34px rgba(0,0,0,.55); }
+  #pickMenu .pm-title{ font-size:12px; color:var(--txt2); text-align:center; }
+  #pickMenu button{ padding:12px; border:none; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; }
+  #pickMenu .pm-end{ background:#36c5f0; color:#04121a; }
+  #pickMenu .pm-via{ background:#5fd38a; color:#04121a; }
+  #pickMenu .pm-cancel{ background:transparent; border:1px solid var(--line); color:var(--txt2); font-weight:400; }
 </style>
 </head>
 <body>
@@ -544,7 +554,8 @@ let planMode = '风景优先';
 let pickMode = null;          // null | 'end' | 'via'
 let planEnd = null;           // {lng,lat,name}
 let planVia = [];             // [{lng,lat,name}]
-let pickMarkers = [];         // 选点临时 marker
+let pickMarkers = [];
+let pmLng = null, pmLat = null; // 普通点地图弹菜单时记录的临时坐标         // 选点临时 marker
 
 document.querySelectorAll('#modeSel button').forEach(b=>{
   b.onclick=()=>{
@@ -573,8 +584,9 @@ document.getElementById('pickVia').onclick=()=>{
 function renderPlanPtsText(){
   let s = '起点：西岑 ('+CENTER[1].toFixed(4)+','+CENTER[0].toFixed(4)+')<br>';
   if(planEnd) s += '终点：('+planEnd.lng.toFixed(4)+','+planEnd.lat.toFixed(4)+')<br>';
-  if(planVia.length) s += '途经点：' + planVia.map((w,i)=>'<span data-delvia="'+i+' style="cursor:pointer;color:#ff8787">✕'+(i+1)+'</span>').join(' ') + '<br>';
-  return s || '尚未选点';
+  if(planVia.length) s += '途经点：' + planVia.map((w,i)=>'<span data-delvia="'+i+'" style="cursor:pointer;color:#ff8787">✕'+(i+1)+'</span>').join(' ') + '<br>';
+  else s += '<span style="color:var(--txt2)">点地图任意位置可设为终点 / 途经点</span><br>';
+  return s;
 }
 function clearPickMarkers(){ pickMarkers.forEach(m=>map.remove(m)); pickMarkers=[]; }
 function addPickMarker(lng,lat,color){
@@ -583,14 +595,27 @@ function addPickMarker(lng,lat,color){
   m.setMap(map); pickMarkers.push(m);
 }
 function onMapPick(e){
-  if(!pickMode) return;
   const lng=e.lnglat.getLng(), lat=e.lnglat.getLat();
-  if(pickMode==='end'){ planEnd={lng:lng,lat:lat,name:'终点'}; addPickMarker(lng,lat,'#36c5f0'); }
-  else if(pickMode==='via'){ planVia.push({lng:lng,lat:lat,name:'途经点'+(planVia.length+1)}); addPickMarker(lng,lat,'#5fd38a'); }
-  pickMode=null;
+  if(pickMode==='end'){ planEnd={lng:lng,lat:lat,name:'终点'}; pickMode=null; refreshPick(); return; }
+  if(pickMode==='via'){ planVia.push({lng:lng,lat:lat,name:'途经点'+(planVia.length+1)}); pickMode=null; refreshPick(); return; }
+  // 普通点地图：弹菜单选择角色（终点 / 途经点）
+  if(window.innerWidth<=720) document.getElementById('side').classList.remove('open');
+  pmLng=lng; pmLat=lat;
+  document.getElementById('pickMenu').style.display='flex';
+}
+function refreshPick(){
+  clearPickMarkers();
+  if(planEnd) addPickMarker(planEnd.lng, planEnd.lat, '#36c5f0');
+  planVia.forEach(w=>addPickMarker(w.lng, w.lat, '#5fd38a'));
   document.getElementById('planPts').innerHTML = renderPlanPtsText();
   bindDelVia();
 }
+(function bindPickMenu(){
+  const pm=document.getElementById('pickMenu');
+  pm.querySelector('[data-act="end"]').onclick=()=>{ planEnd={lng:pmLng,lat:pmLat,name:'终点'}; pm.style.display='none'; refreshPick(); };
+  pm.querySelector('[data-act="via"]').onclick=()=>{ planVia.push({lng:pmLng,lat:pmLat,name:'途经点'+(planVia.length+1)}); pm.style.display='none'; refreshPick(); };
+  pm.querySelector('[data-act="cancel"]').onclick=()=>{ pm.style.display='none'; };
+})();
 function bindDelVia(){
   document.querySelectorAll('#planPts [data-delvia]').forEach(el=>{
     el.onclick=()=>{ const i=+el.dataset.delvia; planVia.splice(i,1); clearPickMarkers();
