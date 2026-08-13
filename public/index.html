@@ -70,6 +70,7 @@
   .pop .navbtn.alt{background:#5fd38a;color:#04121a}
   #sideToggle{position:absolute;top:10px;right:10px;z-index:1001;background:var(--panel);color:var(--txt);
         border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;display:none}
+  #sheetHandle{display:none}
   #mapErr{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:30px;
         background:#0f1419;color:var(--txt);z-index:5;text-align:left}
   #mapErr .box{max-width:520px;border:1px solid var(--ban);border-radius:10px;padding:18px 20px;background:#161d26}
@@ -103,7 +104,37 @@
   .btn-primary:hover{opacity:.9}
   .star-lg{font-size:18px;cursor:pointer;color:var(--line);margin-left:8px}
   .star-lg.on{color:#f0a45f}
-  @media(max-width:720px){#side{width:100%;height:55%}#banner{max-width:calc(100% - 20px)}}
+  /* ============ 移动端：侧栏改为底部抽屉，地图近乎全屏 ============ */
+  @media(max-width:720px){
+    #side{
+      top:auto; left:0; right:0; bottom:0; width:100%; max-width:100%;
+      height:86vh; max-height:86vh;
+      border-left:none; border-top:1px solid var(--line);
+      border-radius:18px 18px 0 0;
+      box-shadow:0 -8px 28px rgba(0,0,0,.5);
+      transform:translateY(calc(100% - 56px));   /* 默认收起，仅露抓手条 */
+      transition:transform .28s ease;
+      padding-bottom:env(safe-area-inset-bottom,0);
+    }
+    #side.open{ transform:translateY(0); }
+    #sheetHandle{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+      height:56px; flex:0 0 56px; cursor:pointer; border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg,var(--panel),var(--panel2)); }
+    #sheetHandle .pill{ width:42px; height:5px; border-radius:3px; background:var(--txt2); }
+    #sheetHandle .lbl{ font-size:12px; color:var(--txt2); }
+    #side h1{ padding:10px 16px 8px; font-size:14px; }
+    #side h1 small{ font-size:10px; }
+    /* 触控友好：放大点击区 */
+    .filters button{ padding:9px 13px; font-size:13px; border-radius:16px; }
+    .btn-primary{ padding:12px; font-size:14px; }
+    input.inp, select.sel{ padding:11px 12px; font-size:14px; }
+    .item{ padding:12px 10px; }
+    #sideToggle{ display:none; }
+    #trafficBtn{ top:10px; right:10px; bottom:auto; padding:8px 12px; font-size:13px; }
+    #banner{ max-width:calc(100% - 70px); top:10px; left:10px; font-size:11px; padding:7px 10px; }
+    #mapErr .box{ max-width:94vw; }
+    .modal-card{ max-width:94vw; }
+  }
 </style>
 </head>
 <body>
@@ -123,8 +154,8 @@
   圆心 <b>西岑</b>，红/橙/黄/绿/蓝圈为 50/100/150/200/250&nbsp;km；绿色虚线为合法出沪路线（沿 G318）。底图：高德地图。
 </div>
 <button id="trafficBtn">实时路况：关</button>
-<button id="sideToggle">清单</button>
 <div id="side">
+  <div id="sheetHandle"><span class="pill"></span><span class="lbl">西岑 250km 可骑地图 · 点击展开</span></div>
   <h1>西岑 250km 摩托车可骑地图 · 高德
     <small>外牌禁行区已排除 · 点击地图点位或清单查看详情 · 支持搜索/收藏/打卡</small>
   </h1>
@@ -525,6 +556,7 @@ document.querySelectorAll('#modeSel button').forEach(b=>{
 });
 document.getElementById('pickEnd').onclick=()=>{
   if(!map){ alert('地图尚未加载'); return; }
+  if(window.innerWidth<=720) document.getElementById('side').classList.remove('open'); // 收起抽屉以便点地图
   pickMode = (pickMode==='end') ? null : 'end';
   document.getElementById('planPts').innerHTML = pickMode==='end'
     ? '<span style="color:#36c5f0">点击地图设置终点…（再次点此取消）</span>'
@@ -532,6 +564,7 @@ document.getElementById('pickEnd').onclick=()=>{
 };
 document.getElementById('pickVia').onclick=()=>{
   if(!map){ alert('地图尚未加载'); return; }
+  if(window.innerWidth<=720) document.getElementById('side').classList.remove('open'); // 收起抽屉以便点地图
   pickMode = (pickMode==='via') ? null : 'via';
   document.getElementById('planPts').innerHTML = pickMode==='via'
     ? '<span style="color:#5fd38a">点击地图追加途经点…（再次点此取消）</span>'
@@ -623,7 +656,7 @@ function buildMap(AMap){
     window.__AMap=AMap;
     map=new AMap.Map('map',{center:[CENTER[1],CENTER[0]], zoom:9, viewMode:'2D'});
     map.addControl(new AMap.Scale());
-    map.addControl(new AMap.ToolBar({position:'LT'}));
+    if(window.innerWidth>720) map.addControl(new AMap.ToolBar({position:'LT'})); // 移动端靠手势缩放，避免遮挡
     info=new AMap.InfoWindow({isCustom:false, offset:new AMap.Pixel(0,-6)});
     driving=(typeof AMap.Driving!=='undefined') ? new AMap.Driving({hideMarkers:true}) : null;
 
@@ -711,10 +744,16 @@ document.getElementById('trafficBtn').onclick=()=>{
     document.getElementById('trafficBtn').textContent='实时路况：开'; }
 };
 
-/* ============ 移动端清单开合 ============ */
-const toggle=document.getElementById('sideToggle');
-if(window.innerWidth<=720){ toggle.style.display='block'; document.getElementById('side').style.display='none'; }
-toggle.onclick=()=>{ const s=document.getElementById('side'); s.style.display = s.style.display==='none'?'flex':'none'; };
+/* ============ 移动端：底部抽屉开合（PC 端侧栏常驻，无需处理） ============ */
+const sideEl=document.getElementById('side');
+const sheetHandle=document.getElementById('sheetHandle');
+if(sheetHandle){
+  sheetHandle.addEventListener('click', ()=>{
+    const open=sideEl.classList.toggle('open');
+    const lbl=sheetHandle.querySelector('.lbl');
+    if(lbl) lbl.textContent = open ? '收起面板 ▾' : '西岑 250km 可骑地图 · 点击展开';
+  });
+}
 
 /* ============ 启动：先取全量用于饼图/省份，再按筛选取列表 ============ */
 fetch('/api/spots').then(r=>r.json()).then(rows=>{
