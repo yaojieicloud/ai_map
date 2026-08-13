@@ -226,7 +226,7 @@ const CENTER = [31.02, 120.93];           // [lat,lng] 西岑(青浦金泽)
 const RINGS  = [50,100,150,200,250];       // km
 const CAT_COLOR = {'湖':'#3b9eff','江·河':'#22d3ee','古镇':'#b889f0','山·溪':'#5fd38a','其他':'#f0a45f'};
 const provColor = {'江苏':'#3b9eff','浙江':'#5fd38a','安徽':'#f0a45f'};
-const MODE_STRATEGY = {'时间优先':6,'风景优先':11,'自定义':7};
+const MODE_STRATEGY = {'时间优先':7,'风景优先':2,'自定义':7};
 
 /* ============ 限行区：真实行政区边界由 /api/zones 提供（见 drawBanZones） ============ */
 
@@ -619,17 +619,50 @@ document.getElementById('doPlan2').onclick=()=>{
 };
 function showPlan(j){
   const plan=j.plan||{}, hits=j.zoneHits||[];
+  const q=j.quality||null, cr=j.critique||null;
   const orig=[CENTER[1],CENTER[0]];
   const dest=[+plan.destination.lng, +plan.destination.lat];
   const wps=(plan.waypoints||[]).map(w=>(+w.lng)+','+(+w.lat)).join(';');
   const strat=MODE_STRATEGY[plan.mode]||7;
-  const q='/api/driving?origin='+orig.join(',')+'&destination='+dest.join(',')+
+  const url='/api/driving?origin='+orig.join(',')+'&destination='+dest.join(',')+
     (wps?'&waypoints='+encodeURIComponent(wps):'')+'&strategy='+strat;
-  fetch(q).then(r=>r.ok?r.json():Promise.reject()).then(d=>{ drawRoute(d, {lng:dest[0],lat:dest[1],name:plan.destination.name}, true); }).catch(()=>{});
+  fetch(url).then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    drawRoute(d, {lng:dest[0],lat:dest[1],name:plan.destination.name}, true);
+    renderPlanResult(plan,hits,q,cr,d);
+  }).catch(()=>{ renderPlanResult(plan,hits,q,cr,null); });
+}
+function renderPlanResult(plan,hits,q,cr,d){
+  const dest=[+plan.destination.lng, +plan.destination.lat];
   let html='<div style="color:#19b562;font-weight:600">'+(escapeHtml(plan.summary||'') || '已生成路线')+'</div>';
   if(plan.notes) html+='<div style="color:#9fb0c0;margin-top:4px">'+escapeHtml(plan.notes)+'</div>';
+  // 路线实测评分
+  if(d){
+    const km=(d.distance||0)/1000;
+    const tollKm=d.tollDistance?(d.tollDistance/1000):0;
+    html+='<div style="margin-top:6px;padding:6px 8px;border-radius:6px;background:rgba(54,197,240,.08);font-size:12px;line-height:1.6">'+
+      '路线实测：约 '+km.toFixed(0)+' km ｜ 模式：'+escapeHtml(plan.mode)+
+      (d.usesHighway?' ｜ <span style="color:#e5484d">含收费高速 '+tollKm.toFixed(0)+' km ⚠</span>':' ｜ 未走收费高速 ✓')+
+      '<br>途经去处：'+(d.scenic&&d.scenic.count? (d.scenic.count+' 个（风景类 '+d.scenic.scenicCount+' 个'+(d.scenic.nearby&&d.scenic.nearby.length?('，最近：'+escapeHtml(d.scenic.nearby[0].name)+' '+d.scenic.nearby[0].km.toFixed(1)+'km'):'')+'）') : '0 个')+
+      '</div>';
+  }
+  // 禁行区命中
   if(hits.length) html+='<div style="color:#e5484d;margin-top:6px;background:rgba(229,72,77,.1);padding:6px 8px;border-radius:6px">⚠ 路线经过禁行区：'+
     hits.map(h=>escapeHtml(h.zone)+'（'+escapeHtml(h.point)+'）').join('、')+'<br>跳转高德前请确认，外牌摩托不可进入。</div>';
+  // 途经点质检
+  if(q && q.waypoints && q.waypoints.length){
+    const bad=q.waypoints.filter(w=>!w.verified);
+    if(bad.length) html+='<div style="color:#e5a948;margin-top:6px;background:rgba(229,169,72,.1);padding:6px 8px;border-radius:6px">⚠ LLM 建议的 '+bad.length+' 个途经点未在景点库核验（'+bad.map(w=>escapeHtml(w.name)).join('、')+'），坐标可能不实，请留意。</div>';
+    else html+='<div style="color:#19b562;margin-top:6px;font-size:12px">✓ 所有途经点均已在景点库核验</div>';
+  }
+  // LLM 二次审核
+  if(cr){
+    if(cr.error) html+='<div style="color:#9fb0c0;margin-top:6px;font-size:12px">（LLM 二次审核未执行：'+escapeHtml(cr.error)+'）</div>';
+    else html+='<div style="margin-top:6px;padding:6px 8px;border-radius:6px;background:rgba(54,197,240,.06);font-size:12px;line-height:1.6">'+
+      'LLM 二次审核：评分 '+(cr.score!=null?cr.score+'/10':'—')+' ｜ '+(cr.meets?'满足要求 ✓':'未完全满足')+
+      (cr.critique?('<br>'+escapeHtml(cr.critique)):'')+
+      (cr.revisedApplied?'<br><span style="color:#e5a948">已按审核建议修正途经点</span>':'')+
+      '</div>';
+  }
   html+='<a class="navbtn alt" data-act="pnav" href="javascript:void(0)" style="margin-top:8px">高德导航 ›</a>';
   document.getElementById('planResult').innerHTML=html;
   const nav=document.querySelector('#planResult [data-act="pnav"]');

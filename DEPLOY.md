@@ -20,6 +20,9 @@
 
 ```bash
 # 1) 同步代码（注意：绝不包含本地 .env，避免覆盖远端配置）
+#    整目录同步用 -r（保留 src/ public/ 结构）；单文件同步务必写全目标路径，否则会拍平到根目录！
+#    正确：scp ... src/server.js root@...:/opt/moto-map/src/server.js
+#    错误：scp ... src/server.js root@...:/opt/moto-map/   ← 会变成 /opt/moto-map/server.js，build 读不到
 scp -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no -r \
   src public Dockerfile docker-compose.yml .dockerignore .env.example deploy.sh README.md docs \
   root@106.14.99.100:/opt/moto-map/

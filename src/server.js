@@ -20,8 +20,8 @@
  *   DELETE /api/visits/:id           [鉴权]    删除打卡
  *   POST   /api/login                          登录（AUTH_TOKEN → 会话 cookie）
  *   POST   /api/logout                         登出（清除会话 cookie）
- *   POST   /api/plan              [需登录]      LLM 智能路线规划
- *   GET    /api/driving            [需登录]     驾车路线代理（支持 waypoints + strategy）
+ *   POST   /api/plan              [需登录]      LLM 智能路线规划（含途经点质检 + LLM 二次审核，返回 plan/zoneHits/quality/critique）
+ *   GET    /api/driving            [需登录]     驾车路线代理（支持 waypoints + strategy；附 tolls/tollDistance/usesHighway/scenic 评分）
  *
  * 全站门禁：未登录访问 / 返回登录页；/api/* 除 login/logout 外均要求登录会话。
  */
@@ -105,7 +105,9 @@ const LLM_FALLBACK_API_KEY = process.env.LLM_FALLBACK_API_KEY || '';
 const LLM_FALLBACK_MODEL = process.env.LLM_FALLBACK_MODEL || 'deepseek-v4-flash';
 const PLAN_MODES = ['时间优先', '风景优先', '自定义'];
 // 模式 → 高德 driving strategy（尽力近似；核心约束靠途经点走廊 + avoid）
-const MODE_STRATEGY = { '时间优先': 6, '风景优先': 11, '自定义': 7 };
+// 模式 → 高德 driving strategy（高德 v3 合法值 0-9；外牌摩旅全程不走高速）
+// 风景优先=2(不走高速)；时间优先=7(不走高速且避免拥堵)；自定义=7。实测 2/7 均 tolls:0，5 仍走收费高速
+const MODE_STRATEGY = { '时间优先': 7, '风景优先': 2, '自定义': 7 };
 
 /* ============ LLM 调用：OpenAI 兼容 /chat/completions ============ */
 async function chatJSON(baseUrl, apiKey, model, messages) {
@@ -216,6 +218,108 @@ function softRemind(plan, zones) {
     });
   });
   return hits;
+}
+
+/* ============ 路线质检 / 评分辅助 ============ */
+// 风景类去处分类（与景点库 category 字段对齐）
+const SCENIC = new Set(['湖', '江·河', '山·溪', '古镇']);
+
+function haversine(a, b) { // a,b=[lng,lat] → 米
+  const R = 6371000, toR = Math.PI / 180;
+  const dLat = (b[1] - a[1]) * toR, dLng = (b[0] - a[0]) * toR;
+  const lat1 = a[1] * toR, lat2 = b[1] * toR;
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+// 点到线段最近距离（米）：先转本地米平面再投影，适用于短段
+function pointSegM(p, a, b) {
+  const lat0 = (p[1] + a[1] + b[1]) / 3;
+  const kx = Math.cos(lat0 * Math.PI / 180) * 111320, ky = 110540;
+  const P = [p[0] * kx, p[1] * ky], A = [a[0] * kx, a[1] * ky], B = [b[0] * kx, b[1] * ky];
+  const dx = B[0] - A[0], dy = B[1] - A[1], len2 = dx * dx + dy * dy;
+  if (len2 === 0) return Math.hypot(P[0] - A[0], P[1] - A[1]);
+  let t = ((P[0] - A[0]) * dx + (P[1] - A[1]) * dy) / len2;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(P[0] - (A[0] + t * dx), P[1] - (A[1] + t * dy));
+}
+// 沿线采样：统计距折线 thresholdM 内的去处，返回数量与最近若干
+function routeScenicScore(polyline, spots, scenicSet, thresholdM) {
+  const nearby = [];
+  (spots || []).forEach(s => {
+    const sp = [+s.lng, +s.lat];
+    let min = Infinity;
+    for (let i = 0; i < polyline.length - 1; i++) {
+      const d = pointSegM(sp, polyline[i], polyline[i + 1]);
+      if (d < min) min = d;
+      if (min < thresholdM) break;
+    }
+    if (min < thresholdM) nearby.push({ name: s.name, category: s.category, km: +(min / 1000).toFixed(1) });
+  });
+  nearby.sort((a, b) => a.km - b.km);
+  return {
+    count: nearby.length,
+    scenicCount: nearby.filter(n => scenicSet.has(n.category)).length,
+    nearby: nearby.slice(0, 5)
+  };
+}
+// 途经点质检：与景点库按名称(归一化)/坐标(<800m)匹配，标记是否核验、是否风景
+function checkWaypoints(waypoints, spots) {
+  const norm = n => (n || '').replace(/\s+/g, '').toLowerCase();
+  const byName = {};
+  (spots || []).forEach(s => { byName[norm(s.name)] = s; });
+  return (waypoints || []).map(w => {
+    const name = w.name || '';
+    let hit = byName[norm(name)];
+    if (!hit) {
+      const wp = [+w.lng, +w.lat];
+      let best = null, bd = Infinity;
+      (spots || []).forEach(s => { const d = haversine(wp, [+s.lng, +s.lat]); if (d < bd) { bd = d; best = s; } });
+      if (best && bd < 800) hit = best;
+    }
+    if (hit) return {
+      name, verified: true, category: hit.category, scenic: SCENIC.has(hit.category),
+      offsetM: Math.round(haversine([+w.lng, +w.lat], [+hit.lng, +hit.lat]))
+    };
+    return { name, verified: false, scenic: false };
+  });
+}
+// LLM 二次审核：把方案 + 质检 + 禁区命中回喂，打分并可选修正
+async function critiquePlan(plan, quality, zoneHits, mode, text) {
+  const sys = `你是摩托车路线审核员。用户为外省市号牌摩托车：上海全域禁行、全国禁高速/高架，禁摩区不可进入。
+给定一份规划方案及其质检结果，请评估该方案是否真正满足用户要求的模式：
+- 风景优先：应走湖/江/山/古镇等风景路线且全程合法（不走高速、不落禁摩区）
+- 时间优先：合法前提下尽量快
+- 自定义：满足用户自由意图且合法
+输出 JSON（仅 JSON，无解释）：
+{
+  "score": 0-10 整数,
+  "meets": true/false,
+  "critique": "简述是否满足及问题",
+  "revised": { "summary":"修正后摘要", "waypoints":[{"name":"","lng":..,"lat":..,"reason":""}], "notes":"" }
+}
+仅当 meets=false 或 score<8 时给出 revised（途经点优先从已核验的风景点中选取，坐标用真实 GCJ-02）。`;
+  const wpLines = (plan.waypoints || []).map((w, i) => {
+    const q = quality.waypoints[i];
+    return '- ' + (w.name || '') + ' [' + (q ? (q.category || '未知') : '?') + '] 核验=' + (q && q.verified ? '已核验' : '未核验') +
+      ' 风景=' + (q && q.scenic ? '是' : '否') + ' (' + (+w.lng).toFixed(4) + ',' + (+w.lat).toFixed(4) + ') 理由：' + (w.reason || '');
+  }).join('\n');
+  const user = '规划模式：' + mode + '\n用户自由意图：' + (text || '无') + '\n方案摘要：' + (plan.summary || '') +
+    '\n途经点质检：\n' + (wpLines || '（无途经点）') +
+    '\n禁行区命中：' + (zoneHits.length ? zoneHits.map(h => h.zone + '（' + h.point + '）').join('、') : '无') +
+    '\n路由说明：系统已按模式强制不走高速（风景优先=strategy2 不走高速；时间优先/自定义=strategy7 不走高速且避拥堵），审核请聚焦途经点是否真实风景点、是否落入禁摩区、是否满足用户意图。' +
+    '\n已知约束：外牌禁高速/高架；风景优先应走湖/江/山/古镇等风景点，且不得落入禁摩区。\n请按系统指令输出 JSON 审核结果。';
+  try {
+    const j = await callPrimaryThenFallback([{ role: 'system', content: sys }, { role: 'user', content: user }]);
+    let applied = false;
+    if (j && j.revised && (j.meets === false || (typeof j.score === 'number' && j.score < 8))) {
+      if (Array.isArray(j.revised.waypoints) && j.revised.waypoints.length) {
+        plan.waypoints = j.revised.waypoints; applied = true;
+        if (j.revised.summary) plan.summary = j.revised.summary;
+        if (j.revised.notes) plan.notes = j.revised.notes;
+      }
+    }
+    return { score: j && j.score, meets: j && j.meets, critique: j && j.critique, revisedApplied: applied };
+  } catch (e) { return { error: String(e.message || e) }; }
 }
 
 /* ============ 登录页（未登录时由服务端下发，内联无外部依赖） ============ */
@@ -333,7 +437,9 @@ function amapDriving(origin, destination, waypoints, strategy) {
           resolve({
             distance: +path0.distance,
             duration: +path0.duration,
-            strategy: +path0.strategy,
+            strategy: path0.strategy,
+            tolls: +path0.tolls,
+            tollDistance: +path0.toll_distance,
             polyline,
             steps: (path0.steps || []).map(st => ({ instruction: st.instruction, distance: +st.distance, duration: +st.duration }))
           });
@@ -461,7 +567,15 @@ const server = http.createServer((req, res) => {
       }
       const usedModel = plan.__model; delete plan.__model;
       const hits = softRemind(plan, zones);
-      sendJson(res, 200, { plan, zoneHits: hits, model: usedModel });
+      const allSpots = dao.listSpots({});
+      const qualityWps = checkWaypoints(plan.waypoints, allSpots);
+      const quality = {
+        waypoints: qualityWps,
+        verifiedCount: qualityWps.filter(w => w.verified).length,
+        unverifiedCount: qualityWps.filter(w => !w.verified).length
+      };
+      const critique = await critiquePlan(plan, quality, hits, mode, text);
+      sendJson(res, 200, { plan, zoneHits: hits, model: usedModel, quality, critique });
     }).catch(e => sendJson(res, 400, { error: String(e.message || e) }));
     return;
   }
@@ -475,7 +589,16 @@ const server = http.createServer((req, res) => {
     const waypoints = u.searchParams.get('waypoints') || '';
     const strategy = u.searchParams.get('strategy');
     amapDriving(origin, destination, waypoints, strategy ? +strategy : STRATEGY)
-      .then(d => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(d)); })
+      .then(d => {
+        try {
+          const spots = dao.listSpots({});
+          const sc = routeScenicScore(d.polyline, spots, SCENIC, 5000);
+          // 仅当收费里程较大才判定为“走高速”（短途桥梁/隧道小额收费不计入）
+          d.usesHighway = (d.tollDistance || 0) > 3000;
+          d.scenic = { count: sc.count, scenicCount: sc.scenicCount, nearby: sc.nearby };
+        } catch (e) { /* 评分尽力而为，失败不影响路线返回 */ }
+        res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify(d));
+      })
       .catch(e => { res.writeHead(502, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ error: String(e.message || e) })); });
     return;
   }
