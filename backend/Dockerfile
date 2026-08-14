@@ -14,7 +14,8 @@ RUN npm run build
 FROM python:3.12-slim
 WORKDIR /app
 COPY backend/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# 国内 ECS 用阿里云 PyPI 镜像，避免官方源超时
+RUN pip install --no-cache-dir --timeout 120 -i https://mirrors.aliyun.com/pypi/simple/ -r requirements.txt
 COPY backend/app ./app
 COPY backend/seed ./seed
 COPY --from=fe /backend/static ./static

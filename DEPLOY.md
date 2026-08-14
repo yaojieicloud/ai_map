@@ -14,7 +14,7 @@
 | 远端目录 | `/opt/moto-map/`（compose 项目根） |
 | **v2 容器名 / 端口** | `ai-map-py` → `0.0.0.0:9000`（FastAPI + 前端静态） |
 | v1 容器（legacy） | `moto` → 已停止，保留不删 |
-| 数据卷 | `/opt/moto-map/data/spots.db`（v2 复用旧库：108 去处 + 8 限行区多边形自动迁移） |
+| 数据卷 | 命名卷 `moto-map_moto-data`（旧 moto 容器的 SQLite；v2 挂载复用，含 WAL 文件） |
 | 站点地址 | http://106.14.99.100:9000 （安全组已放行 9000） |
 | 登录口令 | 读远端 `/opt/moto-map/.env` 的 `AUTH_TOKEN`（与本地 `.env` 已统一） |
 
@@ -30,16 +30,16 @@ scp -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no -r \
   root@106.14.99.100:/opt/moto-map/
 
 # 2) 重建并起服（多阶段构建在镜像内 npm install + build，无需远端 node_modules）
+#    数据卷为命名卷 moto-map_moto-data（旧 moto 容器数据库所在），须先停旧容器释放 WAL 锁。
 ssh -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no \
-  root@106.14.99.100 'cd /opt/moto-map/backend && DATA_DIR=/opt/moto-map/data docker compose up -d --build'
+  root@106.14.99.100 'cd /opt/moto-map && docker compose stop moto; \
+  cd backend && DATA_DIR=moto-map_moto-data docker compose up -d --build'
 
-# 3) 停止旧容器（不删除）
-ssh -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no \
-  root@106.14.99.100 'cd /opt/moto-map && docker compose stop moto'
+# 3) 旧容器已在上面停止（不删除，保留镜像与卷可回滚）
 ```
 
 > ⚠️ scp 单文件务必写全目标路径，否则拍平到根目录（build 读不到）。
-> ⚠️ `DATA_DIR` 必须指向 `/opt/moto-map/data`，否则容器会新建空库而非复用旧数据。
+> ⚠️ `DATA_DIR` 必须是命名卷 `moto-map_moto-data`（compose 已声明 external），不是主机路径；compose 的 `env_file` 为 `../.env`（相对 backend/ 目录）。
 
 ## 首次部署 / LLM 变量
 

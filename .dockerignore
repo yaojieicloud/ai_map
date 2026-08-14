@@ -3,6 +3,8 @@ node_modules
 .gitignore
 *.log
 .dockerignore
+# 前端本地构建产物（镜像内多阶段重新 build，不传缓存）
+backend/static/
 # 凭据文件绝不进镜像，运行时由 compose/-e 注入
 .env
 .env.*
