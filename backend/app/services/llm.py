@@ -6,7 +6,7 @@ import httpx
 
 from ..config import settings
 from .. import dao
-from . import geo
+from . import geo, amap
 
 LLM_TIMEOUT_S = 240
 LLM_MAX_TOKENS = 2000
@@ -103,9 +103,14 @@ def llm_system_prompt(zone_summary, spots, mode, g):
         + mileage
         + "已知去处候选（**途经点只能从这里选**，坐标以给定为准，已按距起点里程升序）：\n"
         + spots
-        + "\n\n本单规划模式指令：\n"
+        +         "\n\n本单规划模式指令：\n"
         + mode_instr
-        + "\n\n输出要求（仅输出 JSON，不要任何解释性文字）：\n"
+        + "\n\n【途经点密度——最大程度防止跳高德后路线偏移】\n"
+        "- 跳转到高德 App 导航时，途经点越稀疏，高德越可能自行选择与你规划不同的道路（如高速、拥堵绕行），导致路线偏移。\n"
+        "- 关联/走廊（必经）路段必须设途经点“锚定”，不要在该段留长空档。\n"
+        "- 其余路段在候选列表允许范围内，尽量沿主线单调推进、每隔约 5km 设一个途经点。\n"
+        "- 系统随后会在真实高德路线上进一步自动每~5km 加密途经点；你只需把“必经去处”作为锚点布好、严禁折返绕行。\n"
+        "\n\n输出要求（仅输出 JSON，不要任何解释性文字）：\n"
         "{\n"
         '  "mode": "' + mode + '",\n'
         '  "summary": "一句话路线摘要",\n'
@@ -307,10 +312,35 @@ async def run_plan_job(job_id, request):
         if mileage and mileage["removed"]:
             print(f"[plan] job#{job_id} 审核后仍超限，剔除：{'、'.join(mileage['removed'])}")
 
+        # 路线钉点：沿高德真实驾车路线每 ~5km 加密途经点，防止跳高德后偏航。
+        # 锚点 = LLM 真实途经点（必经去处）；其余路段按里程从 polyline 取样补点，封顶 16。
+        nav_waypoints = None
+        if plan.get("origin") and plan.get("destination") and settings.amap_web_key:
+            try:
+                o_str = f"{float(plan['origin']['lng']):.6f},{float(plan['origin']['lat']):.6f}"
+                d_str = f"{float(plan['destination']['lng']):.6f},{float(plan['destination']['lat']):.6f}"
+                w_str = ";".join(
+                    f"{float(w['lng']):.6f},{float(w['lat']):.6f}"
+                    for w in (plan.get("waypoints") or [])
+                    if w.get("lng") is not None and w.get("lat") is not None
+                ) or None
+                drv = await amap.amap_driving(o_str, d_str, w_str, 3)  # strategy=3 不走高速，与规划硬约束一致
+                nav_waypoints = geo.densify_route(
+                    plan["origin"], plan["destination"], plan.get("waypoints") or [],
+                    drv["polyline"], step_km=5.0, max_points=16,
+                )
+                print(
+                    f"[plan] job#{job_id} 路线加密：{len(nav_waypoints)} 个钉点"
+                    f"（LLM 真实途经点 {len(plan.get('waypoints') or [])} 个）"
+                )
+            except Exception as e:
+                print(f"[plan] job#{job_id} 路线加密失败，回退原始途经点：{e}")
+
         await dao.finish_plan_job(
             job_id,
             {
                 "plan": plan,
+                "navWaypoints": nav_waypoints,
                 "zoneHits": hits,
                 "model": used_model,
                 "quality": quality,

@@ -217,6 +217,97 @@ def check_waypoints(waypoints, spots):
     return out
 
 
+def _route_cum(polyline):
+    """沿 polyline 的累计里程(米) 数组，cum[0]=0。"""
+    cum = [0.0]
+    for i in range(len(polyline) - 1):
+        cum.append(cum[-1] + haversine(polyline[i], polyline[i + 1]))
+    return cum
+
+
+def _road_cum(cum, polyline, pt):
+    """pt 投影到 polyline 后最近的累计里程(米)（段中点近似）。"""
+    best = 0.0
+    best_d = float("inf")
+    for i in range(len(polyline) - 1):
+        d = point_seg_m(pt, polyline[i], polyline[i + 1])
+        c = (cum[i] + cum[i + 1]) / 2.0
+        if d < best_d:
+            best_d = d
+            best = c
+    return best
+
+
+def densify_route(origin, destination, waypoints, polyline, step_km=5.0, max_points=16):
+    """沿高德真实驾车路线 polyline 加密途经点，防止跳高德后因途经点稀疏而偏航。
+
+    - 必含 LLM 规划的『真实途经点』(锚点，通常为必经去处/关联路段)。
+    - 其余路段按约 step_km 沿 polyline 取样补点。
+    - 总数截断到 max_points（高德深链 vian ≤16 硬上限）。
+    - 仅返回中间途经点（不含起终点）。
+    """
+    if not polyline or len(polyline) < 2:
+        return [
+            {"lng": round(float(w["lng"]), 6), "lat": round(float(w["lat"]), 6)}
+            for w in (waypoints or [])
+            if w.get("lng") is not None and w.get("lat") is not None
+        ][:max_points]
+
+    cum = _route_cum(polyline)
+    step = max(1.0, step_km) * 1000.0
+
+    # 沿路每 step 取一个采样点（线性插值）
+    samples = []
+    target = step
+    i = 1
+    while target < cum[-1]:
+        while i < len(cum) and cum[i] < target:
+            i += 1
+        if i >= len(cum):
+            break
+        a = polyline[i - 1]
+        b = polyline[i]
+        ca = cum[i - 1]
+        cb = cum[i]
+        t = (target - ca) / (cb - ca) if cb > ca else 0.0
+        samples.append([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t])
+        target += step
+
+    # 锚点（LLM 真实途经点）
+    anchors = [
+        [float(w["lng"]), float(w["lat"])]
+        for w in (waypoints or [])
+        if w.get("lng") is not None and w.get("lat") is not None
+    ]
+
+    def road_c(p):
+        return _road_cum(cum, polyline, p)
+
+    # 合并锚点与采样点，去重，按沿路里程排序（保证升序，高德要求）
+    all_pts = [(p, True) for p in anchors] + [(p, False) for p in samples]
+    kept = []
+    for p, is_anchor in all_pts:
+        if any(haversine(s, p) < 200 for s, _ in kept):
+            continue
+        kept.append((p, is_anchor))
+    kept.sort(key=lambda x: road_c(x[0]))
+
+    # 超出上限时优先保锚点（关联/必经路段），采样点均匀抽稀
+    if len(kept) > max_points:
+        anchors_kept = [x for x in kept if x[1]]
+        samples_kept = [x for x in kept if not x[1]]
+        need = max_points - len(anchors_kept)
+        if need > 0 and samples_kept:
+            stride = max(1, len(samples_kept) // need)
+            chosen = samples_kept[::stride][:need]
+        else:
+            chosen = []
+        kept = anchors_kept + chosen
+        kept.sort(key=lambda x: road_c(x[0]))
+
+    return [{"lng": round(p[0], 6), "lat": round(p[1], 6)} for p, _ in kept]
+
+
 def point_in_polygon(pt, ring):
     x, y = pt[0], pt[1]
     inside = False

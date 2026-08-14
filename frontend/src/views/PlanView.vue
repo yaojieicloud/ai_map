@@ -82,7 +82,9 @@ function removeWp(i) {
 function navAll() {
   if (!result.value?.plan) return;
   const p = result.value.plan;
-  openAmapNav(p.origin, p.destination, p.waypoints || []);
+  // 优先用服务端沿真实路线加密后的钉点（防高德偏航），无则回退 LLM 途经点
+  const navWps = result.value.navWaypoints || p.waypoints || [];
+  openAmapNav(p.origin, p.destination, navWps);
 }
 
 function saveAsRoute() {
@@ -165,6 +167,7 @@ function reset() {
           评分 {{ result.critique.score }}/10
         </span>
         <span v-if="result.model" class="tag">{{ result.model }}</span>
+        <span v-if="result.navWaypoints" class="tag">导航钉点 {{ result.navWaypoints.length }}</span>
         <span v-if="result.elapsedMs" class="tag">{{ Math.round(result.elapsedMs / 1000) }}s</span>
       </div>
 
