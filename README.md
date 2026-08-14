@@ -29,16 +29,20 @@
 | 距离圈 | 以西岑为圆心 5 层距离参考圈（50/100/150/200/250 km） | `public/index.html`（`buildMap` 中 `RINGS`） |
 | 限行区可视化 | 上海外牌禁行区（实心红）+ 长三角城市限摩区（半透明红 + 虚线），真实行政区边界 | `src/db.js`（`ban_zones`）→ `public/index.html`（`drawBanZones`） |
 | 108 个去处 | 坐标经高德 Web 服务 POI 接口校正（带官方地址） | `src/seed/spots.json` |
-| **LLM 智能路线规划** | 选点 + 自然语言意图 → 大模型解析为结构化计划（含途经点），双供应商（阿里云 qwen3.7-plus 主 / DeepSeek v4-flash 兜底），三种模式（时间/风景/自定义） | `src/server.js`（`/api/plan` / `chatJSON` / `callPrimaryThenFallback`）· 前端 `public/index.html`（「智能路线规划」面板）· 设计见 [`docs/llm-route-planning.md`](docs/llm-route-planning.md) |
+| **LLM 智能路线规划（后台异步）** | 选点 + 自然语言意图 → 大模型解析为结构化计划（含途经点），双供应商（阿里云 qwen3.7-plus 主 / DeepSeek v4-flash 兜底），三种模式（时间/风景/自定义）。规划在**后台任务**执行（qwen 推理模型单次约 50s+，含「生成 + 二次审核」两段共 1–2 分钟），提交后立刻返回、页面显示进度，可关页面稍后刷新恢复 | `src/server.js`（`/api/plan` 提交任务 / `runPlanJob` / `plan_jobs` 表 / `chatJSON` / `callPrimaryThenFallback`）· 前端 `public/index.html`（`runLLMPlan` 轮询 + localStorage 恢复）· 设计见 [`docs/llm-route-planning.md`](docs/llm-route-planning.md) |
+| **里程护栏（防绕路暴涨）** | 三重约束防止 LLM 挑反方向景点把路线撑到几百公里：① **走廊过滤**——只把距「起点→终点」直线段一定半径内（`直线距离×0.30`，钳制 12–45km，风景优先×1.3）且绕路增量可接受的去处喂给 LLM，并按距起点里程升序标注偏离距离；② **提示词硬约束**——明确告知直线距离与里程上限（时间优先 1.35× / 风景优先 1.8× / 自定义 1.6×，短途另给 +25km 余量），要求途经点沿主轴单调推进、禁折返、只能从候选列表选；③ **服务端硬校验**——生成后与审核后各校验一次，超限则按「剔除后总里程下降最多」逐个删除途经点直至合规。结果 `mileage` 字段回传 `{directKm,maxKm,totalKm,removed}` | `src/server.js`（`corridorSpots` / `maxAllowedKm` / `planPathKm` / `enforceDetour` / `DETOUR_FACTOR`） |
+| 起终点既定前提 | 起终点由用户地图选定，提示词与审核提示词均**禁止质疑其合法性/建议更换起点**（此前 LLM 会因「西岑在上海禁行区」拒绝规划并判 `meets=false`）；起点在上海时仅于 `notes` 提示沿 G318 出沪 | `src/server.js`（`llmSystemPrompt` / `critiquePlan`） |
 | 禁区软提醒 | 规划结果若穿越禁摩区，标红提示（不硬拦） | `src/server.js`（`softRemind` / `pointInPolygon`） |
-| 驾车路线绘制 | 服务端调高德驾车接口（`strategy` 按模式：时间优先 6 / 风景优先 11 / 自定义 7），支持 `waypoints`（≤16）约束走廊 | `src/server.js`（`/api/driving` / `amapDriving`） |
-| 高德摩托导航深链 | 一键跳转高德 App，优先 `mode=motorcycle` | `public/index.html`（`navUrlFor`） |
+| 驾车路线绘制 | 服务端调高德驾车接口（外牌摩旅全程不走高速：`MODE_STRATEGY` 时间优先 7 / 风景优先 2 / 自定义 7），支持 `waypoints`（≤16）约束走廊 | `src/server.js`（`/api/driving` / `amapDriving` / `MODE_STRATEGY`） |
+| 高德导航深链（含途经点） | 一键跳高德 App/Web。手机端用 `amapuri://route/plan/` scheme + 官方途经点参数（`vian`/`vialons`/`vialats`/`vianames`，≤16），逐段携带全部途经点；PC 端用 `uri.amap.com/navigation` Web URI（仅起终点）。scheme 无摩托模式，以 `t=0&m=3`（驾车·不走高速）替代外牌策略 | `public/index.html`（`amapNavUrl` / `openSegments`） |
 | 实时路况 | 地图路况图层开关 | `public/index.html`（`trafficBtn`） |
 | 搜索 | 跨 名称/省份/类型/描述/地址 五字段模糊搜索，列表关键词高亮 | `src/db.js`（`listSpots`） |
 | 收藏 | 去处标星收藏，支持「仅看收藏」筛选 | `src/db.js`（`setFavorite`） |
 | 打卡记录 | 每去处可记录多次骑行（日期/里程/天气/备注），可删除；侧栏统计去过几个、累计里程 | `src/db.js`（`visits` 表） |
 | 省份 / 类型筛选 | 类型一键筛选 + 省份下拉筛选 | `public/index.html` |
 | 饼图统计 | 按省份分布的去处占比 | `public/index.html`（`renderDonut`） |
+| **路线收藏** | 把当前规划（起点/终点/途经点/模式）存为命名路线；侧栏列表可「重开」原样恢复、「删除」 | `src/server.js`（`/api/routes`）· `src/db.js`（`routes` 表）· 前端「我的收藏路线」面板 |
+| **分段导航** | 长路线按高德每段 ≤16 途经点打包为若干段，每段手机端用 `amapuri://route/plan/` 携带该段全部途经点跳高德（充分利用 16 途经点能力，破总途经点上限）；PC 端逐段仅起终点 | `public/index.html`（`openSegments` / `segRoute` / `amapNavUrl`） |
 
 ---
 
@@ -95,8 +99,8 @@ node src/server.js
 高德 JS API 2.0  ── 底图/路线 ───────▶│  src/server.js (Node http)            │
                                       │  · 静态资源 + 占位符注入              │
                                       │  · 登录门禁 + 会话 cookie             │──▶ src/db.js (node:sqlite)
-curl /api/driving ──▶ 高德 Web 服务   │  · /api/* 路由（含 /api/plan）        │      spots / visits / ban_zones
-(驾车路线, 按模式 strategy)          │  · /api/plan → LLM 双供应商          │      data/spots.db (卷)
+curl /api/driving ──▶ 高德 Web 服务   │  · /api/* 路由（含 /api/plan 异步）   │      spots / visits / ban_zones
+(驾车路线, 按模式 strategy)          │  · /api/plan → 后台任务 → LLM 双供应商 │  plan_jobs / data/spots.db (卷)
                                       │  · /api/driving 代理（含 waypoints）  │
                                       └──────────────────────────────────────┘
 ```
@@ -137,6 +141,8 @@ ai_map/
 
 > 数据库文件落在 `data/`（项目根，镜像内即 `/app/data`），由 `moto-data` 卷持久化；`src/` 与 `public/` 在构建时烤入镜像，`scripts/` 等不进镜像。
 
+> **技术栈**：纯 **Node.js 单体**（`node:24-alpine`，仅用内置模块 `node:http` + `node:sqlite`），**无 Python、无需 `npm install`**；前端是单个 `public/index.html`（原生 HTML/CSS/JS + 高德 JS API），无构建工具、无框架。LLM 规划由 Node 内置的「后台任务 + 轮询」实现，未引入任何额外语言或进程。
+
 ### 数据模型
 
 **spots**（去处主表）`id, name, lat, lng, province, category, description, addr, verified, favorited, created_at, updated_at`
@@ -144,6 +150,10 @@ ai_map/
 **visits**（打卡骑行记录，一个去处可多条，级联删除）`id, spot_id→spots.id, visited_on(YYYY-MM-DD), distance, weather, note, created_at`
 
 **ban_zones**（限行区：上海外牌禁行 + 长三角城市限摩）`id, name, type(外牌|限摩), adcodes(JSON 数组), boundary(JSON：真实行政区 polygon 数组，点序 [lng,lat]), desc, created_at, updated_at`
+
+**routes**（路线收藏）`id, name, origin(JSON {name,lng,lat}|null), destination(JSON), waypoints(JSON 数组 [{name,lng,lat,reason?}]), mode(时间优先|风景优先|自定义), created_at, updated_at`
+
+**plan_jobs**（后台规划任务）`id, status(running|done|error), request(JSON：提交时的 mode/text/origin/destination/waypoints), result(JSON：plan/zoneHits/quality/critique), error(TEXT), step(TEXT：进度文案如「第 1/2 步…」), created_at, updated_at`
 
 > 边界**不是手绘方框**，而是服务端调高德「行政区查询」API 拉取的**真实行政区轮廓** polygon，缓存进 SQLite；前端从 `/api/zones` 读取后绘制。高德无专门的「禁摩区」数据产品，这里以对应行政区边界近似表达限行范围。
 
@@ -162,22 +172,39 @@ ai_map/
 | PUT | `/api/spots/:id/favorite` | 收藏/取消收藏（body `{favorited:bool}`） | 会话 或 `X-Auth-Token` |
 | POST | `/api/spots/:id/visits` | 新增打卡（body `visited_on` 必填） | 会话 或 `X-Auth-Token` |
 | DELETE | `/api/visits/:id` | 删除一条打卡 | 会话 或 `X-Auth-Token` |
-| POST | `/api/plan` | LLM 智能路线规划（body `mode`/`text`/`origin`/`destination`/`waypoints`） | 会话 |
+| POST | `/api/plan` | 提交 LLM 规划任务（body `mode`/`text`/`origin`/`destination`/`waypoints`），**立即返回 `{jobId, status:'running'}`（HTTP 202）**，不阻塞 | 会话 |
+| GET | `/api/plan/:jobId` | 查询任务进度/结果：`status`(running/done/error)、`step`(进度文案)、`result`(规划完成后的 plan/zoneHits/quality/critique) | 会话 |
+| GET | `/api/plan/latest` | 取当前用户最近一条任务（刷新页面/恢复进度用） | 会话 |
 | GET | `/api/driving?origin=&destination=&waypoints=&strategy=` | 驾车路线代理（支持途经点 + 策略） | 会话 |
+| GET | `/api/routes` | 收藏路线列表（含 `wp_count`） | 会话 |
+| POST | `/api/routes` | 保存收藏路线（body `name`/`origin`/`destination`/`waypoints`/`mode`） | 会话 或 `X-Auth-Token` |
+| GET | `/api/routes/:id` | 收藏路线详情（完整 origin/destination/waypoints JSON） | 会话 |
+| PUT | `/api/routes/:id` | 更新收藏路线 | 会话 或 `X-Auth-Token` |
+| DELETE | `/api/routes/:id` | 删除收藏路线 | 会话 或 `X-Auth-Token` |
 
 > 登录后浏览器自动携带会话 cookie；写接口仍兼容旧 `X-Auth-Token` 请求头。缺失/错误返回 401。
 
-**`/api/plan` 请求示例**
+**`/api/plan` 异步流程示例**
 
 ```bash
+# 1) 提交任务（立刻返回，不等待 LLM）
 curl -b "moto_sid=<sid>" -X POST localhost:9000/api/plan \
   -H 'Content-Type: application/json' \
   -d '{"mode":"风景优先","text":"沿湖边走，午餐在太湖边",
        "origin":{"name":"西岑","lng":120.93,"lat":31.02},
        "destination":{"name":"东太湖","lng":120.62,"lat":31.04},"waypoints":[]}'
+# → {"jobId":1,"status":"running"}   (HTTP 202)
+
+# 2) 轮询进度（前端每 5s 一次；status 为 done/error 即结束）
+curl -b "moto_sid=<sid>" localhost:9000/api/plan/1
+# running 时：{"jobId":1,"status":"running","step":"第 1/2 步：LLM 生成路线方案"}
+# done 时：   {"jobId":1,"status":"done","result":{...完整 plan/zoneHits/quality/critique...}}
+
+# 3) 刷新恢复：取最近一条任务（无需记得 jobId）
+curl -b "moto_sid=<sid>" localhost:9000/api/plan/latest
 ```
 
-返回 `{ plan:{mode,summary,origin,destination,waypoints,constraints,notes}, zoneHits:[...], model }`；`zoneHits` 为穿越禁摩区的软提醒命中。
+> 规划在后台执行（qwen 推理模型 + 二次审核，约 1–2 分钟）。返回 `done` 后 `result` 含 `{ plan:{mode,summary,origin,destination,waypoints,constraints,notes}, zoneHits:[...], quality, critique, mileage }`；`zoneHits` 为穿越禁摩区的软提醒命中，`mileage` 为里程护栏结果 `{directKm, maxKm, totalKm, removed:[被剔除的绕远途经点]}`。任务状态存 `plan_jobs` 表，容器重启会把残留 `running` 标记为 `error`，避免前端永久转圈。
 
 ---
 
@@ -207,9 +234,9 @@ docker compose down -v           # 停止并删除卷（清空数据库）
 与本地完全相同的 Docker 流程，仅 `.env` 在服务器常驻（权限 600，**不随代码覆盖**）。远端目录 `/opt/moto-map/`，推送 `src/`、`public/` 与根配置（**保留远端 `.env`**）：
 
 ```bash
-scp -P 2222 -i <pem> -r src public Dockerfile docker-compose.yml \
-    .dockerignore .env.example deploy.sh README.md docs root@localhost:/opt/moto-map/
-ssh -p 2222 -i <pem> root@localhost 'cd /opt/moto-map && docker compose up -d --build'
+scp -i <pem> -r src public Dockerfile docker-compose.yml \
+    .dockerignore .env.example deploy.sh README.md docs root@<ECS公网IP>:/opt/moto-map/
+ssh -i <pem> root@<ECS公网IP> 'cd /opt/moto-map && docker compose up -d --build'
 ```
 
 部署验证（需先登录拿 cookie）：
@@ -246,8 +273,10 @@ node scripts/apply_corrections.js                     # 把 scripts/corrections.
 - 前端 JS Key 属必然暴露凭据，安全性依赖高德控制台域名白名单。
 - 登录为全局单用户（无多账号），`AUTH_TOKEN` 即唯一身份。
 - 限行区边界为**真实行政区轮廓**近似，非逐条道路红线；精确限行以当地交警公告为准。
-- LLM 规划若主用供应商故障且未配兜底，返回 502 并提示改用手动选点 + 详情页「规划路线」。
-- **二期（待开发）**：路线收藏 `routes` 表 + 可编辑 + 自动分段导航（每段 A→B 两点导航，破高德 16 途经点上限）。详见 [`docs/llm-route-planning.md`](docs/llm-route-planning.md)。
+- **LLM 规划为后台异步任务**（约 1–2 分钟）：主用供应商故障且未配兜底时，任务 `status` 变 `error`，前端提示改用手动选点；切换主/备模型在 `.env` 的 `LLM_MODEL` / `LLM_FALLBACK_MODEL` 互换即可。
+- **里程护栏会主动删途经点**：若 LLM 给出的方案累计里程超过上限（时间优先 1.35× / 风景优先 1.8× / 自定义 1.6× 直线距离，短途另加 25km 余量），服务端会自动剔除绕路最多的途经点，被删项记在 `result.mileage.removed`。因此「时间优先」在短途上常返回 0 个途经点（直达即最优）——想要多途经点请用「风景优先」。走廊过滤也意味着**只有顺路的去处会进入候选**，反方向景点（如西岑→海宁却选溧阳天目湖）不会被选中。
+- **跳高德导航的途经点限制**：手机端 `amapuri://route/plan/` 单次最多 **16 个途经点**（高德硬上限），更长路线由「分段导航」拆成多段；**PC 端走 Web URI 不支持多途经点，仅起终点**——带途经点请用手机。scheme 无摩托模式，以 `t=0&m=3`（驾车·不走高速）替代外牌策略，跳进 App 后如需请手动确认出行方式。
+- **二期（已上线）**：路线收藏 `routes` 表 + 列表/重开/删除 + 分段导航（按高德每段 ≤16 途经点打包，手机端携带该段全部途经点跳高德，破总途经点上限）。侧栏「我的收藏路线」面板操作，详见 [`docs/llm-route-planning.md`](docs/llm-route-planning.md)。
 
 ---
 

@@ -63,6 +63,30 @@ db.exec(`
     created_at TEXT   NOT NULL DEFAULT (datetime('now','localtime')),
     updated_at TEXT   NOT NULL DEFAULT (datetime('now','localtime'))
   );
+
+  -- 路线收藏：起终点 + 途经点（含名称与 GCJ-02 坐标）以 JSON 存储，顺序即路线走向
+  CREATE TABLE IF NOT EXISTS routes (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    name        TEXT    NOT NULL,
+    origin      TEXT    NOT NULL DEFAULT 'null',     -- JSON {name,lng,lat} | null
+    destination TEXT    NOT NULL DEFAULT 'null',     -- JSON {name,lng,lat} | null
+    waypoints   TEXT    NOT NULL DEFAULT '[]',        -- JSON 数组 [{name,lng,lat,reason?}]
+    mode        TEXT    NOT NULL DEFAULT '风景优先',  -- 规划模式（时间优先/风景优先/自定义）
+    created_at  TEXT    NOT NULL DEFAULT (datetime('now','localtime')),
+    updated_at  TEXT    NOT NULL DEFAULT (datetime('now','localtime'))
+  );
+
+  -- 规划任务队列：LLM 规划改为后台异步执行，前端提交后轮询/刷新查看进度
+  CREATE TABLE IF NOT EXISTS plan_jobs (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    status      TEXT    NOT NULL DEFAULT 'running',   -- running | done | error
+    request     TEXT    NOT NULL DEFAULT '{}',        -- JSON：原始规划请求（mode/text/origin/destination/waypoints）
+    result      TEXT    NOT NULL DEFAULT 'null',      -- JSON：成功结果 {plan,zoneHits,model,quality,critique}
+    error       TEXT    NOT NULL DEFAULT '',
+    step        TEXT    NOT NULL DEFAULT '排队中',     -- 进度描述，供前端显示"还在规划中"
+    created_at  TEXT    NOT NULL DEFAULT (datetime('now','localtime')),
+    updated_at  TEXT    NOT NULL DEFAULT (datetime('now','localtime'))
+  );
 `);
 
 function seedIfEmpty() {
@@ -173,8 +197,109 @@ function upsertZone({ name, type = '限摩', adcodes = [], boundary = [], desc =
   return r.lastInsertRowid;
 }
 
+/* ============ 路线收藏 ============ */
+// 列表（含途经点数量，便于前端展示，不含完整 waypoints 以省流量）
+function listRoutes() {
+  return db.prepare(`SELECT id, name, mode, created_at,
+                       json_array_length(waypoints) AS wp_count
+                     FROM routes ORDER BY id DESC`).all();
+}
+// 单条（完整 JSON 解析）
+function getRoute(id) {
+  const r = db.prepare('SELECT * FROM routes WHERE id = ?').get(id);
+  if (!r) return null;
+  return {
+    id: r.id, name: r.name, mode: r.mode, created_at: r.created_at, updated_at: r.updated_at,
+    origin: safeJson(r.origin, null),
+    destination: safeJson(r.destination, null),
+    waypoints: safeJson(r.waypoints, [])
+  };
+}
+function saveRoute({ name, origin, destination, waypoints, mode }) {
+  const r = db.prepare(`INSERT INTO routes (name, origin, destination, waypoints, mode)
+                        VALUES (?,?,?,?,?)`)
+    .run(
+      String(name || '未命名路线'),
+      JSON.stringify(origin || null),
+      JSON.stringify(destination || null),
+      JSON.stringify(Array.isArray(waypoints) ? waypoints : []),
+      String(mode || '风景优先')
+    );
+  return getRoute(r.lastInsertRowid);
+}
+function updateRoute(id, { name, origin, destination, waypoints, mode }) {
+  const exists = db.prepare('SELECT 1 FROM routes WHERE id = ?').get(id);
+  if (!exists) return null;
+  db.prepare(`UPDATE routes SET name=?, origin=?, destination=?, waypoints=?, mode=?,
+               updated_at=datetime('now','localtime') WHERE id=?`)
+    .run(
+      String(name || '未命名路线'),
+      JSON.stringify(origin || null),
+      JSON.stringify(destination || null),
+      JSON.stringify(Array.isArray(waypoints) ? waypoints : []),
+      String(mode || '风景优先'),
+      id
+    );
+  return getRoute(id);
+}
+function deleteRoute(id) {
+  return db.prepare('DELETE FROM routes WHERE id = ?').run(id).changes > 0;
+}
+/* ============ 规划任务（后台异步执行） ============ */
+function createPlanJob(request) {
+  const r = db.prepare(`INSERT INTO plan_jobs (status, request, step) VALUES ('running', ?, ?)`)
+    .run(JSON.stringify(request || {}), '已受理，正在调用 LLM 规划');
+  return getPlanJob(r.lastInsertRowid);
+}
+function getPlanJob(id) {
+  const r = db.prepare('SELECT * FROM plan_jobs WHERE id = ?').get(id);
+  if (!r) return null;
+  return {
+    id: r.id, status: r.status, step: r.step, error: r.error,
+    created_at: r.created_at, updated_at: r.updated_at,
+    request: safeJson(r.request, {}),
+    result: safeJson(r.result, null)
+  };
+}
+// 最近一条任务：用于前端刷新页面后恢复进度（localStorage 丢失也能找回）
+function latestPlanJob() {
+  const r = db.prepare('SELECT id FROM plan_jobs ORDER BY id DESC LIMIT 1').get();
+  return r ? getPlanJob(r.id) : null;
+}
+function setPlanJobStep(id, step) {
+  db.prepare(`UPDATE plan_jobs SET step=?, updated_at=datetime('now','localtime') WHERE id=?`)
+    .run(String(step || ''), id);
+}
+function finishPlanJob(id, result) {
+  db.prepare(`UPDATE plan_jobs SET status='done', result=?, step='已完成',
+               updated_at=datetime('now','localtime') WHERE id=?`)
+    .run(JSON.stringify(result || null), id);
+  return getPlanJob(id);
+}
+function failPlanJob(id, message) {
+  db.prepare(`UPDATE plan_jobs SET status='error', error=?, step='失败',
+               updated_at=datetime('now','localtime') WHERE id=?`)
+    .run(String(message || '未知错误'), id);
+  return getPlanJob(id);
+}
+// 进程重启后，把残留的 running 任务标记为失败（避免前端永远转圈）
+function failStalePlanJobs() {
+  return db.prepare(`UPDATE plan_jobs SET status='error', step='失败',
+                      error='服务重启，任务已中断，请重新规划',
+                      updated_at=datetime('now','localtime')
+                     WHERE status='running'`).run().changes;
+}
+
+function safeJson(s, fallback) {
+  try { const v = JSON.parse(s); return v == null ? fallback : v; }
+  catch (e) { return fallback; }
+}
+
 module.exports = {
   db, DB_PATH, seedIfEmpty, listSpots, getSpot,
   setFavorite, listVisits, addVisit, deleteVisit, stats,
-  listZones, upsertZone
+  listZones, upsertZone,
+  listRoutes, getRoute, saveRoute, updateRoute, deleteRoute,
+  createPlanJob, getPlanJob, latestPlanJob, setPlanJobStep,
+  finishPlanJob, failPlanJob, failStalePlanJobs
 };

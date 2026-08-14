@@ -20,8 +20,15 @@
  *   DELETE /api/visits/:id           [鉴权]    删除打卡
  *   POST   /api/login                          登录（AUTH_TOKEN → 会话 cookie）
  *   POST   /api/logout                         登出（清除会话 cookie）
- *   POST   /api/plan              [需登录]      LLM 智能路线规划（含途经点质检 + LLM 二次审核，返回 plan/zoneHits/quality/critique）
+ *   POST   /api/plan              [需登录]      提交 LLM 规划任务（后台异步执行，立即返回 202 {jobId}）
+ *   GET    /api/plan/:jobId       [需登录]      查询规划任务进度/结果（status: running|done|error）
+ *   GET    /api/plan/latest       [需登录]      最近一条规划任务（刷新页面后恢复进度用）
  *   GET    /api/driving            [需登录]     驾车路线代理（支持 waypoints + strategy；附 tolls/tollDistance/usesHighway/scenic 评分）
+ *   GET    /api/routes             [需登录]     收藏路线列表
+ *   POST   /api/routes             [需登录]     保存收藏路线
+ *   GET    /api/routes/:id         [需登录]     收藏路线详情
+ *   PUT    /api/routes/:id         [需登录]     更新收藏路线
+ *   DELETE /api/routes/:id         [需登录]     删除收藏路线
  *
  * 全站门禁：未登录访问 / 返回登录页；/api/* 除 login/logout 外均要求登录会话。
  */
@@ -103,6 +110,10 @@ const LLM_MODEL = process.env.LLM_MODEL || 'qwen3.7-plus';
 const LLM_FALLBACK_BASE_URL = process.env.LLM_FALLBACK_BASE_URL || '';
 const LLM_FALLBACK_API_KEY = process.env.LLM_FALLBACK_API_KEY || '';
 const LLM_FALLBACK_MODEL = process.env.LLM_FALLBACK_MODEL || 'deepseek-v4-flash';
+// 单次 LLM 请求超时与生成长度上限（防止偶发挂起导致任务永久卡住）
+// 规划已改为后台异步任务，用户不再在 HTTP 请求里等待，故给推理模型留足时间（默认 4 分钟/次）
+const LLM_TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_MS) || 240000;
+const LLM_MAX_TOKENS = Number(process.env.LLM_MAX_TOKENS) || 2000;
 const PLAN_MODES = ['时间优先', '风景优先', '自定义'];
 // 模式 → 高德 driving strategy（尽力近似；核心约束靠途经点走廊 + avoid）
 // 模式 → 高德 driving strategy（高德 v3 合法值 0-9；外牌摩旅全程不走高速）
@@ -112,11 +123,26 @@ const MODE_STRATEGY = { '时间优先': 7, '风景优先': 2, '自定义': 7 };
 /* ============ LLM 调用：OpenAI 兼容 /chat/completions ============ */
 async function chatJSON(baseUrl, apiKey, model, messages) {
   const url = baseUrl.replace(/\/$/, '') + '/chat/completions';
-  const r = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
-    body: JSON.stringify({ model, messages, temperature: 0.3, response_format: { type: 'json_object' } })
-  });
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), LLM_TIMEOUT_MS);
+  let r;
+  try {
+    r = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
+      body: JSON.stringify({ model, messages, temperature: 0.3, max_tokens: LLM_MAX_TOKENS, response_format: { type: 'json_object' } }),
+      signal: ctrl.signal
+    });
+  } catch (e) {
+    clearTimeout(timer);
+    if (e.name === 'AbortError') {
+      const err = new Error('LLM 请求超时（>' + Math.round(LLM_TIMEOUT_MS / 1000) + 's）');
+      err.status = 504;
+      throw err;
+    }
+    throw e;
+  }
+  clearTimeout(timer);
   if (!r.ok) {
     const txt = await r.text().catch(() => '');
     const err = new Error('LLM HTTP ' + r.status + ' ' + (txt || '').slice(0, 200));
@@ -146,18 +172,31 @@ async function callPrimaryThenFallback(messages) {
   throw lastErr;
 }
 
-function llmSystemPrompt(zoneSummary, spots, mode) {
+function llmSystemPrompt(zoneSummary, spots, mode, geo) {
   const modeInstr = {
-    '时间优先': '优化方向：在合法前提下尽快到达——优先红绿灯少、路况好、国道/主干道(非高速)、速度快的路。仍强制 avoid:[高速,高架,禁摩快速路] 且 avoidHeavyTruck:true。',
-    '风景优先': '优化方向：走风景好的路（湖边/山边/沿江），避开高速高架快速路。仍强制 avoid:[高速,高架,禁摩快速路] 且 avoidHeavyTruck:true。',
+    '时间优先': '优化方向：在合法前提下尽快到达——优先红绿灯少、路况好、国道/主干道(非高速)、速度快的路。途经点宜少（0-3 个）且必须顺路。仍强制 avoid:[高速,高架,禁摩快速路] 且 avoidHeavyTruck:true。',
+    '风景优先': '优化方向：走风景好的路（湖边/山边/沿江），避开高速高架快速路。可多设途经点，但每个都必须在起终点之间顺路推进。仍强制 avoid:[高速,高架,禁摩快速路] 且 avoidHeavyTruck:true。',
     '自定义': '优化方向：以用户自由意图为准；但合法硬约束(禁摩/高速/高架)仍强制写入 avoid 与 mustAvoidZones。'
   }[mode] || '';
-  return `你是外牌摩托车骑行路线规划助手。用户为外省市号牌摩托车，上海全域禁行，合法出沪须沿 G318 沪青平公路向西进入江苏吴江/浙江。你只做语义规划，绝不判断具体交规合规性，也不编造不存在的去处或坐标。
+  const mileage = geo ? `
+【里程硬约束——最高优先级，违反即为无效方案】
+- 起点到终点直线距离约 ${Math.round(geo.directKm)} km。
+- 本次路线「起点→各途经点→终点」的累计里程**不得超过 ${Math.round(geo.maxKm)} km**。
+- 途经点必须**沿起点到终点的方向单调推进**：按"距起点里程"由小到大排列，严禁先向远方绕行再折返。
+- 严禁选择与终点方向相反、或明显偏离主线的去处；宁可少设途经点，也不要绕路。
+- 下方候选列表已按"距起点里程"升序给出，并标注了偏离主线距离——**只能从该列表中选取途经点**，不得自行引入列表外的地点。
+` : '';
+  return `你是外牌摩托车骑行路线规划助手。用户为外省市号牌摩托车，居住在上海青浦西岑（G318 沪青平公路沿线）。你只做语义规划，绝不判断具体交规合规性，也不编造不存在的去处或坐标。
+
+【起终点是既定前提】起点与终点均由用户在地图上指定，是既定事实：
+- **禁止质疑起点/终点的合法性，禁止建议更换起点或终点，禁止因"起点在上海禁行区"而拒绝规划。**
+- 上海市区对外牌摩托车禁行，因此若起点在上海境内，只需在 notes 中提示"沿 G318 沪青平公路向西出沪"，然后照常完成规划。
+- 你的唯一任务是规划从给定起点到给定终点的最优路线。
 
 已知禁摩/禁行区（软提醒用，用户仍可能路经，但你必须把它们写入 mustAvoidZones 并在 notes 提示）：
 ${zoneSummary}
-
-已知去处候选（规划途经点优先从这里选，坐标以给定为准）：
+${mileage}
+已知去处候选（**途经点只能从这里选**，坐标以给定为准，已按距起点里程升序）：
 ${spots}
 
 本单规划模式指令：
@@ -179,9 +218,10 @@ ${modeInstr}
   },
   "notes": "注意事项，如外牌出沪走 G318"
 }
-waypoints 数量建议 ≤16。坐标 lng/lat 均为 GCJ-02 经纬度（数字）。`;
+waypoints 数量 ≤16，且**按距起点里程升序排列**。坐标 lng/lat 均为 GCJ-02 经纬度（数字）。
+输出前请自检：把「起点→各途经点→终点」的直线距离累加，若超过上述里程上限，必须删掉绕路最多的途经点后再输出。`;
 }
-function llmUserMsg(body, mode, text) {
+function llmUserMsg(body, mode, text, geo) {
   const o = body.origin, d = body.destination, ws = Array.isArray(body.waypoints) ? body.waypoints : [];
   let s = '规划模式：' + mode + '\n';
   if (o) s += '起点：' + (o.name || '') + ' (' + (+o.lng).toFixed(6) + ',' + (+o.lat).toFixed(6) + ')\n';
@@ -189,7 +229,9 @@ function llmUserMsg(body, mode, text) {
   if (ws.length) s += '途经点：\n' + ws.map(w =>
     '  - ' + (w.name || '') + ' (' + (+w.lng).toFixed(6) + ',' + (+w.lat).toFixed(6) + ')' + (w.reason ? (' 原因：' + w.reason) : '')).join('\n') + '\n';
   if (text) s += '用户自由意图：' + text + '\n';
-  s += '请按系统指令输出 JSON 计划。坐标必须来自上述给定点或已知真实地理坐标（GCJ-02）。';
+  if (geo) s += '起终点直线距离：' + Math.round(geo.directKm) + ' km；本次累计里程上限：' +
+    Math.round(geo.maxKm) + ' km（超出即为无效方案）\n';
+  s += '请按系统指令输出 JSON 计划。途经点只能从候选列表中选，按距起点里程升序，且累计里程不得超过上限。';
   return s;
 }
 
@@ -262,6 +304,79 @@ function routeScenicScore(polyline, spots, scenicSet, thresholdM) {
     nearby: nearby.slice(0, 5)
   };
 }
+/* ---------- 里程护栏：防止 LLM 挑反方向景点导致路线暴涨 ---------- */
+// 各模式允许的「总里程 / 起终点直线距离」倍数上限
+const DETOUR_FACTOR = { '时间优先': 1.35, '风景优先': 1.8, '自定义': 1.6 };
+// 允许的总里程上限（km）：短途放宽固定余量，避免几十公里的路被卡太死
+function maxAllowedKm(directKm, mode) {
+  const f = DETOUR_FACTOR[mode] || 1.6;
+  return Math.max(directKm * f, directKm + 25);
+}
+// 折线总长（km）：起点 → 各途经点 → 终点
+function planPathKm(plan) {
+  const pts = [];
+  if (plan.origin) pts.push([+plan.origin.lng, +plan.origin.lat]);
+  (plan.waypoints || []).forEach(w => {
+    if (isFinite(+w.lng) && isFinite(+w.lat)) pts.push([+w.lng, +w.lat]);
+  });
+  if (plan.destination) pts.push([+plan.destination.lng, +plan.destination.lat]);
+  let m = 0;
+  for (let i = 0; i < pts.length - 1; i++) m += haversine(pts[i], pts[i + 1]);
+  return m / 1000;
+}
+// 候选去处走廊过滤：只保留距「起点→终点」直线段一定半径内的点，
+// 并按沿线推进度排序（附距起点里程），让 LLM 只能从顺路的点里选。
+function corridorSpots(origin, destination, spots, mode, limit) {
+  const O = [+origin.lng, +origin.lat], D = [+destination.lng, +destination.lat];
+  const directKm = haversine(O, D) / 1000;
+  // 走廊半径随路线长度缩放：短途 12km，长途最多 45km；风景优先适度放宽
+  const scenicBonus = mode === '风景优先' ? 1.3 : 1.0;
+  const radiusKm = Math.min(45, Math.max(12, directKm * 0.30)) * scenicBonus;
+  const picked = [];
+  (spots || []).forEach(s => {
+    const P = [+s.lng, +s.lat];
+    if (!isFinite(P[0]) || !isFinite(P[1])) return;
+    const offKm = pointSegM(P, O, D) / 1000;              // 偏离主轴距离
+    if (offKm > radiusKm) return;                          // 反方向/远离的点直接排除
+    const fromOKm = haversine(O, P) / 1000;
+    const toDKm = haversine(P, D) / 1000;
+    // 绕路增量：经过该点比直达多走多少公里，过大者同样排除
+    if (fromOKm + toDKm - directKm > radiusKm * 1.6) return;
+    picked.push({ s, offKm, fromOKm });
+  });
+  picked.sort((a, b) => a.fromOKm - b.fromOKm);            // 按沿线推进排序
+  const list = picked.slice(0, limit || 40).map(x =>
+    '- ' + x.s.name + '[' + x.s.province + '/' + x.s.category + '] ' +
+    '(' + (+x.s.lng).toFixed(4) + ',' + (+x.s.lat).toFixed(4) + ') ' +
+    '距起点约' + Math.round(x.fromOKm) + 'km，偏离主线约' + Math.round(x.offKm) + 'km'
+  );
+  return { directKm, radiusKm, count: picked.length, text: list.join('\n') || '（走廊内无已知去处，可不设途经点或仅设必要节点）' };
+}
+// 超出里程上限时，按「绕路增量最大」逐个剔除途经点直到合规（不依赖 LLM 听话的最终兜底）
+function enforceDetour(plan, mode) {
+  if (!plan.origin || !plan.destination) return null;
+  const O = [+plan.origin.lng, +plan.origin.lat], D = [+plan.destination.lng, +plan.destination.lat];
+  const directKm = haversine(O, D) / 1000;
+  const maxKm = maxAllowedKm(directKm, mode);
+  const beforeKm = planPathKm(plan);
+  if (beforeKm <= maxKm) return { directKm, maxKm, beforeKm, afterKm: beforeKm, removed: [] };
+  const removed = [];
+  let wps = (plan.waypoints || []).slice();
+  while (wps.length && planPathKm({ ...plan, waypoints: wps }) > maxKm) {
+    // 找出剔除后总里程下降最多的那个点
+    let bestIdx = 0, bestKm = Infinity;
+    for (let i = 0; i < wps.length; i++) {
+      const trial = wps.slice(); trial.splice(i, 1);
+      const km = planPathKm({ ...plan, waypoints: trial });
+      if (km < bestKm) { bestKm = km; bestIdx = i; }
+    }
+    removed.push(wps[bestIdx].name || ('途经点' + (bestIdx + 1)));
+    wps.splice(bestIdx, 1);
+  }
+  plan.waypoints = wps;
+  return { directKm, maxKm, beforeKm, afterKm: planPathKm(plan), removed };
+}
+
 // 途经点质检：与景点库按名称(归一化)/坐标(<800m)匹配，标记是否核验、是否风景
 function checkWaypoints(waypoints, spots) {
   const norm = n => (n || '').replace(/\s+/g, '').toLowerCase();
@@ -284,12 +399,15 @@ function checkWaypoints(waypoints, spots) {
   });
 }
 // LLM 二次审核：把方案 + 质检 + 禁区命中回喂，打分并可选修正
-async function critiquePlan(plan, quality, zoneHits, mode, text) {
-  const sys = `你是摩托车路线审核员。用户为外省市号牌摩托车：上海全域禁行、全国禁高速/高架，禁摩区不可进入。
+async function critiquePlan(plan, quality, zoneHits, mode, text, geo) {
+  const sys = `你是摩托车路线审核员。用户为外省市号牌摩托车：上海市区禁行、全国禁高速/高架，禁摩区不可进入。
+【起终点不在审核范围】起终点由用户在地图上指定，是既定前提——**不得因"起点位于上海/禁行区"而扣分或判 meets=false，不得建议更换起终点**；若起点在上海境内，仅需在 notes 提示沿 G318 出沪。你只审核途经点与路线策略。
 给定一份规划方案及其质检结果，请评估该方案是否真正满足用户要求的模式：
 - 风景优先：应走湖/江/山/古镇等风景路线且全程合法（不走高速、不落禁摩区）
 - 时间优先：合法前提下尽量快
 - 自定义：满足用户自由意图且合法
+${geo ? `【里程红线】起终点直线约 ${Math.round(geo.directKm)} km，累计里程上限 ${Math.round(geo.maxKm)} km。
+若方案里程超限或途经点存在折返绕行，必须判 meets=false，并在 revised 中**只保留顺路的途经点**（宁可少留，不得新增绕远点）。` : ''}
 输出 JSON（仅 JSON，无解释）：
 {
   "score": 0-10 整数,
@@ -304,6 +422,8 @@ async function critiquePlan(plan, quality, zoneHits, mode, text) {
       ' 风景=' + (q && q.scenic ? '是' : '否') + ' (' + (+w.lng).toFixed(4) + ',' + (+w.lat).toFixed(4) + ') 理由：' + (w.reason || '');
   }).join('\n');
   const user = '规划模式：' + mode + '\n用户自由意图：' + (text || '无') + '\n方案摘要：' + (plan.summary || '') +
+    (geo ? ('\n当前方案累计里程：' + Math.round(planPathKm(plan)) + ' km（直线 ' + Math.round(geo.directKm) +
+      ' km，上限 ' + Math.round(geo.maxKm) + ' km）') : '') +
     '\n途经点质检：\n' + (wpLines || '（无途经点）') +
     '\n禁行区命中：' + (zoneHits.length ? zoneHits.map(h => h.zone + '（' + h.point + '）').join('、') : '无') +
     '\n路由说明：系统已按模式强制不走高速（风景优先=strategy2 不走高速；时间优先/自定义=strategy7 不走高速且避拥堵），审核请聚焦途经点是否真实风景点、是否落入禁摩区、是否满足用户意图。' +
@@ -320,6 +440,78 @@ async function critiquePlan(plan, quality, zoneHits, mode, text) {
     }
     return { score: j && j.score, meets: j && j.meets, critique: j && j.critique, revisedApplied: applied };
   } catch (e) { return { error: String(e.message || e) }; }
+}
+
+/* ============ 规划任务：后台异步执行 ============ */
+// 规划耗时长（LLM 两次串行调用），因此不在 HTTP 请求里等待：
+// POST /api/plan 建任务后立即返回 jobId，这里在后台跑完把结果写回 plan_jobs。
+async function runPlanJob(jobId, request) {
+  const started = Date.now();
+  try {
+    const mode = request.mode, text = request.text;
+    const zones = dao.listZones();
+    const zoneSummary = zones.map(z =>
+      '- ' + z.name + '（' + (z.type === '外牌' ? '外牌禁行' : '限摩') + '）：' + (z.desc || '').slice(0, 40)
+    ).join('\n') || '（无）';
+    const allSpots0 = dao.listSpots({});
+    // 走廊过滤：只把顺路的去处喂给 LLM，避免它挑反方向景点把路线撑到几百公里
+    let geo = null, spots;
+    if (request.origin && request.destination) {
+      const cor = corridorSpots(request.origin, request.destination, allSpots0, mode, 40);
+      geo = { directKm: cor.directKm, maxKm: maxAllowedKm(cor.directKm, mode) };
+      spots = cor.text;
+      console.log('[plan] job#' + jobId + ' 直线 ' + Math.round(cor.directKm) + 'km，上限 ' +
+        Math.round(geo.maxKm) + 'km，走廊半径 ' + Math.round(cor.radiusKm) + 'km，候选 ' + cor.count + ' 个');
+    } else {
+      spots = allSpots0.slice(0, 60).map(s => '- ' + s.name + '[' + s.province + '/' + s.category + ']').join('\n');
+    }
+    const sys = llmSystemPrompt(zoneSummary, spots, mode, geo);
+    const userMsg = llmUserMsg(request, mode, text, geo);
+
+    dao.setPlanJobStep(jobId, '第 1/2 步：LLM 生成路线方案（约 1-2 分钟）');
+    const plan = await callPrimaryThenFallback([{ role: 'system', content: sys }, { role: 'user', content: userMsg }]);
+    const usedModel = plan.__model; delete plan.__model;
+    // 起终点以用户所选为准，防止 LLM 改写坐标导致里程校验失真
+    if (request.origin) plan.origin = { ...plan.origin, ...request.origin };
+    if (request.destination) plan.destination = { ...plan.destination, ...request.destination };
+    // 硬校验（第一次）：LLM 不听话时按绕路增量剔除途经点
+    const mileage1 = enforceDetour(plan, mode);
+    if (mileage1 && mileage1.removed.length) {
+      console.log('[plan] job#' + jobId + ' 里程超限 ' + Math.round(mileage1.beforeKm) + '→' +
+        Math.round(mileage1.afterKm) + 'km，剔除：' + mileage1.removed.join('、'));
+    }
+
+    dao.setPlanJobStep(jobId, '第 2/2 步：LLM 审核并修正方案');
+    const hits = softRemind(plan, zones);
+    const allSpots = allSpots0;
+    const qualityWps = checkWaypoints(plan.waypoints, allSpots);
+    const quality = {
+      waypoints: qualityWps,
+      verifiedCount: qualityWps.filter(w => w.verified).length,
+      unverifiedCount: qualityWps.filter(w => !w.verified).length
+    };
+    const critique = await critiquePlan(plan, quality, hits, mode, text, geo);
+    // 硬校验（第二次）：审核环节可能重新塞回绕远的途经点，再兜一次
+    const mileage = enforceDetour(plan, mode) || mileage1;
+    if (mileage && mileage.removed.length) {
+      console.log('[plan] job#' + jobId + ' 审核后仍超限，剔除：' + mileage.removed.join('、'));
+    }
+
+    dao.finishPlanJob(jobId, {
+      plan, zoneHits: hits, model: usedModel, quality, critique,
+      mileage: mileage && {
+        directKm: +mileage.directKm.toFixed(1),
+        maxKm: Math.round(mileage.maxKm),
+        totalKm: +mileage.afterKm.toFixed(1),
+        removed: mileage.removed
+      },
+      elapsedMs: Date.now() - started
+    });
+    console.log('[plan] job#' + jobId + ' 完成，耗时 ' + Math.round((Date.now() - started) / 1000) + 's，模型 ' + usedModel);
+  } catch (e) {
+    dao.failPlanJob(jobId, String(e.message || e));
+    console.warn('[plan] job#' + jobId + ' 失败：' + (e.message || e));
+  }
 }
 
 /* ============ 登录页（未登录时由服务端下发，内联无外部依赖） ============ */
@@ -375,6 +567,10 @@ if (missing.length) {
 const dao = require('./db.js');
 const seedResult = dao.seedIfEmpty();
 if (seedResult.seeded) console.log('[初始化] 已导入种子数据 ' + seedResult.count + ' 条');
+
+// 进程重启会中断后台规划任务：把残留 running 标记为失败，避免前端一直显示"规划中"
+const stale = dao.failStalePlanJobs();
+if (stale) console.log('[初始化] 已清理中断的规划任务 ' + stale + ' 个');
 
 // 限行区：ban_zones 为空时自动从高德拉真实行政区边界补种（最佳努力，不阻塞启动）
 const { seedZonesIfEmpty } = require('./zone_seed');
@@ -453,6 +649,49 @@ function amapDriving(origin, destination, waypoints, strategy) {
 async function handleApi(req, res, u) {
   const p = u.pathname;
   const m = req.method;
+
+  /* ---------- 路线收藏（列表/详情需登录会话；写操作额外需写鉴权） ---------- */
+  if (p === '/api/routes' && m === 'GET') {
+    sendJson(res, 200, dao.listRoutes());
+    return true;
+  }
+  const rm = p.match(/^\/api\/routes\/(\d+)$/);
+  if (rm) {
+    const rid = +rm[1];
+    if (m === 'GET') {
+      const r = dao.getRoute(rid);
+      r ? sendJson(res, 200, r) : sendJson(res, 404, { error: '路线不存在' });
+      return true;
+    }
+    if (m === 'DELETE') {
+      if (!authed(req)) { sendJson(res, 401, { error: '口令无效' }); return true; }
+      dao.deleteRoute(rid) ? sendJson(res, 200, { deleted: rid })
+                            : sendJson(res, 404, { error: '路线不存在' });
+      return true;
+    }
+    if (m === 'PUT') {
+      if (!authed(req)) { sendJson(res, 401, { error: '口令无效' }); return true; }
+      const b = await readBody(req);
+      if (!b.destination) { sendJson(res, 400, { error: '缺少终点 destination' }); return true; }
+      const r = dao.updateRoute(rid, {
+        name: b.name, origin: b.origin || null, destination: b.destination,
+        waypoints: Array.isArray(b.waypoints) ? b.waypoints : [], mode: b.mode || '风景优先'
+      });
+      r ? sendJson(res, 200, r) : sendJson(res, 404, { error: '路线不存在' });
+      return true;
+    }
+  }
+  if (p === '/api/routes' && m === 'POST') {
+    if (!authed(req)) { sendJson(res, 401, { error: '口令无效' }); return true; }
+    const b = await readBody(req);
+    if (!b.destination) { sendJson(res, 400, { error: '缺少终点 destination' }); return true; }
+    const r = dao.saveRoute({
+      name: b.name, origin: b.origin || null, destination: b.destination,
+      waypoints: Array.isArray(b.waypoints) ? b.waypoints : [], mode: b.mode || '风景优先'
+    });
+    sendJson(res, 201, r);
+    return true;
+  }
 
   if (p === '/api/spots' && m === 'GET') {
     sendJson(res, 200, dao.listSpots({
@@ -544,40 +783,43 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  /* ---------- 智能规划（需登录会话） ---------- */
+  /* ---------- 智能规划：提交后台任务（需登录会话） ---------- */
+  // 规划是慢操作（LLM 两次串行调用，约 1-3 分钟），因此改为异步任务：
+  // POST /api/plan 立即返回 jobId；前端轮询或刷新页面后用 GET 查询进度/结果。
   if (p === '/api/plan' && req.method === 'POST') {
     if (!validSession(req)) { sendJson(res, 401, { error: '未登录' }); return; }
-    readBody(req).then(async body => {
-      const mode = PLAN_MODES.includes(body.mode) ? body.mode : '风景优先';
-      const text = String(body.text || '').slice(0, 300);
-      const zones = dao.listZones();
-      const zoneSummary = zones.map(z =>
-        '- ' + z.name + '（' + (z.type === '外牌' ? '外牌禁行' : '限摩') + '）：' + (z.desc || '').slice(0, 40)
-      ).join('\n') || '（无）';
-      const spots = dao.listSpots({}).slice(0, 60)
-        .map(s => '- ' + s.name + '[' + s.province + '/' + s.category + ']').join('\n');
-      const sys = llmSystemPrompt(zoneSummary, spots, mode);
-      const userMsg = llmUserMsg(body, mode, text);
-      let plan;
-      try {
-        plan = await callPrimaryThenFallback([{ role: 'system', content: sys }, { role: 'user', content: userMsg }]);
-      } catch (e) {
-        sendJson(res, 502, { error: 'LLM 规划失败：' + e.message, fallback: true });
-        return;
-      }
-      const usedModel = plan.__model; delete plan.__model;
-      const hits = softRemind(plan, zones);
-      const allSpots = dao.listSpots({});
-      const qualityWps = checkWaypoints(plan.waypoints, allSpots);
-      const quality = {
-        waypoints: qualityWps,
-        verifiedCount: qualityWps.filter(w => w.verified).length,
-        unverifiedCount: qualityWps.filter(w => !w.verified).length
+    readBody(req).then(body => {
+      const request = {
+        mode: PLAN_MODES.includes(body.mode) ? body.mode : '风景优先',
+        text: String(body.text || '').slice(0, 300),
+        origin: body.origin || null,
+        destination: body.destination || null,
+        waypoints: Array.isArray(body.waypoints) ? body.waypoints : []
       };
-      const critique = await critiquePlan(plan, quality, hits, mode, text);
-      sendJson(res, 200, { plan, zoneHits: hits, model: usedModel, quality, critique });
+      const job = dao.createPlanJob(request);
+      runPlanJob(job.id, request);   // 后台执行，不阻塞响应
+      sendJson(res, 202, { jobId: job.id, status: job.status, step: job.step, created_at: job.created_at });
     }).catch(e => sendJson(res, 400, { error: String(e.message || e) }));
     return;
+  }
+
+  /* ---------- 规划任务：最近一条（刷新页面后恢复进度） ---------- */
+  if (p === '/api/plan/latest' && req.method === 'GET') {
+    if (!validSession(req)) { sendJson(res, 401, { error: '未登录' }); return; }
+    sendJson(res, 200, dao.latestPlanJob() || { empty: true });
+    return;
+  }
+
+  /* ---------- 规划任务：查询进度/结果 ---------- */
+  {
+    const m = p.match(/^\/api\/plan\/(\d+)$/);
+    if (m && req.method === 'GET') {
+      if (!validSession(req)) { sendJson(res, 401, { error: '未登录' }); return; }
+      const job = dao.getPlanJob(Number(m[1]));
+      if (!job) { sendJson(res, 404, { error: '任务不存在' }); return; }
+      sendJson(res, 200, job);
+      return;
+    }
   }
 
   /* ---------- 驾车代理（需登录会话） ---------- */
