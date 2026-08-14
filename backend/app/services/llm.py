@@ -327,7 +327,7 @@ async def run_plan_job(job_id, request):
                 drv = await amap.amap_driving(o_str, d_str, w_str, 3)  # strategy=3 不走高速，与规划硬约束一致
                 nav_waypoints = geo.densify_route(
                     plan["origin"], plan["destination"], plan.get("waypoints") or [],
-                    drv["polyline"], step_km=5.0, max_points=16,
+                    drv["polyline"], step_km=5.0, max_points=400,
                 )
                 print(
                     f"[plan] job#{job_id} 路线加密：{len(nav_waypoints)} 个钉点"

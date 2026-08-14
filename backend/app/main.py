@@ -18,12 +18,12 @@ STATIC_DIR = os.path.join(os.path.dirname(__file__), "..", "static")
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
-    # 限行区补种（最佳努力，不阻塞启动）
+    # 限行区同步：按 ZONE_DEFS 校正（上海硬编码边界/新增城市会生效，已有区不重复拉取）
     try:
-        res = await amap.seed_zones_if_empty()
-        print("[启动] 限行区补种:", res)
+        res = await amap.sync_zones()
+        print("[启动] 限行区同步:", res)
     except Exception as e:  # noqa: BLE001
-        print("[启动] 限行区补种失败（可稍后手动）:", e)
+        print("[启动] 限行区同步失败（可稍后手动）:", e)
     yield
 
 

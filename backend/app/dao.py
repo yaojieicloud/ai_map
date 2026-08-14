@@ -144,6 +144,12 @@ async def list_zones():
         return out
 
 
+async def delete_zone(name):
+    async with SessionLocal() as s:
+        await s.execute(text("DELETE FROM ban_zones WHERE name=:n"), {"n": name})
+        await s.commit()
+
+
 async def upsert_zone(data):
     async with SessionLocal() as s:
         ex = (
@@ -167,7 +173,8 @@ async def upsert_zone(data):
             return ex.id
         res = await s.execute(
             text(
-                "INSERT INTO ban_zones (name, type, adcodes, boundary, desc) VALUES (:n,:t,:a,:b,:d)"
+                "INSERT INTO ban_zones (name, type, adcodes, boundary, desc, created_at, updated_at) "
+                "VALUES (:n,:t,:a,:b,:d,:c,:u)"
             ),
             {
                 "n": data["name"],
@@ -175,6 +182,8 @@ async def upsert_zone(data):
                 "a": json.dumps(data.get("adcodes", []), ensure_ascii=False),
                 "b": json.dumps(data.get("boundary", []), ensure_ascii=False),
                 "d": data.get("desc", ""),
+                "c": _now(),
+                "u": _now(),
             },
         )
         await s.commit()

@@ -45,3 +45,23 @@ export function amapNavUrl(origin, destination, waypoints = []) {
 export function openAmapNav(origin, destination, waypoints = []) {
   window.location.href = amapNavUrl(origin, destination, waypoints);
 }
+
+/**
+ * 把「起点→途经点(可 >16)→终点」切成多段，每段最多 maxWp 个途经点，
+ * 段与段首尾衔接（上一段终点 = 下一段起点），用于高德深链（vian ≤16 上限）。
+ * 返回 [{origin, destination, waypoints}]，单段时长度为 1。
+ */
+export function splitNav(origin, destination, waypoints = [], maxWp = 16) {
+  const wps = waypoints || [];
+  if (wps.length <= maxWp) {
+    return [{ origin, destination, waypoints: wps }];
+  }
+  const segs = [];
+  for (let i = 0; i < wps.length; i += maxWp) {
+    const chunk = wps.slice(i, i + maxWp);
+    const segOrigin = i === 0 ? origin : wps[i - 1];
+    const segDest = i + maxWp >= wps.length ? destination : wps[i + maxWp];
+    segs.push({ origin: segOrigin, destination: segDest, waypoints: chunk });
+  }
+  return segs;
+}

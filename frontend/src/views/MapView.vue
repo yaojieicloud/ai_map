@@ -42,6 +42,7 @@ onMounted(async () => {
       center: [HOME.lng, HOME.lat],
       mapStyle: "amap://styles/light",
       resizeEnable: true,
+      zoomPosition: "rb", // 缩放控件移到右下，避免压住顶部搜索栏按钮
     });
     drawRings();
     map.on("click", (e) => {
@@ -201,7 +202,7 @@ function pickAction(action) {
 .map-box { position: absolute; inset: 0; }
 .map-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--c-text-2); background: rgba(255,255,255,.6); }
 .search-bar {
-  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 20;
+  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 1000;
   display: flex; gap: 8px;
 }
 .search-bar input {
@@ -209,7 +210,7 @@ function pickAction(action) {
   background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.12); font-size: 14px; outline: none;
 }
 .legend {
-  position: absolute; bottom: 10px; left: 10px; z-index: 20;
+  position: absolute; bottom: 10px; left: 10px; z-index: 1000;
   background: rgba(255,255,255,.92); border-radius: 8px; padding: 6px 8px;
   font-size: 11px; color: var(--c-text-2); display: flex; gap: 8px; flex-wrap: wrap; max-width: 70vw;
 }

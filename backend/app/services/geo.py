@@ -238,7 +238,7 @@ def _road_cum(cum, polyline, pt):
     return best
 
 
-def densify_route(origin, destination, waypoints, polyline, step_km=5.0, max_points=16):
+def densify_route(origin, destination, waypoints, polyline, step_km=5.0, max_points=400):
     """沿高德真实驾车路线 polyline 加密途经点，防止跳高德后因途经点稀疏而偏航。
 
     - 必含 LLM 规划的『真实途经点』(锚点，通常为必经去处/关联路段)。

@@ -1,8 +1,8 @@
 <script setup>
-import { onMounted, onUnmounted, ref } from "vue";
+import { onMounted, onUnmounted, ref, computed } from "vue";
 import { api } from "../api/client.js";
 import { store, setMode, clearPlan } from "../store.js";
-import { openAmapNav } from "../utils/nav.js";
+import { openAmapNav, splitNav } from "../utils/nav.js";
 import { toast } from "../utils/toast.js";
 
 const MODES = ["时间优先", "风景优先", "自定义"];
@@ -85,6 +85,18 @@ function navAll() {
   // 优先用服务端沿真实路线加密后的钉点（防高德偏航），无则回退 LLM 途经点
   const navWps = result.value.navWaypoints || p.waypoints || [];
   openAmapNav(p.origin, p.destination, navWps);
+}
+
+// 分段导航：途经点 >16 时切成多段（每段 ≤16），首尾衔接
+const navSegments = computed(() => {
+  if (!result.value?.plan) return [];
+  const p = result.value.plan;
+  const navWps = result.value.navWaypoints || p.waypoints || [];
+  return splitNav(p.origin, p.destination, navWps, 16);
+});
+
+function navSegment(seg) {
+  openAmapNav(seg.origin, seg.destination, seg.waypoints);
 }
 
 function saveAsRoute() {
@@ -191,7 +203,14 @@ function reset() {
 
       <div class="actions">
         <router-link to="/map" class="btn ghost">查看地图轨迹</router-link>
-        <button class="btn" @click="navAll">🧭 高德导航</button>
+        <button v-if="navSegments.length === 1" class="btn" @click="navAll">🧭 高德导航</button>
+        <button
+          v-for="(seg, i) in navSegments"
+          v-else
+          :key="i"
+          class="btn"
+          @click="navSegment(seg)"
+        >🧭 第 {{ i + 1 }}/{{ navSegments.length }} 段导航</button>
       </div>
       <button class="btn ghost" style="margin-top:8px" @click="saveAsRoute">⭐ 存为收藏路线</button>
     </div>
