@@ -6,8 +6,28 @@
 
 ---
 
+## ⭐ v2.0 架构升级（FastAPI + Vue3，app 化）
+
+> 当前主线。旧 Node.js 单体（`src/` + `public/index.html`）保留在仓库供参考，新代码在 `backend/`（FastAPI）与 `frontend/`（Vue3+Vite）。
+
+**为什么重构**：手机端原交互「点地图 → 直接规划」不给选模式的机会，默认风景优先；本次把**模式选择前置**到规划动作之前，并把单页原生 JS 升级为 app 化的移动端优先 SPA。
+
+| 层 | 技术 | 说明 |
+|---|---|---|
+| 前端 | **Vue 3 + Vite**（hash 路由） | 底部 4 Tab：**地图 / 规划 / 收藏 / 我的**；规划 Tab 模式前置 + 起终点/途经点 + 轮询进度 |
+| 后端 | **FastAPI + SQLAlchemy(async) + aiosqlite** | 21 个 REST 端点，行为与 Node 版等价；`/api/config` 新增（下发高德 JS Key，不下发服务端 Key） |
+| 服务 | 单容器 `python:3.12-slim` | 多阶段 Docker：前端 build → 后端静态托管 |
+| 数据 | SQLite（`data/spots.db`） | **复用旧库**：108 去处 + 8 限行区多边形直接迁移；收藏/打卡/路线/plan_jobs 全新建表 |
+
+**等价能力**：登录门禁、异步 LLM 规划（生成+审核+里程护栏）、禁区软提醒、高德驾车代理、路线收藏、分段导航、高德深链（`vian/vialons/vialats`）。
+
+详见 [`docs/llm-route-planning.md`](docs/llm-route-planning.md)。
+
+---
+
 ## 目录
 
+- [⭐ v2.0 架构升级](#-v20-架构升级fastapi--vue3app-化)
 - [功能特性](#功能特性)
 - [快速开始](#快速开始)
 - [配置](#配置)
@@ -48,16 +68,18 @@
 
 ## 快速开始
 
-前置：安装 **Docker**（推荐）；或 **Node ≥ 22**（仅本地调试）。
+前置：安装 **Docker**（推荐）；本地开发需 **Python ≥ 3.11** 与 **Node ≥ 22**。
 
 ```bash
 git clone <repo> && cd ai_map
 cp .env.example .env          # 填入下方「配置」中的变量（高德 Key + AUTH_TOKEN + LLM Key）
 
-# 方式一：Docker（与线上同一套）
-docker compose up -d --build
-# 方式二：仅本地调试（Node ≥ 22，无需 Docker）
-node src/server.js
+# 方式一：Docker（与线上同一套，含前端构建）
+cd backend && DATA_DIR=../data docker compose up -d --build && cd ..
+
+# 方式二：本地开发（前后端分开跑，改前端热更新）
+cd frontend && npm install && npm run build && cd ..     # 前端构建到 backend/static
+cd backend && PYTHONPATH=. python3 -m uvicorn app.main:app --host 127.0.0.1 --port 9000
 ```
 
 打开 <http://localhost:9000/>，用 `.env` 中的 `AUTH_TOKEN` 登录即可。
@@ -93,55 +115,65 @@ node src/server.js
 ## 架构
 
 ```
-浏览器 (public/index.html, 原生 JS)
-   │  fetch /api/spots …  · 登录换会话 cookie · POST /api/plan
+浏览器 (Vue3 SPA, 底部 4 Tab)
+   │  fetch /api/* · 登录换 ai_map_session cookie · POST /api/plan（异步轮询）
    ▼                                 ┌──────────────────────────────────────┐
-高德 JS API 2.0  ── 底图/路线 ───────▶│  src/server.js (Node http)            │
-                                      │  · 静态资源 + 占位符注入              │
-                                      │  · 登录门禁 + 会话 cookie             │──▶ src/db.js (node:sqlite)
-curl /api/driving ──▶ 高德 Web 服务   │  · /api/* 路由（含 /api/plan 异步）   │      spots / visits / ban_zones
-(驾车路线, 按模式 strategy)          │  · /api/plan → 后台任务 → LLM 双供应商 │  plan_jobs / data/spots.db (卷)
-                                      │  · /api/driving 代理（含 waypoints）  │
+高德 JS API 2.0  ── 底图/限行区 ─────▶│  backend/app/main.py (FastAPI)       │
+                                      │  · 静态托管 frontend 构建产物          │
+GET /api/config ──▶ 下发 JS Key       │  · 登录门禁 + 会话 cookie             │──▶ backend/app/db.py (SQLAlchemy+aiosqlite)
+curl /api/driving ──▶ 高德 Web 服务   │  · routers: auth/config/spots/zones/ │      spots/visits/ban_zones/routes
+(驾车路线, 按模式 strategy)           │    routes/plan/driving               │      plan_jobs → data/spots.db (卷)
+                                      │  · services: geo/llm/amap            │
+                                      │    (几何护栏 / LLM 双供应商 / 驾车代理) │
                                       └──────────────────────────────────────┘
 ```
 
 | 组件 | 文件 | 职责 |
 |---|---|---|
-| 前端 | `public/index.html` | 单页；AMapLoader 异步加载高德；登录页 + 地图 + 搜索/收藏/打卡弹窗 + 智能规划面板 |
-| 服务入口 | `src/server.js` | 静态服务 + HTML 占位符注入 + 登录门禁/会话 + `/api/*` 路由 + 驾车代理 + LLM 规划 |
-| 数据层 | `src/db.js` | `node:sqlite` 封装；建表、种子导入、搜索筛选、收藏、打卡、统计、限行区读写 |
-| 限行区拉取 | `src/zone_seed.js` / `src/seed_zones.js` | 服务端调高德行政区 API 拉真实边界写入 `ban_zones`；启动自动补种，亦可 `node src/seed_zones.js` 手动覆盖 |
-| 种子数据 | `src/seed/spots.json` | 108 条去处 |
+| 前端 | `frontend/`（Vue3+Vite） | 地图（点选抽屉）/ 规划（模式前置+轮询）/ 收藏（去处+路线）/ 我的（统计） |
+| 服务入口 | `backend/app/main.py` | FastAPI 挂载 + 启动钩子（建表/种子/限行区迁移/清理残留任务） |
+| 数据层 | `backend/app/db.py` + `dao.py` | SQLAlchemy async；种子导入、旧库限行区迁移、全部读写封装 |
+| 服务层 | `backend/app/services/` | `geo.py`（几何/里程护栏）、`llm.py`（双供应商+异步任务）、`amap.py`（驾车+边界补种） |
+| 路由层 | `backend/app/routers/` | auth / config / spots / zones / routes / plan / driving |
+| 种子数据 | `backend/seed/spots.json` | 108 条去处（同 `src/seed/spots.json`） |
 | LLM 规划设计 | `docs/llm-route-planning.md` | 意图层 / 模式 / 护栏 / 分阶段方案（含二期路线收藏） |
-| 容器 | `Dockerfile` / `docker-compose.yml` / `.dockerignore` | `node:24-alpine`，挂 `moto-data` 卷 |
-| 凭据模板 | `.env.example` | 10 个环境变量模板（不提交真实值） |
+| 容器 | `backend/Dockerfile` + `backend/docker-compose.yml` | `python:3.12-slim` 多阶段构建，`DATA_DIR` 卷 |
+| 凭据模板 | `.env.example` | 环境变量模板（pydantic-settings 按变量名自动映射，不区分大小写） |
 
 ### 目录结构
 
 ```
 ai_map/
-├── src/                  # 服务端运行时代码（进镜像）
-│   ├── server.js         # 入口：静态服务 + API 路由 + 登录门禁 + 驾车代理 + LLM 规划
-│   ├── db.js             # node:sqlite 数据层
-│   ├── zone_seed.js      # 高德行政区边界拉取（自动补种逻辑）
-│   ├── seed_zones.js     # 手动触发补种的 CLI 壳
-│   └── seed/spots.json   # 108 条去处种子数据
-├── public/               # 前端静态资源（静态根，进镜像）
-│   └── index.html        # 地图单页（含登录页下发逻辑对应的前端）
-├── docs/                 # 设计文档
-│   └── llm-route-planning.md
-├── scripts/              # 开发期校验工具（不进镜像）
-├── Dockerfile
-├── docker-compose.yml
-├── .dockerignore
+├── backend/                # FastAPI 后端（进镜像）
+│   ├── app/
+│   │   ├── main.py         # 入口：静态托管 + 启动钩子
+│   │   ├── config.py       # pydantic-settings 读 .env
+│   │   ├── models.py       # ORM（5 张表）
+│   │   ├── schemas.py      # Pydantic 请求/响应模型
+│   │   ├── db.py           # 引擎 + 建表 + 种子 + 旧库迁移
+│   │   ├── dao.py          # 数据访问层（async）
+│   │   ├── auth.py         # 会话 + X-Auth-Token 鉴权
+│   │   ├── routers/        # auth/config/spots/zones/routes/plan/driving
+│   │   └── services/       # geo.py / llm.py / amap.py
+│   ├── seed/spots.json     # 108 条去处种子
+│   ├── requirements.txt
+│   ├── Dockerfile          # 多阶段：前端 build → 后端托管
+│   └── docker-compose.yml  # 单容器，DATA_DIR 卷
+├── frontend/               # Vue3+Vite 前端（构建产物 → backend/static，不入库）
+│   ├── src/views/          # MapView/PlanView/FavView/MeView/Login
+│   ├── src/components/     # SpotSheet/PickSheet（底部抽屉）
+│   └── vite.config.js      # outDir=../backend/static，dev 代理 /api→9000
+├── src/                    # 【legacy】Node.js 单体版（保留参考，不再演进）
+├── public/                 # 【legacy】Node 版前端
+├── docs/
+├── scripts/                # 开发期校验工具（不进镜像）
 ├── .env.example
-├── .gitignore
 └── README.md
 ```
 
-> 数据库文件落在 `data/`（项目根，镜像内即 `/app/data`），由 `moto-data` 卷持久化；`src/` 与 `public/` 在构建时烤入镜像，`scripts/` 等不进镜像。
+> 数据库落在 `data/spots.db`（容器内 `/app/data`），由 `DATA_DIR` 卷持久化；**v2 启动时自动复用旧 Node 库**（108 去处由种子导入，8 个限行区多边形从旧库迁移，读不到才退回高德重拉）。
 
-> **技术栈**：纯 **Node.js 单体**（`node:24-alpine`，仅用内置模块 `node:http` + `node:sqlite`），**无 Python、无需 `npm install`**；前端是单个 `public/index.html`（原生 HTML/CSS/JS + 高德 JS API），无构建工具、无框架。LLM 规划由 Node 内置的「后台任务 + 轮询」实现，未引入任何额外语言或进程。
+> **技术栈**：后端 **FastAPI**（SQLAlchemy 2.0 async + aiosqlite + httpx），前端 **Vue3 + Vite**（高德 JS API 2.0），单容器 `python:3.12-slim`。旧 Node.js 单体（`src/` + `public/`）与 v1 容器保留，可对照回滚。
 
 ### 数据模型
 
@@ -163,48 +195,54 @@ ai_map/
 
 | 方法 | 路径 | 说明 | 鉴权 |
 |---|---|---|---|
-| POST | `/api/login` | 校验 `AUTH_TOKEN` → 下发会话 cookie | 公开 |
-| POST | `/api/logout` | 清除会话 cookie | 公开 |
-| GET | `/api/spots?q=&cat=&province=&fav=` | 列表 + 搜索 + 筛选（`fav=1` 仅收藏） | 会话 |
+| POST | `/api/login` | 校验 `AUTH_TOKEN` → 下发 `ai_map_session` httpOnly cookie（7 天） | 公开 |
+| POST | `/api/logout` | 清除会话 | 公开 |
+| GET | `/api/me` | `{authed:bool}` 会话状态探测 | 公开 |
+| GET | `/api/config` | `{amapJsKey, amapJsSecurity}` 前端地图初始化用（**不下发服务端 AMAP_WEB_KEY**） | 公开 |
+| GET | `/api/spots?q=&category=&province=&favorited=` | 列表 + 搜索 + 筛选（`favorited=1` 仅收藏） | 会话 |
+| GET | `/api/spots/stats` | 汇总：总数/收藏数/去过数/打卡次数/累计里程 | 会话 |
 | GET | `/api/spots/:id` | 详情（含 `visits` 数组） | 会话 |
-| GET | `/api/stats` | 汇总：总数/收藏数/去过数/打卡次数/累计里程 | 会话 |
+| PUT | `/api/spots/:id/favorite` | 收藏/取消（body `{favorited:bool}`） | 会话 |
+| POST | `/api/spots/:id/visits` | 新增打卡（body `visited_on` 必填） | 会话 |
+| DELETE | `/api/visits/:id` | 删除一条打卡 | 会话 |
 | GET | `/api/zones` | 限行区列表（含真实行政区边界 polygon） | 会话 |
-| PUT | `/api/spots/:id/favorite` | 收藏/取消收藏（body `{favorited:bool}`） | 会话 或 `X-Auth-Token` |
-| POST | `/api/spots/:id/visits` | 新增打卡（body `visited_on` 必填） | 会话 或 `X-Auth-Token` |
-| DELETE | `/api/visits/:id` | 删除一条打卡 | 会话 或 `X-Auth-Token` |
-| POST | `/api/plan` | 提交 LLM 规划任务（body `mode`/`text`/`origin`/`destination`/`waypoints`），**立即返回 `{jobId, status:'running'}`（HTTP 202）**，不阻塞 | 会话 |
-| GET | `/api/plan/:jobId` | 查询任务进度/结果：`status`(running/done/error)、`step`(进度文案)、`result`(规划完成后的 plan/zoneHits/quality/critique) | 会话 |
-| GET | `/api/plan/latest` | 取当前用户最近一条任务（刷新页面/恢复进度用） | 会话 |
-| GET | `/api/driving?origin=&destination=&waypoints=&strategy=` | 驾车路线代理（支持途经点 + 策略） | 会话 |
 | GET | `/api/routes` | 收藏路线列表（含 `wp_count`） | 会话 |
-| POST | `/api/routes` | 保存收藏路线（body `name`/`origin`/`destination`/`waypoints`/`mode`） | 会话 或 `X-Auth-Token` |
-| GET | `/api/routes/:id` | 收藏路线详情（完整 origin/destination/waypoints JSON） | 会话 |
-| PUT | `/api/routes/:id` | 更新收藏路线 | 会话 或 `X-Auth-Token` |
-| DELETE | `/api/routes/:id` | 删除收藏路线 | 会话 或 `X-Auth-Token` |
+| POST | `/api/routes` | 保存收藏路线（body `name`/`origin`/`destination`/`waypoints`/`mode`） | 会话 |
+| GET | `/api/routes/:id` | 收藏路线详情 | 会话 |
+| PUT | `/api/routes/:id` | 更新收藏路线 | 会话 |
+| DELETE | `/api/routes/:id` | 删除收藏路线 | 会话 |
+| POST | `/api/plan` | 提交 LLM 规划任务（body `mode`/`text`/`origin`/`destination`/`waypoints`），**立即返回 `{jobId, status:'running'}`**，后台执行 | 会话 |
+| GET | `/api/plan/latest` | 最近一条任务（刷新恢复用；**注意注册在 `:jobId` 之前**） | 会话 |
+| GET | `/api/plan/:jobId` | 任务进度/结果：`status`(running/done/error)、`step`、`result` | 会话 |
+| GET | `/api/driving?origin=&destination=&waypoints=&strategy=` | 驾车路线代理（支持途经点 + 策略） | 会话 |
 
-> 登录后浏览器自动携带会话 cookie；写接口仍兼容旧 `X-Auth-Token` 请求头。缺失/错误返回 401。
+> 登录态 = `ai_map_session` cookie（httpOnly）；兼容 `X-Auth-Token` 请求头兜底。缺失/错误返回 401。`GET /api/me` 与 `/api/config` 无需登录（前端启动探测用）。
 
 **`/api/plan` 异步流程示例**
 
 ```bash
-# 1) 提交任务（立刻返回，不等待 LLM）
-curl -b "moto_sid=<sid>" -X POST localhost:9000/api/plan \
+# 1) 登录拿 cookie
+curl -c /tmp/ck.txt -X POST localhost:9000/api/login \
+  -H 'Content-Type: application/json' -d "{\"token\":\"$AUTH_TOKEN\"}"
+
+# 2) 提交任务（立刻返回，不等待 LLM）
+curl -b /tmp/ck.txt -X POST localhost:9000/api/plan \
   -H 'Content-Type: application/json' \
   -d '{"mode":"风景优先","text":"沿湖边走，午餐在太湖边",
        "origin":{"name":"西岑","lng":120.93,"lat":31.02},
        "destination":{"name":"东太湖","lng":120.62,"lat":31.04},"waypoints":[]}'
-# → {"jobId":1,"status":"running"}   (HTTP 202)
+# → {"jobId":1,"status":"running"}
 
-# 2) 轮询进度（前端每 5s 一次；status 为 done/error 即结束）
-curl -b "moto_sid=<sid>" localhost:9000/api/plan/1
-# running 时：{"jobId":1,"status":"running","step":"第 1/2 步：LLM 生成路线方案"}
-# done 时：   {"jobId":1,"status":"done","result":{...完整 plan/zoneHits/quality/critique...}}
+# 3) 轮询进度（前端每 3s 一次；status 为 done/error 即结束）
+curl -b /tmp/ck.txt localhost:9000/api/plan/1
+# running 时：{"status":"running","step":"第 1/2 步：LLM 生成路线方案（约 1-2 分钟）"}
+# done 时：   {"status":"done","result":{...完整 plan/zoneHits/quality/critique/mileage...}}
 
-# 3) 刷新恢复：取最近一条任务（无需记得 jobId）
-curl -b "moto_sid=<sid>" localhost:9000/api/plan/latest
+# 4) 刷新恢复：取最近一条任务（无需记得 jobId）
+curl -b /tmp/ck.txt localhost:9000/api/plan/latest
 ```
 
-> 规划在后台执行（qwen 推理模型 + 二次审核，约 1–2 分钟）。返回 `done` 后 `result` 含 `{ plan:{mode,summary,origin,destination,waypoints,constraints,notes}, zoneHits:[...], quality, critique, mileage }`；`zoneHits` 为穿越禁摩区的软提醒命中，`mileage` 为里程护栏结果 `{directKm, maxKm, totalKm, removed:[被剔除的绕远途经点]}`。任务状态存 `plan_jobs` 表，容器重启会把残留 `running` 标记为 `error`，避免前端永久转圈。
+> 规划在后台执行（qwen 推理模型 + 二次审核，约 1–2 分钟）。返回 `done` 后 `result` 含 `{ plan:{mode,summary,origin,destination,waypoints,constraints,notes}, zoneHits:[...], quality, critique, mileage, model, elapsedMs }`；`zoneHits` 为穿越禁摩区的软提醒命中，`mileage` 为里程护栏结果 `{directKm, maxKm, totalKm, removed:[被剔除的绕远途经点]}`。任务状态存 `plan_jobs` 表，容器重启会把残留 `running` 标记为 `error`，避免前端永久转圈。
 
 ---
 
@@ -213,48 +251,53 @@ curl -b "moto_sid=<sid>" localhost:9000/api/plan/latest
 ### 本地 / 开发（Docker）
 
 ```bash
-cp .env.example .env          # 填入变量
-docker compose up -d --build  # 构建镜像并启动，映射 9000
+cp .env.example .env                    # 填入变量
+cd backend && DATA_DIR=../data docker compose up -d --build
 ```
 
-常用操作：
+常用操作（在 `backend/` 目录）：
 
 ```bash
-docker compose ps                 # 查看容器状态（容器名 moto）
-docker compose logs -f moto       # 实时看日志（种子导入 / 限行区补种）
-docker compose restart moto       # 改了 .env 后重启生效
-docker compose down               # 停止（保留 moto-data 卷）
-docker compose down -v           # 停止并删除卷（清空数据库）
+docker compose ps                       # 查看容器状态（容器名 ai-map-py）
+docker compose logs -f ai-map-py        # 实时看日志（种子导入 / 限行区迁移）
+docker compose restart ai-map-py        # 改了 .env 后重启生效
+docker compose down                     # 停止（保留 DATA_DIR 数据卷）
 ```
 
-**关键约定**：代码在镜像构建时烤入容器，改完 `src/server.js` / `public/index.html` 等后**必须重新 `docker compose up -d --build`**；限行区边界为空时启动自动从高德拉取写入 `moto-data` 卷，需强制刷新执行 `docker compose exec -T moto node src/seed_zones.js`。
+**关键约定**：前端构建产物与后端代码都在镜像构建时烤入，改完 `backend/` 或 `frontend/` 后**必须重新 `docker compose up -d --build`**。v2 容器名 `ai-map-py`，与旧 `moto` 容器并存（旧容器仅停止、不删除）。
 
 ### ECS / 生产
 
-与本地完全相同的 Docker 流程，仅 `.env` 在服务器常驻（权限 600，**不随代码覆盖**）。远端目录 `/opt/moto-map/`，推送 `src/`、`public/` 与根配置（**保留远端 `.env`**）：
+与本地相同的 Docker 流程，`.env` 在服务器常驻（权限 600，**不随代码覆盖**）。远端目录 `/opt/moto-map/`，推送 `backend/`、`frontend/` 与根配置（**保留远端 `.env` 与 `data/`**）：
 
 ```bash
-scp -i <pem> -r src public Dockerfile docker-compose.yml \
-    .dockerignore .env.example deploy.sh README.md docs root@<ECS公网IP>:/opt/moto-map/
-ssh -i <pem> root@<ECS公网IP> 'cd /opt/moto-map && docker compose up -d --build'
+scp -i <pem> -r backend frontend README.md root@<ECS公网IP>:/opt/moto-map/
+# 注意：frontend 需先本地 npm run build，或在 ECS 上构建时确保 node_modules 不冲突；
+# Docker 多阶段构建会在镜像内重新 npm install + build，无需本地 node_modules。
+ssh -i <pem> root@<ECS公网IP> \
+  'cd /opt/moto-map/backend && DATA_DIR=/opt/moto-map/data docker compose up -d --build'
+# 旧容器停止（不删除）：
+ssh -i <pem> root@<ECS公网IP> 'cd /opt/moto-map && docker compose stop moto'
 ```
 
 部署验证（需先登录拿 cookie）：
 
 ```bash
-C=$(curl -s -i -X POST localhost:9000/api/login -H 'Content-Type: application/json' \
-  -d "{\"token\":\"$AUTH_TOKEN\"}" | grep -i set-cookie | sed 's/.*moto_sid=//;s/;.*//')
-curl -s -H "Cookie: moto_sid=$C" localhost:9000/api/stats   # {"total":108,...}
-curl -s -H "Cookie: moto_sid=$C" localhost:9000/api/zones   # 限行区（含真实边界 polygon）
+curl -c /tmp/ck.txt -X POST localhost:9000/api/login -H 'Content-Type: application/json' \
+  -d "{\"token\":\"$AUTH_TOKEN\"}"
+curl -b /tmp/ck.txt localhost:9000/api/spots/stats   # {"total":108,...}
+curl -b /tmp/ck.txt localhost:9000/api/zones          # 限行区（含真实边界 polygon）
+curl -s localhost:9000/api/config                     # 高德 JS Key（无需登录）
 ```
 
-外网访问前需：①阿里云安全组放行 TCP 9000；②高德 JS Key 白名单加服务器公网 IP。
+外网访问前需：①阿里云安全组放行 TCP 9000（**v2 复用同一端口，无需新开防火墙**）；②高德 JS Key 白名单加服务器公网 IP。
 
 ---
 
 ## 本地开发
 
-- 无 Docker 时可直接 `node src/server.js`（Node ≥ 22，`node:sqlite` 已内置）。
+- 后端无需 Docker：`cd backend && PYTHONPATH=. python3 -m uvicorn app.main:app --port 9000`（需先 `pip install -r requirements.txt`）。
+- 前端热更新：`cd frontend && npm install && npm run dev`（dev 服务器 5173，`/api` 代理到 9000）。构建产物输出到 `backend/static`（已被 `.gitignore`，不进版本库）。
 - 校验工具（开发期，不进镜像）：
 
 ```bash
@@ -276,14 +319,15 @@ node scripts/apply_corrections.js                     # 把 scripts/corrections.
 - **LLM 规划为后台异步任务**（约 1–2 分钟）：主用供应商故障且未配兜底时，任务 `status` 变 `error`，前端提示改用手动选点；切换主/备模型在 `.env` 的 `LLM_MODEL` / `LLM_FALLBACK_MODEL` 互换即可。
 - **里程护栏会主动删途经点**：若 LLM 给出的方案累计里程超过上限（时间优先 1.35× / 风景优先 1.8× / 自定义 1.6× 直线距离，短途另加 25km 余量），服务端会自动剔除绕路最多的途经点，被删项记在 `result.mileage.removed`。因此「时间优先」在短途上常返回 0 个途经点（直达即最优）——想要多途经点请用「风景优先」。走廊过滤也意味着**只有顺路的去处会进入候选**，反方向景点（如西岑→海宁却选溧阳天目湖）不会被选中。
 - **跳高德导航的途经点限制**：手机端 `amapuri://route/plan/` 单次最多 **16 个途经点**（高德硬上限），更长路线由「分段导航」拆成多段；**PC 端走 Web URI 不支持多途经点，仅起终点**——带途经点请用手机。scheme 无摩托模式，以 `t=0&m=3`（驾车·不走高速）替代外牌策略，跳进 App 后如需请手动确认出行方式。
-- **二期（已上线）**：路线收藏 `routes` 表 + 列表/重开/删除 + 分段导航（按高德每段 ≤16 途经点打包，手机端携带该段全部途经点跳高德，破总途经点上限）。侧栏「我的收藏路线」面板操作，详见 [`docs/llm-route-planning.md`](docs/llm-route-planning.md)。
+- **v2 前端暂缺的能力**（相对旧版）：实时路况图层开关、分段导航（>16 途经点）尚未移植到新 SPA，计划下一迭代补齐；收藏详情页的打卡录入 UI 也待补。
+- **二期（已上线，v1）**：路线收藏 `routes` 表 + 列表/重开/删除 + 分段导航。v2 已继承路线收藏 CRUD，详见 [`docs/llm-route-planning.md`](docs/llm-route-planning.md)。
 
 ---
 
 ## 维护信息
 
 - 仓库：`github.com/yaojieicloud/ai_map`（public，main），本地工作副本 `C:\Users\Yaojie\Documents\GitHub\ai_map`
-- 线上：`http://<ECS公网IP>:9000/`（根路径直达，需登录）
+- 线上：`http://<ECS公网IP>:9000/`（根路径直达，需登录）；**v2 复用 9000 端口，无需新开防火墙**
 - ECS 接入：`localhost:2222` SSH 隧道 + `openclaw.pem`，登录用户 `root`
-- 容器：`motorcycle-map:latest` → 容器 `moto` → 端口 9000 → 数据库卷 `moto-data`
+- 容器：**v2** `python:3.12-slim` → 容器 `ai-map-py` → 端口 9000 → 数据卷 `DATA_DIR`（沿用 `/opt/moto-map/data`）；**v1（legacy）** `moto` 容器已停止、保留
 - 更完整的服务器 / 部署 / 运维约定见 `~/.workbuddy/MEMORY.md` 的「ai_map 项目」章节

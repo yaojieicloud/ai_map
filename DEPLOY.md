@@ -2,6 +2,8 @@
 
 本项目部署在阿里云 ECS，`docker compose` 容器化运行。本文为可复用的部署手册。
 
+> **v2.0（FastAPI + Vue3）已替换为默认主线**。旧 Node 版容器 `moto` 停止后保留、不删除；新容器 `ai-map-py` 复用同一端口 **9000**，**无需新开防火墙**。
+
 ## 关键信息
 
 | 项 | 值 |
@@ -10,39 +12,38 @@
 | SSH 用户 / 端口 | `root` / `22`（默认，无需 `-p`） |
 | 私钥 | `C:/Users/Yaojie/Documents/openclaw.pem`（与 agent 同盘） |
 | 远端目录 | `/opt/moto-map/`（compose 项目根） |
-| 容器名 / 端口 | `moto` → `0.0.0.0:9000` |
-| 站点地址 | http://106.14.99.100:9000 （需安全组放行 9000） |
+| **v2 容器名 / 端口** | `ai-map-py` → `0.0.0.0:9000`（FastAPI + 前端静态） |
+| v1 容器（legacy） | `moto` → 已停止，保留不删 |
+| 数据卷 | `/opt/moto-map/data/spots.db`（v2 复用旧库：108 去处 + 8 限行区多边形自动迁移） |
+| 站点地址 | http://106.14.99.100:9000 （安全组已放行 9000） |
 | 登录口令 | 读远端 `/opt/moto-map/.env` 的 `AUTH_TOKEN`（与本地 `.env` 已统一） |
 
 > 部署**直连 ECS 公网 22** 即可，不需要本地 SSH 隧道中转，也不需要用户电脑在线。
 
-## 一键部署
+## 一键部署（v2）
 
 ```bash
-# 1) 同步代码（注意：绝不包含本地 .env，避免覆盖远端配置）
-#    整目录同步用 -r（保留 src/ public/ 结构）；单文件同步务必写全目标路径，否则会拍平到根目录！
-#    正确：scp ... src/server.js root@...:/opt/moto-map/src/server.js
-#    错误：scp ... src/server.js root@...:/opt/moto-map/   ← 会变成 /opt/moto-map/server.js，build 读不到
+# 1) 同步代码（绝不包含本地 .env，避免覆盖远端配置）
+#    backend/ 与 frontend/ 整目录同步；frontend 不需要同步 node_modules。
 scp -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no -r \
-  src public Dockerfile docker-compose.yml .dockerignore .env.example deploy.sh README.md docs \
+  backend frontend README.md \
   root@106.14.99.100:/opt/moto-map/
 
-# 2) 重建并起服
-#    docker-compose 在 build 阶段 COPY src/，改 server.js 必须 --build 才生效
+# 2) 重建并起服（多阶段构建在镜像内 npm install + build，无需远端 node_modules）
 ssh -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no \
-  root@106.14.99.100 'cd /opt/moto-map && docker compose up -d --build'
+  root@106.14.99.100 'cd /opt/moto-map/backend && DATA_DIR=/opt/moto-map/data docker compose up -d --build'
+
+# 3) 停止旧容器（不删除）
+ssh -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no \
+  root@106.14.99.100 'cd /opt/moto-map && docker compose stop moto'
 ```
 
-若只改了 `src/server.js`，可只传单文件加速：
+> ⚠️ scp 单文件务必写全目标路径，否则拍平到根目录（build 读不到）。
+> ⚠️ `DATA_DIR` 必须指向 `/opt/moto-map/data`，否则容器会新建空库而非复用旧数据。
 
-```bash
-scp -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no \
-  src/server.js root@106.14.99.100:/opt/moto-map/src/server.js
-```
+## 首次部署 / LLM 变量
 
-## 首次部署 / LLM 变量补齐
-
-远端 `.env` 已含 6 个 `LLM_*`（主 `qwen3.7-plus` / 兜 `deepseek-v4-flash`）。若缺失，去重后追加：
+远端 `.env` 已含 6 个 `LLM_*`（主 `qwen3.7-plus` / 兜 `deepseek-v4-flash`），v2 的 pydantic-settings **按变量名自动映射（不区分大小写）**，无需改名。若缺失，去重后追加：
 
 ```bash
 ssh -i C:/Users/Yaojie/Documents/openclaw.pem root@106.14.99.100 'cd /opt/moto-map
@@ -55,7 +56,7 @@ LLM_FALLBACK_BASE_URL=https://api.deepseek.com
 LLM_FALLBACK_API_KEY=<兜底key>
 LLM_FALLBACK_MODEL=deepseek-v4-flash
 EOF
-docker compose up -d --build'
+cd backend && DATA_DIR=/opt/moto-map/data docker compose up -d --build'
 ```
 
 > 不要覆盖远端 `.env`，否则会丢失 `AUTH_TOKEN`。
@@ -63,21 +64,30 @@ docker compose up -d --build'
 ## 验证（在 ECS 本机 curl）
 
 ```bash
-ssh -i C:/Users/Yaojie/Documents/openclaw.pem root@106.14.99.100 'cd /opt/moto-map
+ssh -i C:/Users/Yaojie/Documents/openclaw.pem root@106.14.99.100 'cd /tmp
 CJ=/tmp/cj.txt
+TOKEN=$(grep ^AUTH_TOKEN= /opt/moto-map/.env | cut -d= -f2)
 curl -s -c $CJ -X POST http://localhost:9000/api/login -H "Content-Type: application/json" \
-  -d "{\"token\":\"'$(ssh -i C:/Users/Yaojie/Documents/openclaw.pem root@106.14.99.100 "grep ^AUTH_TOKEN= /opt/moto-map/.env | cut -d= -f2")'\"}"
-curl -s -b $CJ http://localhost:9000/api/stats
-curl -s -b $CJ "http://localhost:9000/api/zones" | head -c 200
+  -d "{\"token\":\"$TOKEN\"}"
+curl -s -b $CJ http://localhost:9000/api/spots/stats        # {"total":108,...}
+curl -s -b $CJ http://localhost:9000/api/zones | head -c 200
+curl -s http://localhost:9000/api/config                    # 高德 JS Key（无需登录）
 curl -s -b $CJ -X POST http://localhost:9000/api/plan -H "Content-Type: application/json" \
-  -d "{\"mode\":\"风景优先\",\"end\":{\"lng\":120.95,\"lat\":30.88}}" | head -c 300'
+  -d "{\"mode\":\"时间优先\",\"origin\":{\"name\":\"西岑\",\"lng\":120.9175,\"lat\":31.0295},\"destination\":{\"name\":\"东山\",\"lng\":120.4203,\"lat\":31.2757}}" | head -c 300'
 ```
 
-> 服务器**未实现 HEAD 方法**，`curl -I` 拿不到响应头；看响应头用 `curl -s -D - -o /dev/null http://localhost:9000/`。
+## 回滚（如需退回 v1 Node 版）
+
+```bash
+ssh -i C:/Users/Yaojie/Documents/openclaw.pem root@106.14.99.100 \
+  'cd /opt/moto-map && docker compose stop ai-map-py && docker compose up -d moto'
+```
 
 ## 常见问题
 
-- **改了 server.js 不生效**：只 `up -d` 没带 `--build`，容器用的是旧镜像。务必 `up -d --build`。
-- **首页卡在旧版 / 看不到新功能**：已加 `Cache-Control: no-cache`（commit `f46e27d`），普通刷新即可；若仍异常用硬刷新 `Ctrl+Shift+R`。
-- **登录 401**：用错了口令。正确 key 读远端 `.env` 的 `AUTH_TOKEN`，不是本地旧值。
-- 本地调试可 `node src/server.js`（需 Node ≥ 22，`node:sqlite`）。
+- **改了代码不生效**：只 `up -d` 没带 `--build`。务必 `up -d --build`（多阶段会重新 build 前端）。
+- **首页打开是旧版**：v2 前端为 hash 路由 + 构建产物带指纹文件名，普通刷新即可；异常时硬刷新 `Ctrl+Shift+R`。
+- **登录 401**：口令错。正确 key 读远端 `.env` 的 `AUTH_TOKEN`。
+- **启动报 NOT NULL constraint / plan_jobs**：v2 修复了建任务 INSERT 缺列问题（显式写 `result/error/created_at/updated_at`），确保部署的是最新代码。
+- **数据没带上**：检查 `DATA_DIR=/opt/moto-map/data` 是否传入；启动日志会打印「限行区补种 skipped: count=8」即表示旧库迁移成功。
+- 本地调试：`cd backend && PYTHONPATH=. python3 -m uvicorn app.main:app --port 9000`。

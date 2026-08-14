@@ -226,6 +226,10 @@ __marimo__/
 # Node
 node_modules/
 
+# Vue3/Vite 前端构建产物（npm run build 输出到 backend/static，Docker 内重新构建）
+backend/static/
+frontend/dist/
+
 # SQLite 数据库文件（运行时生成，挂 volume 持久化，不进版本库）
 data/
 *.db

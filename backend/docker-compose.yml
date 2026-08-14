@@ -1,0 +1,19 @@
+# ai_map Python 版（FastAPI）部署配置。
+# 与旧 Node 容器共存约定：新容器名 ai-map-py；旧 moto 容器停止即可、不删除。
+# 数据卷沿用 ECS 上 /opt/moto-map/data（含 108 去处 + 8 限行区多边形）。
+services:
+  ai-map-py:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    container_name: ai-map-py
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    volumes:
+      # ECS 部署时设 DATA_DIR=/opt/moto-map/data（沿用旧容器数据卷）
+      - ${DATA_DIR:-./data}:/app/data
+    env_file:
+      - .env
+    environment:
+      DB_PATH: /app/data/spots.db
