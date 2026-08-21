@@ -9,9 +9,17 @@ SCENIC = {"湖", "江·河", "山·溪", "古镇"}
 # 各模式允许的「总里程 / 起终点直线距离」倍数上限
 DETOUR_FACTOR = {"时间优先": 1.35, "风景优先": 1.8, "自定义": 1.6}
 
-# 高德驾车策略：外牌摩旅全程不走高速
-#   风景优先 -> 2（不走高速）；时间优先/自定义 -> 7（不走高速且避拥堵）
-MODE_STRATEGY = {"时间优先": 7, "风景优先": 2, "自定义": 7}
+# 高德驾车策略：外牌摩旅全程不走高速（v3 官方编号，2026-08 修正）。
+#   官方「不走高速」系列：6=速度优先·不走高速；7=费用优先·不走高速且避收费；
+#                        13=不走高速；15=躲避拥堵·不走高速。
+#   外牌摩托禁上高速是硬性要求，故所有模式都避开高速：
+#     时间优先 -> 6（速度优先、不走高速）
+#     风景优先 -> 7（费用优先、不走高速且避收费——少走收费路，贴近国道）
+#     自定义   -> 6
+#   曾用 strategy=3，但官方注明其仅避「快速路」（如京通快速）而**不避高速**，
+#   且 MODE_STRATEGY 此前定义了却没被调用（llm.py 硬编码 3），导致路线走了高速。
+#   注意：这是 v3 接口的 strategy 编号，与 App scheme 的 m 参数编号不同，勿混用。
+MODE_STRATEGY = {"时间优先": 6, "风景优先": 7, "自定义": 6}
 
 
 def haversine(a, b):
@@ -347,3 +355,107 @@ def soft_remind(plan, zones):
                     }
                 )
     return hits
+
+
+# ---------------- 路线硬规避（客户端绕行） ----------------
+# 高德 v3 驾车接口的 avoidpolygons 对当前 key 不生效，故改为：先算路线，检测穿越禁区
+# 的片段，向禁区外推一个绕行途经点重新规划，迭代直到不穿越或达到上限。
+
+def _poly_centroid(ring):
+    xs = [p[0] for p in ring]
+    ys = [p[1] for p in ring]
+    return [sum(xs) / len(xs), sum(ys) / len(ys)]
+
+
+def _find_zone_runs(polyline, active_rings):
+    """返回穿越片段：每段 {enter, exit, ring}（polyline 索引，含端点）。"""
+    runs = []
+    in_run = False
+    start_i = None
+    cur_ring = None
+    for i, p in enumerate(polyline):
+        hit_ring = None
+        for r in active_rings:
+            if len(r) >= 3 and point_in_polygon(p, r):
+                hit_ring = r
+                break
+        if hit_ring and not in_run:
+            in_run = True
+            start_i = i
+            cur_ring = hit_ring
+        elif not hit_ring and in_run:
+            in_run = False
+            runs.append({"enter": start_i, "exit": i - 1, "ring": cur_ring})
+    if in_run:
+        runs.append({"enter": start_i, "exit": len(polyline) - 1, "ring": cur_ring})
+    return runs
+
+
+def _detour_point(run, polyline, push_deg=0.12):
+    """穿越片段中点，沿「路线垂直方向、且背离禁区质心」外推 push_deg（约 12km）得到绕行点。
+    用垂直走廊方向而非径向，才能把路线真正引到禁区侧边绕过去（径向推常会从另一侧切回）。"""
+    i0, i1 = run["enter"], run["exit"]
+    mid = polyline[(i0 + i1) // 2]
+    # 路线方向（取片段前后点）
+    a = polyline[max(0, i0 - 1)]
+    b = polyline[min(len(polyline) - 1, i1 + 1)]
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    dl = (dx * dx + dy * dy) ** 0.5 or 1.0
+    # 垂直向量
+    px, py = -dy / dl, dx / dl
+    # 背离禁区质心的一侧
+    c = _poly_centroid(run["ring"])
+    ox, oy = mid[0] - c[0], mid[1] - c[1]
+    ol = (ox * ox + oy * oy) ** 0.5 or 1.0
+    if px * ox + py * oy < 0:  # 垂直方向与「质心→中点」反向，翻转
+        px, py = -px, -py
+    return [mid[0] + px * push_deg, mid[1] + py * push_deg]
+
+
+def detour_waypoints(polyline, active_rings, max_runs=3, push_deg=0.12):
+    """给定 polyline 与需规避的禁区环，返回应插入的绕行途经点 [[lng,lat],...]。
+    push_deg 为外推距离（度，约 111km/度），迭代时可逐步加大。"""
+    if not polyline or len(polyline) < 2:
+        return []
+    runs = _find_zone_runs(polyline, active_rings)
+    # 优先处理穿越最长的片段
+    runs.sort(key=lambda r: r["exit"] - r["enter"], reverse=True)
+    wps = []
+    for r in runs[:max_runs]:
+        wp = _detour_point(r, polyline, push_deg=push_deg)
+        if wp:
+            wps.append(wp)
+    return wps
+
+
+def polyline_crosses(polyline, active_rings):
+    """路线是否仍穿越任一需规避禁区（用于迭代终止判断）。"""
+    return len(_find_zone_runs(polyline, active_rings)) > 0
+
+
+def sort_by_route_order(polyline, pts):
+    """把 pts 按「投影到 polyline 后的沿路里程」升序排列。
+
+    高德驾车接口的途经点**严格按输入顺序连点**。若按距起点直线距离排序，
+    弯曲路线上顺序会错乱，导致高德来回折返/绕路（用户反馈"来回重复走路段"）。
+    必须按沿当前路线的实际里程排序。"""
+    if not polyline or len(polyline) < 2 or not pts:
+        return list(pts)
+    cum = _route_cum(polyline)
+    return sorted(pts, key=lambda p: _road_cum(cum, polyline, p))
+
+
+def crossing_km(polyline, active_rings):
+    """路线落在需规避禁区内的总里程（km）——绕行迭代的优劣评分。
+    比「穿越段数」更可靠：段数可能不变但穿越长度已大幅缩短。"""
+    if not polyline or len(polyline) < 2 or not active_rings:
+        return 0.0
+    rings = [r for r in active_rings if r and len(r) >= 3]
+    if not rings:
+        return 0.0
+    inside = [any(point_in_polygon(p, r) for r in rings) for p in polyline]
+    total_m = 0.0
+    for i in range(1, len(polyline)):
+        if inside[i] or inside[i - 1]:
+            total_m += haversine(polyline[i - 1], polyline[i])
+    return total_m / 1000.0

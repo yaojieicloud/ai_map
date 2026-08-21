@@ -42,6 +42,14 @@ async def init_db() -> None:
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+    # 老库补列（create_all 不会给已存在的表加列）
+    try:
+        async with engine.begin() as conn:
+            await conn.execute(
+                text("ALTER TABLE routes ADD COLUMN nav_waypoints TEXT DEFAULT '[]'")
+            )
+    except Exception:
+        pass
     await seed_spots()
     await migrate_or_seed_zones()
     await fail_stale_plan_jobs()

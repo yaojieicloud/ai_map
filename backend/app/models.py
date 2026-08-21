@@ -67,6 +67,7 @@ class Route(Base):
     origin: Mapped[str] = mapped_column(Text, default="null")  # JSON | null
     destination: Mapped[str] = mapped_column(Text, default="null")
     waypoints: Mapped[str] = mapped_column(Text, default="[]")  # JSON 数组
+    nav_waypoints: Mapped[str] = mapped_column(Text, default="[]")  # JSON 数组(沿真实路线加密的导航钉点)
     mode: Mapped[str] = mapped_column(String(20), default="风景优先")
     created_at: Mapped[str] = mapped_column(String(24), default=_now)
     updated_at: Mapped[str] = mapped_column(String(24), default=_now)

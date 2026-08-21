@@ -21,13 +21,41 @@
 
 **等价能力**：登录门禁、异步 LLM 规划（生成+审核+里程护栏）、禁区软提醒、高德驾车代理、路线收藏、分段导航、高德深链（`vian/vialons/vialats`）。
 
-详见 [`docs/llm-route-planning.md`](docs/llm-route-planning.md)。
+设计与迭代文档：
+- [`docs/llm-route-planning.md`](docs/llm-route-planning.md) —— LLM 路线规划总体方案（意图层/模式/护栏/分段导航设计）
+- [`docs/zones-detour-ui.md`](docs/zones-detour-ui.md) —— **限行区数据修正（上海封边带/嘉兴三环）、路线硬规避（客户端绕行）、规划界面 13 项优化**（起终点联想输入、途经点 POI 核验、⭐ 推荐点、收藏默认名等，2026-08）
+
+---
+
+## 近期变更（v2.1）
+
+> 详见 [`docs/zones-detour-ui.md`](docs/zones-detour-ui.md)。2026-08 两轮迭代。
+
+**① 限行区数据建模修正（关键）**
+- 上海外牌禁行区按**交警总队公告原文**重画：两块「封边带」——区域① 沪太—宝钱—沪宜—外青松—沪青平—朱枫—亭枫—S19新卫—新卫—卫六—沪杭公路 及 苏浙省界 围合（含西岑/金泽/练塘西/金山枫泾—吕巷—廊下—金山卫，**不含**市中心）；区域② 外青松—沪青平—复兴路—淀山湖大道—港周路—盈朱路—青赵—北青公路 围合（青浦城区—朱家角）。省界取高德 310000 真实折线，道路侧取沿线镇地理编码，脚本 `scripts/build_sh_moto_ban.py` 可重跑
+- 嘉兴限摩区改为**仅三环线以内**（官方通告：仅夜间 22:00–06:00、≥250mL 两轮），不再把整个南湖+秀洲当限摩区——这是此前「规划横穿嘉兴」的真正根因（红区画错，不是路线错）
+- 旧「上海外牌禁行区」「上海全域 · 外牌禁行」启动时自动清理
+
+**② 路线硬规避（客户端绕行）**
+- 高德 `avoidpolygons` 对本 key 不生效，改为客户端检测穿越 → 垂直背离禁区外推途经点重算，迭代最多 3 轮；护栏只采纳「禁区里程降 >0.5km 且总程 ≤1.6 倍」的候选
+- 新增 `geo.crossing_km`（禁区内里程）作为优劣评分
+
+**③ 规划界面 13 项优化**
+- 起终点改**文本框 + 高德式联想 + 📍 地图选点**（新增 `/api/places/suggest`）
+- **LLM 途经点 POI 核验**：LLM 拟的点用高德 POI 确认坐标并吸附微调（`llm.verify_waypoints`）
+- 推荐点改 ⭐；收藏默认名 = 终点名+路线；marker/限行区不遮罩地图选点；分段导航复核无误
+
+**④ UI 扁平化 + 收藏路线详情 + 高德深链修正（v2.2）**
+- **UI 扁平化大气风格**：设计 token 集中 `style.css`（主色 #2563eb、弱边框、轻投影、大圆角、大留白），全站统一
+- **收藏路线交互改版**：点路线卡片展开详情（起终点清单 + 分段导航），点「第 N 段」跳高德，不再一键直跳
+- **高德深链参数修正**：途经点参数改为官方 `vian`/`vialons`/`vialats`/`vianames`（`|` 分隔），`t=11` 摩托车规划 + `m=3` 不走高速——修复"跳高德后起终点/途经点不识别"
 
 ---
 
 ## 目录
 
 - [⭐ v2.0 架构升级](#-v20-架构升级fastapi--vue3app-化)
+- [近期变更（v2.1）](#近期变更v21)
 - [功能特性](#功能特性)
 - [快速开始](#快速开始)
 - [配置](#配置)
@@ -45,6 +73,10 @@
 
 | 功能 | 说明 | 代码位置 |
 |---|---|---|
+| **起终点联想输入（v2.1）** | 起点/终点文本框，输入即联想出准确地点（名称+地址+经纬度），点选才用于精确规划；右侧 📍 跳地图长按选点回填 | `frontend/src/components/PoiInput.vue` · `backend/app/routers/places.py`（`/api/places/suggest`）· `amap.input_tips` |
+| **LLM 途经点 POI 核验（v2.1）** | LLM 拟的途经点逐个用高德 POI 确认坐标，偏差 >500m 吸附到真实位置；用户手选点跳过 | `backend/app/services/llm.py`（`verify_waypoints`）· `amap.search_poi` |
+| **路线硬规避·客户端绕行（v2.1）** | 高德 avoidpolygons 不生效，改为检测穿越禁区→垂直背离外推途经点重算，最多 3 轮；只采纳「禁区里程降>0.5km 且总程≤1.6倍」候选 | `backend/app/services/geo.py`（`crossing_km`/`detour_waypoints`）· `llm.run_plan_job` |
+| **限行区按官方公告修正（v2.1）** | 上海两块禁行区（封边带）+ 嘉兴三环限摩，用高德真实数据构建；不再把整行政区当限摩区 | `backend/app/services/amap.py`（`SHANGHAI_MOTO_BAN_1/2`/`JIAXING_RING3`）· `scripts/build_sh_moto_ban.py` |
 | 登录门禁（全站） | 输入 `AUTH_TOKEN` 换 httpOnly 会话 cookie；未登录访问 `/` 返回登录页，`/api/*` 除 login/logout 外均 401 | `src/server.js`（`validSession` / `LOGIN_HTML` / `setSessionCookie`） |
 | 距离圈 | 以西岑为圆心 5 层距离参考圈（50/100/150/200/250 km） | `public/index.html`（`buildMap` 中 `RINGS`） |
 | 限行区可视化 | 上海外牌禁行区（实心红）+ 长三角城市限摩区（半透明红 + 虚线），真实行政区边界 | `src/db.js`（`ban_zones`）→ `public/index.html`（`drawBanZones`） |
@@ -122,21 +154,24 @@ cd backend && PYTHONPATH=. python3 -m uvicorn app.main:app --host 127.0.0.1 --po
                                       │  · 静态托管 frontend 构建产物          │
 GET /api/config ──▶ 下发 JS Key       │  · 登录门禁 + 会话 cookie             │──▶ backend/app/db.py (SQLAlchemy+aiosqlite)
 curl /api/driving ──▶ 高德 Web 服务   │  · routers: auth/config/spots/zones/ │      spots/visits/ban_zones/routes
-(驾车路线, 按模式 strategy)           │    routes/plan/driving               │      plan_jobs → data/spots.db (卷)
-                                      │  · services: geo/llm/amap            │
-                                      │    (几何护栏 / LLM 双供应商 / 驾车代理) │
+(驾车路线, 按模式 strategy)           │    routes/plan/driving/places        │      plan_jobs → data/spots.db (卷)
+GET /api/places/suggest ──▶ 高德       │  · services: geo/llm/amap            │
+(输入提示联想 / POI 核验)             │    (几何护栏 / LLM 双供应商 / 驾车代理) │
                                       └──────────────────────────────────────┘
 ```
 
 | 组件 | 文件 | 职责 |
 |---|---|---|
-| 前端 | `frontend/`（Vue3+Vite） | 地图（点选抽屉）/ 规划（模式前置+轮询）/ 收藏（去处+路线）/ 我的（统计） |
-| 服务入口 | `backend/app/main.py` | FastAPI 挂载 + 启动钩子（建表/种子/限行区迁移/清理残留任务） |
+| 前端 | `frontend/`（Vue3+Vite） | 地图（点选抽屉）/ 规划（模式前置+联想输入+轮询）/ 收藏（去处+路线）/ 我的（统计） |
+| 服务入口 | `backend/app/main.py` | FastAPI 挂载 + 启动钩子（建表/种子/限行区同步/清理残留任务） |
 | 数据层 | `backend/app/db.py` + `dao.py` | SQLAlchemy async；种子导入、旧库限行区迁移、全部读写封装 |
-| 服务层 | `backend/app/services/` | `geo.py`（几何/里程护栏）、`llm.py`（双供应商+异步任务）、`amap.py`（驾车+边界补种） |
-| 路由层 | `backend/app/routers/` | auth / config / spots / zones / routes / plan / driving |
+| 服务层 | `backend/app/services/` | `geo.py`（几何/里程护栏/绕行）、`llm.py`（双供应商+异步任务+途经点核验）、`amap.py`（驾车+限行区数据+输入提示/POI） |
+| 路由层 | `backend/app/routers/` | auth / config / spots / zones / routes / plan / driving / places |
+| 前端组件 | `frontend/src/components/` | `PoiInput.vue`（联想输入框）/ `SpotSheet`、`PickSheet`（底部抽屉） |
 | 种子数据 | `backend/seed/spots.json` | 108 条去处（同 `src/seed/spots.json`） |
+| 限行区构建 | `scripts/build_sh_moto_ban.py` | 按官方公告用高德真实数据重建上海两块禁行区（可重跑） |
 | LLM 规划设计 | `docs/llm-route-planning.md` | 意图层 / 模式 / 护栏 / 分阶段方案（含二期路线收藏） |
+| 限行区/绕行/UI 迭代 | `docs/zones-detour-ui.md` | 限行区修正、客户端绕行、规划界面 13 项优化（2026-08） |
 | 容器 | `backend/Dockerfile` + `backend/docker-compose.yml` | `python:3.12-slim` 多阶段构建，`DATA_DIR` 卷 |
 | 凭据模板 | `.env.example` | 环境变量模板（pydantic-settings 按变量名自动映射，不区分大小写） |
 
@@ -153,7 +188,7 @@ ai_map/
 │   │   ├── db.py           # 引擎 + 建表 + 种子 + 旧库迁移
 │   │   ├── dao.py          # 数据访问层（async）
 │   │   ├── auth.py         # 会话 + X-Auth-Token 鉴权
-│   │   ├── routers/        # auth/config/spots/zones/routes/plan/driving
+│   │   ├── routers/        # auth/config/spots/zones/routes/plan/driving/places
 │   │   └── services/       # geo.py / llm.py / amap.py
 │   ├── seed/spots.json     # 108 条去处种子
 │   ├── requirements.txt
@@ -161,12 +196,13 @@ ai_map/
 │   └── docker-compose.yml  # 单容器，DATA_DIR 卷
 ├── frontend/               # Vue3+Vite 前端（构建产物 → backend/static，不入库）
 │   ├── src/views/          # MapView/PlanView/FavView/MeView/Login
-│   ├── src/components/     # SpotSheet/PickSheet（底部抽屉）
+│   ├── src/components/     # PoiInput（联想输入框）/ SpotSheet / PickSheet
+│   ├── src/utils/          # nav.js（高德深链+splitNav 分段）/ toast.js
 │   └── vite.config.js      # outDir=../backend/static，dev 代理 /api→9000
 ├── src/                    # 【legacy】Node.js 单体版（保留参考，不再演进）
 ├── public/                 # 【legacy】Node 版前端
-├── docs/
-├── scripts/                # 开发期校验工具（不进镜像）
+├── docs/                   # llm-route-planning.md / zones-detour-ui.md
+├── scripts/                # build_sh_moto_ban.py（限行区重建）+ 开发期校验工具（不进镜像）
 ├── .env.example
 └── README.md
 ```
@@ -183,11 +219,11 @@ ai_map/
 
 **ban_zones**（限行区：上海外牌禁行 + 长三角城市限摩）`id, name, type(外牌|限摩), adcodes(JSON 数组), boundary(JSON：真实行政区 polygon 数组，点序 [lng,lat]), desc, created_at, updated_at`
 
-**routes**（路线收藏）`id, name, origin(JSON {name,lng,lat}|null), destination(JSON), waypoints(JSON 数组 [{name,lng,lat,reason?}]), mode(时间优先|风景优先|自定义), created_at, updated_at`
+**routes**（路线收藏）`id, name, origin(JSON {name,lng,lat}|null), destination(JSON), waypoints(JSON 数组 [{name,lng,lat,reason?}]), nav_waypoints(JSON 数组：沿真实路线加密的导航钉点), mode(时间优先|风景优先|自定义), created_at, updated_at`
 
-**plan_jobs**（后台规划任务）`id, status(running|done|error), request(JSON：提交时的 mode/text/origin/destination/waypoints), result(JSON：plan/zoneHits/quality/critique), error(TEXT), step(TEXT：进度文案如「第 1/2 步…」), created_at, updated_at`
+**plan_jobs**（后台规划任务）`id, status(running|done|error|cleared), request(JSON：提交时的 mode/text/origin/destination/waypoints), result(JSON：plan/navWaypoints/zoneHits/quality/critique/mileage), error(TEXT), step(TEXT：进度文案如「第 1/2 步…」), created_at, updated_at`
 
-> 边界**不是手绘方框**，而是服务端调高德「行政区查询」API 拉取的**真实行政区轮廓** polygon，缓存进 SQLite；前端从 `/api/zones` 读取后绘制。高德无专门的「禁摩区」数据产品，这里以对应行政区边界近似表达限行范围。
+> 边界数据分层：上海两块禁行区按**交警公告原文**用高德真实数据构建（`SHANGHAI_MOTO_BAN_1/2`）；嘉兴按官方通告收敛为三环线内（`JIAXING_RING3`）；其余城市仍为高德「行政区查询」API 拉取的真实行政区轮廓（偏宽，待收敛）。限行区数据构建细节见 [`docs/zones-detour-ui.md`](docs/zones-detour-ui.md)。
 
 ---
 
@@ -215,6 +251,7 @@ ai_map/
 | GET | `/api/plan/latest` | 最近一条任务（刷新恢复用；**注意注册在 `:jobId` 之前**） | 会话 |
 | GET | `/api/plan/:jobId` | 任务进度/结果：`status`(running/done/error)、`step`、`result` | 会话 |
 | GET | `/api/driving?origin=&destination=&waypoints=&strategy=` | 驾车路线代理（支持途经点 + 策略） | 会话 |
+| GET | `/api/places/suggest?keywords=&location=&city=` | 高德输入提示联想（起终点文本框用），返回 `[{name,district,address,lng,lat}]` | 会话 |
 
 > 登录态 = `ai_map_session` cookie（httpOnly）；兼容 `X-Auth-Token` 请求头兜底。缺失/错误返回 401。`GET /api/me` 与 `/api/config` 无需登录（前端启动探测用）。
 
@@ -315,11 +352,11 @@ node scripts/apply_corrections.js                     # 把 scripts/corrections.
 - 部分 POI 被标「暂停开放」，疑为历史批量标记，出发前 App 复核。
 - 前端 JS Key 属必然暴露凭据，安全性依赖高德控制台域名白名单。
 - 登录为全局单用户（无多账号），`AUTH_TOKEN` 即唯一身份。
-- 限行区边界为**真实行政区轮廓**近似，非逐条道路红线；精确限行以当地交警公告为准。
+- 限行区边界：上海两块禁行区按**交警公告原文**用高德真实数据构建（封边带，非整行政区）；嘉兴按官方通告收敛为三环线内；**杭州/南京/无锡/常州/宁波/合肥/苏州仍是整行政区轮廓（偏宽），待按各地公告收敛**；精确限行以当地交警公告为准。详见 [`docs/zones-detour-ui.md`](docs/zones-detour-ui.md)
 - **LLM 规划为后台异步任务**（约 1–2 分钟）：主用供应商故障且未配兜底时，任务 `status` 变 `error`，前端提示改用手动选点；切换主/备模型在 `.env` 的 `LLM_MODEL` / `LLM_FALLBACK_MODEL` 互换即可。
 - **里程护栏会主动删途经点**：若 LLM 给出的方案累计里程超过上限（时间优先 1.35× / 风景优先 1.8× / 自定义 1.6× 直线距离，短途另加 25km 余量），服务端会自动剔除绕路最多的途经点，被删项记在 `result.mileage.removed`。因此「时间优先」在短途上常返回 0 个途经点（直达即最优）——想要多途经点请用「风景优先」。走廊过滤也意味着**只有顺路的去处会进入候选**，反方向景点（如西岑→海宁却选溧阳天目湖）不会被选中。
 - **跳高德导航的途经点限制**：手机端 `amapuri://route/plan/` 单次最多 **16 个途经点**（高德硬上限），更长路线由「分段导航」拆成多段；**PC 端走 Web URI 不支持多途经点，仅起终点**——带途经点请用手机。scheme 无摩托模式，以 `t=0&m=3`（驾车·不走高速）替代外牌策略，跳进 App 后如需请手动确认出行方式。
-- **v2 前端暂缺的能力**（相对旧版）：实时路况图层开关、分段导航（>16 途经点）尚未移植到新 SPA，计划下一迭代补齐；收藏详情页的打卡录入 UI 也待补。
+- **v2 前端暂缺的能力**（相对旧版）：实时路况图层开关尚未移植到新 SPA；收藏详情页的打卡录入 UI 也待补。（分段导航已移植，见 `FavView.vue` / `nav.js`）
 - **二期（已上线，v1）**：路线收藏 `routes` 表 + 列表/重开/删除 + 分段导航。v2 已继承路线收藏 CRUD，详见 [`docs/llm-route-planning.md`](docs/llm-route-planning.md)。
 
 ---

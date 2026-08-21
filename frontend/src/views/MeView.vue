@@ -53,11 +53,15 @@ async function logout() {
 </template>
 
 <style scoped>
-.label { font-size: 13px; color: var(--c-text-2); margin-bottom: 8px; font-weight: 600; }
-.desc { font-size: 13px; color: var(--c-text-2); line-height: 1.6; }
-.stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.stat { text-align: center; background: var(--c-bg); border-radius: 10px; padding: 12px 4px; }
-.stat.wide { grid-column: 1 / -1; }
-.stat b { display: block; font-size: 22px; color: var(--c-primary); }
-.stat span { font-size: 12px; color: var(--c-text-3); }
+.label { font-size: 13px; color: var(--c-text-2); margin-bottom: 10px; font-weight: 600; letter-spacing: .5px; }
+.desc { font-size: 14px; color: var(--c-text-2); line-height: 1.7; }
+.stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.stat {
+  text-align: center; background: var(--c-bg); border-radius: var(--radius-sm);
+  padding: 18px 8px;
+}
+.stat.wide { grid-column: 1 / -1; background: var(--c-primary-soft); }
+.stat.wide b { color: var(--c-primary); }
+.stat b { display: block; font-size: 26px; font-weight: 700; color: var(--c-text); letter-spacing: .5px; }
+.stat span { display: block; margin-top: 4px; font-size: 12px; color: var(--c-text-3); }
 </style>

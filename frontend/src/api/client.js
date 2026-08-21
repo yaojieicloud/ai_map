@@ -49,6 +49,12 @@ export const api = {
   deleteVisit: (vid) => request(`/api/visits/${vid}`, { method: "DELETE" }),
 
   zones: () => request("/api/zones"),
+  suggest: (keywords, location, city) => {
+    const qs = new URLSearchParams({ keywords });
+    if (location) qs.set("location", location);
+    if (city) qs.set("city", city);
+    return request(`/api/places/suggest?${qs}`);
+  },
   routes: () => request("/api/routes"),
   route: (id) => request(`/api/routes/${id}`),
   saveRoute: (body) => request("/api/routes", { method: "POST", body }),
@@ -58,6 +64,7 @@ export const api = {
   createPlan: (body) => request("/api/plan", { method: "POST", body }),
   planJob: (id) => request(`/api/plan/${id}`),
   planLatest: () => request("/api/plan/latest"),
+  planClear: () => request("/api/plan/latest", { method: "DELETE" }),
   driving: (origin, destination, waypoints, strategy) => {
     const qs = new URLSearchParams({ origin, destination });
     if (waypoints) qs.set("waypoints", waypoints);

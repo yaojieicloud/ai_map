@@ -1,4 +1,5 @@
 """LLM 路线规划：OpenAI 兼容调用、双供应商、提示词、护栏编排。"""
+import asyncio
 import json
 import time
 
@@ -120,7 +121,7 @@ def llm_system_prompt(zone_summary, spots, mode, g):
         '  "constraints": {\n'
         '    "avoid": ["高速","高架","禁摩快速路"],\n'
         '    "avoidHeavyTruck": true,\n'
-        '    "mustAvoidZones": ["上海外牌禁行区"],\n'
+        '    "mustAvoidZones": ["上海外牌摩托禁行区"],\n'
         '    "prefer": ["风景好 或 红绿灯少/路况好(按模式)"],\n'
         '    "gaodeStrategy": "对应高德策略说明"\n'
         "  },\n"
@@ -248,6 +249,89 @@ async def critique_plan(plan, quality, zone_hits, mode, text, g):
         return {"error": str(e)}
 
 
+async def verify_waypoints(waypoints, user_wps=None):
+    """途经点 POI 核验（对应需求：LLM 先拟途经点，再调 API 确认准确性微调）。
+
+    LLM 给的坐标来自知识储备，可能与真实位置有偏差。逐个用高德 POI 搜索确认真实坐标：
+    - 在 LLM 坐标周边 30km 搜同名 POI：命中且偏差 >500m 则吸附到真实坐标；
+    - 周边搜不到再全国文本搜索：首个结果与 LLM 坐标距离 <60km 视为同一地点并吸附；
+    - 与用户手选途经点坐标重合（<50m）的点跳过核验（用户点的位置本身权威）。
+    返回 {"waypoints": [...], "adjusted": n, "unverified": n}。"""
+    user_pts = [
+        [float(w["lng"]), float(w["lat"])]
+        for w in (user_wps or [])
+        if w.get("lng") is not None and w.get("lat") is not None
+    ]
+    out = []
+    adjusted = 0
+    unverified = 0
+    for w in waypoints or []:
+        if w.get("lng") is None or w.get("lat") is None:
+            continue
+        wp = dict(w)
+        wpt = [float(w["lng"]), float(w["lat"])]
+        # 用户手选点：坐标权威，跳过
+        if any(geo.haversine(wpt, up) < 50 for up in user_pts):
+            out.append(wp)
+            continue
+        name = (w.get("name") or "").strip()
+        try:
+            best = None
+            hits = await amap.search_poi(
+                name, location=f"{wpt[0]:.6f},{wpt[1]:.6f}", radius=30000
+            )
+            if hits:
+                best = hits[0]
+            else:
+                hits = await amap.search_poi(name)
+                if hits and geo.haversine(wpt, [hits[0]["lng"], hits[0]["lat"]]) < 60000:
+                    best = hits[0]
+            if best:
+                dist = geo.haversine(wpt, [best["lng"], best["lat"]])
+                if dist > 500:
+                    wp["lng"], wp["lat"] = best["lng"], best["lat"]
+                    adjusted += 1
+                wp["poiVerified"] = True
+            else:
+                unverified += 1
+        except Exception:
+            unverified += 1
+        out.append(wp)
+        await asyncio.sleep(0.35)  # 高德免费 key QPS 限制
+    return {"waypoints": out, "adjusted": adjusted, "unverified": unverified}
+
+
+def _active_rings(zones, origin, destination):
+    """返回需规避的禁区环列表（扁平）。若起点或终点落在某禁区内（如西岑在沪外牌禁行区内），
+    该禁区整体跳过，否则会把起终点圈死导致无解。"""
+    if not zones:
+        return []
+    o_pt = [float(origin["lng"]), float(origin["lat"])] if origin else None
+    d_pt = [float(destination["lng"]), float(destination["lat"])] if destination else None
+
+    def in_zone(pt):
+        if not pt:
+            return False
+        for z in zones:
+            rings = z.get("boundary") if isinstance(z.get("boundary"), list) else []
+            if any(len(r) >= 3 and geo.point_in_polygon(pt, r) for r in rings):
+                return True
+        return False
+
+    skip_o, skip_d = in_zone(o_pt), in_zone(d_pt)
+    rings = []
+    for z in zones:
+        zr = z.get("boundary") if isinstance(z.get("boundary"), list) else []
+        if not zr:
+            continue
+        if skip_o and o_pt and any(len(r) >= 3 and geo.point_in_polygon(o_pt, r) for r in zr):
+            continue
+        if skip_d and d_pt and any(len(r) >= 3 and geo.point_in_polygon(d_pt, r) for r in zr):
+            continue
+        rings.extend([r for r in zr if len(r) >= 3])
+    return rings
+
+
 async def run_plan_job(job_id, request):
     """后台异步执行：生成 → 护栏 → 审核 → 护栏 → 落库。"""
     started = time.time()
@@ -312,6 +396,16 @@ async def run_plan_job(job_id, request):
         if mileage and mileage["removed"]:
             print(f"[plan] job#{job_id} 审核后仍超限，剔除：{'、'.join(mileage['removed'])}")
 
+        # 途经点 POI 核验：LLM 拟的坐标用高德 POI 确认真实位置并微调（吸附）
+        if plan.get("waypoints"):
+            vr = await verify_waypoints(plan["waypoints"], request.get("waypoints"))
+            plan["waypoints"] = vr["waypoints"]
+            if vr["adjusted"] or vr["unverified"]:
+                print(
+                    f"[plan] job#{job_id} 途经点核验：吸附修正 {vr['adjusted']} 个，"
+                    f"未核验 {vr['unverified']} 个"
+                )
+
         # 路线钉点：沿高德真实驾车路线每 ~5km 加密途经点，防止跳高德后偏航。
         # 锚点 = LLM 真实途经点（必经去处）；其余路段按里程从 polyline 取样补点，封顶 16。
         nav_waypoints = None
@@ -324,7 +418,57 @@ async def run_plan_job(job_id, request):
                     for w in (plan.get("waypoints") or [])
                     if w.get("lng") is not None and w.get("lat") is not None
                 ) or None
-                drv = await amap.amap_driving(o_str, d_str, w_str, 3)  # strategy=3 不走高速，与规划硬约束一致
+                # 硬规避：高德 avoidpolygons 对该 key 不生效，改为客户端绕行——
+                # 检测路线穿越禁区片段，向禁区外推绕行途经点重算，迭代到不穿越或达上限。
+                o_ll = [float(plan["origin"]["lng"]), float(plan["origin"]["lat"])]
+                llm_wps = [
+                    [float(w["lng"]), float(w["lat"])]
+                    for w in (plan.get("waypoints") or [])
+                    if w.get("lng") is not None and w.get("lat") is not None
+                ]
+                active_rings = _active_rings(zones, plan.get("origin"), plan.get("destination"))
+                # 关键：按模式选不走高速的策略（曾硬编码 3 只避「快速路」导致路线走高速）。
+                strategy = geo.MODE_STRATEGY.get(mode, 6)
+                drv = await amap.amap_driving(o_str, d_str, w_str, strategy)
+                base_dist = drv.get("distance") or 0
+                best_km = geo.crossing_km(drv["polyline"], active_rings)
+                if active_rings and best_km > 0.1:
+                    print(f"[plan] job#{job_id} 原始路线穿越禁区 {best_km:.1f}km，开始绕行")
+                    # 逐步加大外推距离；护栏：只采纳「禁区里程明显下降 且 总里程未失控」的候选，
+                    # 否则保留上一版，避免越绕越糟（曾出现 254→655 钉点的负优化）。
+                    for push in (0.08, 0.16, 0.28):
+                        extra = geo.detour_waypoints(drv["polyline"], active_rings, push_deg=push)
+                        if not extra:
+                            break
+                        all_w = llm_wps + extra
+                        # 按沿当前路线的实际里程排序（直线距离排序在弯路上会乱序，
+                        # 高德按输入顺序连点 → 来回折返，用户已反馈"来回重复走路段"）
+                        all_w = geo.sort_by_route_order(drv["polyline"], all_w)
+                        if len(all_w) > 16:
+                            all_w = all_w[:16]
+                        cand_str = ";".join(f"{p[0]:.6f},{p[1]:.6f}" for p in all_w) or None
+                        try:
+                            cand = await amap.amap_driving(o_str, d_str, cand_str, strategy)
+                        except Exception:
+                            break
+                        cand_km = geo.crossing_km(cand["polyline"], active_rings)
+                        cand_dist = cand.get("distance") or 0
+                        ok = cand_km < best_km - 0.5 and (
+                            not base_dist or cand_dist <= base_dist * 1.6
+                        )
+                        print(
+                            f"[plan] job#{job_id} 绕行尝试 push={push}: 禁区 "
+                            f"{best_km:.1f}→{cand_km:.1f}km，总程 {base_dist/1000:.0f}→"
+                            f"{cand_dist/1000:.0f}km，{'采纳' if ok else '弃用'}"
+                        )
+                        if ok:
+                            drv, w_str, best_km = cand, cand_str, cand_km
+                            if best_km <= 0.1:
+                                break
+                if active_rings and best_km > 0.1:
+                    print(f"[plan] job#{job_id} 绕行后仍穿越禁区 {best_km:.1f}km，已取最优方案")
+                else:
+                    print(f"[plan] job#{job_id} 路线已规避限摩/禁行区")
                 nav_waypoints = geo.densify_route(
                     plan["origin"], plan["destination"], plan.get("waypoints") or [],
                     drv["polyline"], step_km=5.0, max_points=400,

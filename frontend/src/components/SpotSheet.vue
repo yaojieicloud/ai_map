@@ -30,10 +30,11 @@ const emit = defineEmits(["close", "nav", "plan"]);
 
 <style scoped>
 .head { display: flex; justify-content: space-between; align-items: flex-start; }
-h3 { font-size: 18px; margin-bottom: 6px; }
+h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
 .meta { display: flex; gap: 6px; flex-wrap: wrap; }
 .x { border: none; background: none; color: var(--c-text-3); font-size: 16px; padding: 2px 6px; }
-.desc { color: var(--c-text-2); font-size: 13px; margin: 10px 0 4px; line-height: 1.5; }
-.addr { color: var(--c-text-3); font-size: 13px; margin: 6px 0; }
-.actions { display: flex; gap: 10px; margin-top: 14px; }
+.desc { color: var(--c-text-2); font-size: 14px; margin: 12px 0 4px; line-height: 1.7; }
+.addr { color: var(--c-text-3); font-size: 13px; margin: 8px 0; }
+.actions { display: flex; gap: 10px; margin-top: 16px; }
+.actions .btn { flex: 1; }
 </style>

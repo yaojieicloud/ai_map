@@ -6,11 +6,12 @@ export const store = reactive({
   authed: null, // null = 未判定
   amapConfig: null,
   plan: {
-    mode: localStorage.getItem("planMode") || "风景优先",
+    mode: localStorage.getItem("planMode") || "时间优先",
     origin: null,
     destination: null,
     waypoints: [], // [{name, lng, lat}]
     text: "",
+    pickTarget: null, // 从规划页点 📍 进地图时，记录要回填的字段：origin/destination/waypoint
   },
   lastResult: null, // 最近一次规划结果（供地图页画线）
 });
@@ -25,6 +26,7 @@ export function clearPlan() {
   store.plan.destination = null;
   store.plan.waypoints = [];
   store.plan.text = "";
+  store.plan.pickTarget = null;
 }
 
 export async function ensureAmapConfig() {

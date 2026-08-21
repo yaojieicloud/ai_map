@@ -45,14 +45,15 @@ async function doLogin() {
 </template>
 
 <style scoped>
-.login { height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #0d5bbf, #1a73e8 60%, #4f97f0); }
-.login-box { width: min(340px, 88vw); text-align: center; color: #fff; }
-.logo { font-size: 52px; }
-h1 { font-size: 28px; margin-top: 6px; letter-spacing: 1px; }
-.sub { opacity: .85; font-size: 13px; margin: 6px 0 26px; }
+.login { height: 100%; display: flex; align-items: center; justify-content: center; background: linear-gradient(165deg, #1e4fd6, #2563eb 55%, #5b8def); }
+.login-box { width: min(360px, 88vw); text-align: center; color: #fff; padding: 0 8px; }
+.logo { font-size: 56px; }
+h1 { font-size: 30px; margin-top: 10px; letter-spacing: 2px; font-weight: 700; }
+.sub { opacity: .85; font-size: 13px; margin: 8px 0 32px; }
 input {
-  width: 100%; padding: 13px 14px; border: none; border-radius: 10px;
-  font-size: 16px; margin-bottom: 14px; outline: none;
+  width: 100%; padding: 15px 18px; border: none; border-radius: var(--radius-sm);
+  font-size: 16px; margin-bottom: 16px; outline: none; background: rgba(255,255,255,.96);
 }
-.btn { width: 100%; background: #fff; color: var(--c-primary-dark); }
+.btn { width: 100%; background: #fff; color: var(--c-primary-dark); padding: 15px; font-size: 16px; }
+.btn:active { filter: brightness(.96); }
 </style>

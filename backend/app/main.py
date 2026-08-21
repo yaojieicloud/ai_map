@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import settings
 from .db import init_db
-from .routers import auth, config, driving, plan, routes, spots, zones
+from .routers import auth, config, driving, places, plan, routes, spots, zones
 from .services import amap
 
 STATIC_DIR = os.path.join(os.path.dirname(__file__), "..", "static")
@@ -39,7 +39,7 @@ if settings.cors_origins:
         allow_headers=["*"],
     )
 
-for r in (auth, config, spots, zones, routes, plan, driving):
+for r in (auth, config, spots, zones, routes, plan, driving, places):
     app.include_router(r.router)
 
 if os.path.isdir(STATIC_DIR):

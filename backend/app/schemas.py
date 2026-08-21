@@ -59,6 +59,7 @@ class RouteIn(BaseModel):
     origin: object | None = None
     destination: object | None = None
     waypoints: list = []
+    navWaypoints: list = []
     mode: str = "风景优先"
 
 

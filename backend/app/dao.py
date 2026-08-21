@@ -193,13 +193,22 @@ async def upsert_zone(data):
 # ---------------- 路线收藏 ----------------
 async def list_routes():
     async with SessionLocal() as s:
+        # 必须带上 origin/destination/waypoints：前端展开路线详情与分段导航要用。
+        # 曾漏查这三列导致收藏路线展开后只有占位起点/终点、无分段按钮。
         res = await s.execute(
             text(
-                "SELECT id, name, mode, created_at, json_array_length(waypoints) AS wp_count "
+                "SELECT id, name, mode, created_at, origin, destination, waypoints, "
+                "json_array_length(waypoints) AS wp_count, nav_waypoints "
                 "FROM routes ORDER BY id DESC"
             )
         )
-        return [_ROW(r) for r in res]
+        rows = [_ROW(r) for r in res]
+        for r in rows:
+            r["origin"] = _json(r.get("origin"), None)
+            r["destination"] = _json(r.get("destination"), None)
+            r["waypoints"] = _json(r.get("waypoints"), [])
+            r["navWaypoints"] = _json(r.get("nav_waypoints"), [])
+        return rows
 
 
 async def get_route(id):
@@ -211,6 +220,7 @@ async def get_route(id):
         row["origin"] = _json(row["origin"], None)
         row["destination"] = _json(row["destination"], None)
         row["waypoints"] = _json(row["waypoints"], [])
+        row["navWaypoints"] = _json(row.get("nav_waypoints"), [])
         return row
 
 
@@ -218,14 +228,15 @@ async def save_route(data):
     async with SessionLocal() as s:
         res = await s.execute(
             text(
-                "INSERT INTO routes (name, origin, destination, waypoints, mode) "
-                "VALUES (:n,:o,:d,:w,:m)"
+                "INSERT INTO routes (name, origin, destination, waypoints, nav_waypoints, mode) "
+                "VALUES (:n,:o,:d,:w,:nw,:m)"
             ),
             {
                 "n": str(data.get("name") or "未命名路线"),
                 "o": json.dumps(data.get("origin") or None, ensure_ascii=False),
                 "d": json.dumps(data.get("destination") or None, ensure_ascii=False),
                 "w": json.dumps(data.get("waypoints") or [], ensure_ascii=False),
+                "nw": json.dumps(data.get("navWaypoints") or [], ensure_ascii=False),
                 "m": str(data.get("mode") or "风景优先"),
             },
         )
@@ -241,14 +252,15 @@ async def update_route(id, data):
             return None
         await s.execute(
             text(
-                "UPDATE routes SET name=:n, origin=:o, destination=:d, waypoints=:w, mode=:m, "
-                "updated_at=:u WHERE id=:id"
+                "UPDATE routes SET name=:n, origin=:o, destination=:d, waypoints=:w, "
+                "nav_waypoints=:nw, mode=:m, updated_at=:u WHERE id=:id"
             ),
             {
                 "n": str(data.get("name") or "未命名路线"),
                 "o": json.dumps(data.get("origin") or None, ensure_ascii=False),
                 "d": json.dumps(data.get("destination") or None, ensure_ascii=False),
                 "w": json.dumps(data.get("waypoints") or [], ensure_ascii=False),
+                "nw": json.dumps(data.get("navWaypoints") or [], ensure_ascii=False),
                 "m": str(data.get("mode") or "风景优先"),
                 "u": _now(),
                 "id": id,
@@ -298,6 +310,21 @@ async def latest_plan_job():
         if not r:
             return None
         return await get_plan_job(r.id)
+
+
+async def clear_latest_plan_job():
+    """清空重规划：把最近一次任务标记为 cleared，使刷新后 restore() 不再恢复路线。"""
+    async with SessionLocal() as s:
+        r = (await s.execute(text("SELECT id FROM plan_jobs ORDER BY id DESC LIMIT 1"))).first()
+        if not r:
+            return
+        await s.execute(
+            text(
+                "UPDATE plan_jobs SET status='cleared', result='null', step='已清空', updated_at=:u WHERE id=:id"
+            ),
+            {"u": _now(), "id": r.id},
+        )
+        await s.commit()
 
 
 async def set_plan_job_step(id, step):

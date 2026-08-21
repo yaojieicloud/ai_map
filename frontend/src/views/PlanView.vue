@@ -1,9 +1,13 @@
 <script setup>
 import { onMounted, onUnmounted, ref, computed } from "vue";
+import { useRouter } from "vue-router";
 import { api } from "../api/client.js";
 import { store, setMode, clearPlan } from "../store.js";
 import { openAmapNav, splitNav } from "../utils/nav.js";
 import { toast } from "../utils/toast.js";
+import PoiInput from "../components/PoiInput.vue";
+
+const router = useRouter();
 
 const MODES = ["时间优先", "风景优先", "自定义"];
 const busy = ref(false);
@@ -79,44 +83,82 @@ function removeWp(i) {
   store.plan.waypoints.splice(i, 1);
 }
 
-function navAll() {
-  if (!result.value?.plan) return;
-  const p = result.value.plan;
-  // 优先用服务端沿真实路线加密后的钉点（防高德偏航），无则回退 LLM 途经点
-  const navWps = result.value.navWaypoints || p.waypoints || [];
-  openAmapNav(p.origin, p.destination, navWps);
+/* 点 📍 跳地图选点：记录要回填的字段，地图选完点会写回对应字段并跳回本页 */
+function goPick(field) {
+  store.plan.pickTarget = field; // "origin" | "destination" | "waypoint"
+  router.push("/map");
 }
 
-// 分段导航：途经点 >16 时切成多段（每段 ≤16），首尾衔接
+function navSegmentsFor(p, navWps) {
+  return splitNav(p.origin, p.destination, navWps || [], 16);
+}
+
+// 分段导航：途经点 >16 时切成多段（每段 ≤16，首尾衔接）。
+// 优先用服务端沿真实路线加密后的钉点（防高德偏航），无则回退 LLM 途经点。
 const navSegments = computed(() => {
   if (!result.value?.plan) return [];
   const p = result.value.plan;
   const navWps = result.value.navWaypoints || p.waypoints || [];
-  return splitNav(p.origin, p.destination, navWps, 16);
+  return navSegmentsFor(p, navWps);
 });
 
 function navSegment(seg) {
   openAmapNav(seg.origin, seg.destination, seg.waypoints);
 }
 
-function saveAsRoute() {
-  if (!result.value?.plan) return;
+/* ---------- 收藏路线：命名弹窗 + 防重入 ---------- */
+const showNameDlg = ref(false);
+const routeName = ref("");
+const saving = ref(false);
+
+function askSave() {
+  if (!result.value?.plan || saving.value) return;
   const p = result.value.plan;
-  api.saveRoute({
-    name: p.summary || `${p.origin?.name || "起点"} → ${p.destination?.name || "终点"}`,
-    origin: p.origin,
-    destination: p.destination,
-    waypoints: p.waypoints || [],
-    mode: store.plan.mode,
-  }).then(() => toast("已保存到收藏-路线")).catch((e) => toast("保存失败：" + e.message));
+  // 默认名 = 终点名 + "路线"（如：观潮胜地公园路线）
+  routeName.value = `${p.destination?.name || p.summary || "未命名"}路线`;
+  showNameDlg.value = true;
 }
 
-function reset() {
+async function confirmSave() {
+  if (saving.value) return; // 防重入：避免连点产生重复收藏
+  const name = (routeName.value || "").trim();
+  if (!name) {
+    toast("请给路线取个名字");
+    return;
+  }
+  const p = result.value.plan;
+  saving.value = true;
+  try {
+    await api.saveRoute({
+      name,
+      origin: p.origin,
+      destination: p.destination,
+      waypoints: p.waypoints || [],
+      navWaypoints: result.value.navWaypoints || [],
+      mode: store.plan.mode,
+    });
+    showNameDlg.value = false;
+    toast("已保存到收藏-路线");
+  } catch (e) {
+    toast("保存失败：" + e.message);
+  } finally {
+    saving.value = false;
+  }
+}
+
+async function reset() {
   clearInterval(pollTimer);
   busy.value = false;
   result.value = null;
   step.value = "";
+  store.lastResult = null; // 同步清掉地图页画的路线
   clearPlan();
+  // 同时清掉后端最近一次任务，否则刷新后 restore() 会把它恢复回来
+  try {
+    await api.planClear();
+  } catch {
+    /* 忽略 */
+  }
 }
 </script>
 
@@ -142,13 +184,22 @@ function reset() {
       />
     </div>
 
-    <!-- 起终点/途经点 -->
+    <!-- 起终点/途经点：文本框输入 + 高德联想 + 📍 地图选点 -->
     <div class="card">
-      <div class="label">起终点（在地图页点选）</div>
-      <div class="od">
-        <div class="od-item"><i class="dot o"></i>{{ store.plan.origin?.name || "未选起点" }}</div>
-        <div class="od-item"><i class="dot d"></i>{{ store.plan.destination?.name || "未选终点" }}</div>
-      </div>
+      <div class="label">起点</div>
+      <PoiInput
+        :model="store.plan.origin"
+        placeholder="输入起点，如：西岑 / 上海青浦"
+        @update:model="(v) => (store.plan.origin = v)"
+        @pick="goPick('origin')"
+      />
+      <div class="label" style="margin-top:12px">终点</div>
+      <PoiInput
+        :model="store.plan.destination"
+        placeholder="输入终点，如：杭州西湖 / 观潮胜地公园"
+        @update:model="(v) => (store.plan.destination = v)"
+        @pick="goPick('destination')"
+      />
       <div v-if="store.plan.waypoints.length" class="wps">
         <div class="label">手动途经点</div>
         <div v-for="(w, i) in store.plan.waypoints" :key="i" class="wp">
@@ -156,7 +207,7 @@ function reset() {
           <button @click="removeWp(i)">✕</button>
         </div>
       </div>
-      <router-link to="/map" class="btn ghost" style="margin-top:10px">去地图选点</router-link>
+      <button class="btn ghost" style="margin-top:10px" @click="goPick('waypoint')">📍 去地图加途经点</button>
     </div>
 
     <div class="card">
@@ -203,16 +254,32 @@ function reset() {
 
       <div class="actions">
         <router-link to="/map" class="btn ghost">查看地图轨迹</router-link>
-        <button v-if="navSegments.length === 1" class="btn" @click="navAll">🧭 高德导航</button>
         <button
           v-for="(seg, i) in navSegments"
-          v-else
           :key="i"
           class="btn"
           @click="navSegment(seg)"
-        >🧭 第 {{ i + 1 }}/{{ navSegments.length }} 段导航</button>
+        >🧭 {{ navSegments.length === 1 ? "高德导航" : `第 ${i + 1}/${navSegments.length} 段导航` }}</button>
       </div>
-      <button class="btn ghost" style="margin-top:8px" @click="saveAsRoute">⭐ 存为收藏路线</button>
+      <p v-if="navSegments.length > 1" class="nav-hint">
+        本路线已加密 {{ (result.navWaypoints || result.plan.waypoints || []).length }} 个钉点，
+        分 {{ navSegments.length }} 段（每段 ≤16 个途经点）。手机高德依次点击各段即可连续导航。
+      </p>
+      <button class="btn ghost" style="margin-top:8px" :disabled="saving" @click="askSave">
+        {{ saving ? "保存中…" : "⭐ 存为收藏路线" }}
+      </button>
+    </div>
+
+    <!-- 收藏命名弹窗 -->
+    <div v-if="showNameDlg" class="modal-mask" @click.self="showNameDlg = false">
+      <div class="modal">
+        <div class="modal-title">给路线取个名字</div>
+        <input v-model="routeName" class="txt" maxlength="40" placeholder="如：周末环太湖摩旅" @keyup.enter="confirmSave" />
+        <div class="modal-actions">
+          <button class="btn ghost" :disabled="saving" @click="showNameDlg = false">取消</button>
+          <button class="btn" :disabled="saving" @click="confirmSave">{{ saving ? "保存中…" : "保存" }}</button>
+        </div>
+      </div>
     </div>
 
     <button v-if="result" class="btn small" style="margin:0 auto 30px;display:flex" @click="reset">清空重规划</button>
@@ -220,31 +287,48 @@ function reset() {
 </template>
 
 <style scoped>
-.label { font-size: 13px; color: var(--c-text-2); margin-bottom: 8px; font-weight: 600; }
-.mode-row { display: flex; gap: 8px; }
-.mode {
-  flex: 1; padding: 10px 0; border: 1px solid var(--c-border); border-radius: 10px;
-  background: #fff; color: var(--c-text-2); font-weight: 600;
+.modal-mask {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(23, 24, 28, 0.45);
+  display: flex; align-items: center; justify-content: center;
 }
-.mode.on { border-color: var(--c-primary); color: var(--c-primary); background: #eef3fb; }
-.txt { width: 100%; margin-top: 10px; padding: 10px; border: 1px solid var(--c-border); border-radius: 8px; }
-.od-item { display: flex; align-items: center; gap: 8px; padding: 5px 0; color: var(--c-text-2); }
+.modal {
+  width: 84%; max-width: 340px; background: #fff; border-radius: 20px;
+  padding: 22px 20px; box-shadow: 0 16px 48px rgba(23, 24, 28, 0.25);
+}
+.modal-title { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
+.modal .txt { margin-top: 0; }
+.modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+.modal-actions .btn { flex: 1; }
+.nav-hint { font-size: 12px; color: var(--c-text-3); margin-top: 10px; line-height: 1.6; }
+.label { font-size: 13px; color: var(--c-text-2); margin-bottom: 10px; font-weight: 600; letter-spacing: .5px; }
+.mode-row { display: flex; gap: 10px; }
+.mode {
+  flex: 1; padding: 12px 0; border: 1px solid var(--c-border); border-radius: var(--radius-sm);
+  background: var(--c-card); color: var(--c-text-2); font-weight: 600; font-size: 14px;
+  transition: all .15s ease;
+}
+.mode.on { border-color: var(--c-primary); color: var(--c-primary); background: var(--c-primary-soft); }
+.txt { width: 100%; margin-top: 12px; padding: 12px; border: 1px solid var(--c-border); border-radius: var(--radius-sm); background: var(--c-bg); outline: none; }
+.txt:focus { border-color: var(--c-primary); background: #fff; }
+.od-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; color: var(--c-text-2); }
 .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
 .dot.o { background: var(--c-ok); }
 .dot.d { background: var(--c-danger); }
 .dot.w { background: var(--c-primary); }
-.wps { margin-top: 8px; }
-.wp { display: flex; justify-content: space-between; color: var(--c-text-2); padding: 3px 0; }
-.wp button { border: none; background: none; color: var(--c-text-3); }
-.step { color: var(--c-primary); margin-top: 10px; font-size: 13px; }
-.hint { color: var(--c-text-3); font-size: 12px; margin-top: 8px; }
-.summary { font-weight: 600; margin-bottom: 8px; }
-.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.wps { margin-top: 10px; }
+.wp { display: flex; justify-content: space-between; align-items: center; color: var(--c-text-2); padding: 6px 10px; background: var(--c-bg); border-radius: var(--radius-sm); margin-top: 6px; }
+.wp button { border: none; background: none; color: var(--c-text-3); font-size: 14px; padding: 2px 6px; }
+.step { color: var(--c-primary); margin-top: 12px; font-size: 13px; }
+.hint { color: var(--c-text-3); font-size: 12px; margin-top: 10px; line-height: 1.6; }
+.summary { font-weight: 600; font-size: 15px; margin-bottom: 12px; line-height: 1.5; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 .wp-list { border-left: 2px solid var(--c-border); margin-left: 5px; padding-left: 14px; }
-.wp-item { display: flex; align-items: flex-start; gap: 8px; padding: 4px 0; position: relative; }
+.wp-item { display: flex; align-items: flex-start; gap: 8px; padding: 5px 0; position: relative; }
 .wp-item .dot { margin-top: 5px; margin-left: -24px; }
-.why { font-size: 12px; color: var(--c-text-3); }
-.notes, .zones { font-size: 13px; color: var(--c-text-2); margin-top: 10px; line-height: 1.5; }
+.why { font-size: 12px; color: var(--c-text-3); margin-top: 2px; }
+.notes, .zones { font-size: 13px; color: var(--c-text-2); margin-top: 12px; line-height: 1.6; }
 .zones { color: var(--c-warn); }
-.actions { display: flex; gap: 10px; margin-top: 14px; }
+.actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.actions .btn { flex: 1; min-width: 110px; width: auto; }
 </style>

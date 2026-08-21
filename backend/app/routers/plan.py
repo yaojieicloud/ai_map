@@ -25,6 +25,13 @@ async def latest_plan():
     return job
 
 
+@router.delete("/plan/latest")
+async def clear_latest():
+    """清空重规划：清掉最近一次规划任务，刷新后不再恢复。"""
+    await dao.clear_latest_plan_job()
+    return {"ok": True}
+
+
 @router.get("/plan/{job_id}", response_model=PlanJobOut)
 async def get_plan(job_id: int):
     job = await dao.get_plan_job(job_id)

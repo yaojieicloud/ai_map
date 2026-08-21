@@ -23,23 +23,28 @@
 ## 一键部署（v2）
 
 ```bash
-# 1) 同步代码（绝不包含本地 .env，避免覆盖远端配置）
-#    backend/ 与 frontend/ 整目录同步；frontend 不需要同步 node_modules。
-scp -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no -r \
-  backend frontend README.md \
-  root@106.14.99.100:/opt/moto-map/
+# 1) 打包源码（排除 node_modules/构建产物/本地库/.env，避免误传与浪费带宽）
+cd C:/Users/Yaojie/Documents/GitHub/ai_map
+tar -czf /tmp/aimap_src.tgz \
+  --exclude=node_modules --exclude=__pycache__ --exclude=.env \
+  --exclude="backend/static" --exclude="backend/data" backend frontend
 
-# 2) 重建并起服（多阶段构建在镜像内 npm install + build，无需远端 node_modules）
-#    数据卷为命名卷 moto-map_moto-data（旧 moto 容器数据库所在），须先停旧容器释放 WAL 锁。
+# 2) 上传并解包（先 rm -rf 旧源码再解包，防止已删除文件残留）
+scp -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no \
+  /tmp/aimap_src.tgz root@106.14.99.100:/tmp/
 ssh -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no \
-  root@106.14.99.100 'cd /opt/moto-map && docker compose stop moto; \
-  cd backend && DATA_DIR=moto-map_moto-data docker compose up -d --build'
+  root@106.14.99.100 'cd /opt/moto-map && rm -rf backend frontend && \
+  tar -xzf /tmp/aimap_src.tgz'
 
-# 3) 旧容器已在上面停止（不删除，保留镜像与卷可回滚）
+# 3) 重建并起服（多阶段构建在镜像内 npm install + build，无需远端 node_modules）
+#    数据卷为命名卷 moto-map_moto-data（旧 moto 容器数据库所在）。
+ssh -i C:/Users/Yaojie/Documents/openclaw.pem -o StrictHostKeyChecking=no \
+  root@106.14.99.100 'cd /opt/moto-map/backend && \
+  DATA_DIR=moto-map_moto-data docker compose up -d --build'
 ```
 
-> ⚠️ scp 单文件务必写全目标路径，否则拍平到根目录（build 读不到）。
-> ⚠️ `DATA_DIR` 必须是命名卷 `moto-map_moto-data`（compose 已声明 external），不是主机路径；compose 的 `env_file` 为 `../.env`（相对 backend/ 目录）。
+> ⚠️ **不要用 `scp -r backend frontend`**：会在远端留下已删除的旧文件（曾导致旧代码残留）。必须先 `rm -rf` 再解包。
+> ⚠️ `DATA_DIR` 必须是命名卷 `moto-map_moto-data`（compose 已声明 external），不是主机路径；compose 的 `env_file` 为 `../.env`（相对 backend/ 目录，远端 `.env` 常驻、不随代码覆盖）。
 
 ## 首次部署 / LLM 变量
 
@@ -71,6 +76,8 @@ curl -s -c $CJ -X POST http://localhost:9000/api/login -H "Content-Type: applica
   -d "{\"token\":\"$TOKEN\"}"
 curl -s -b $CJ http://localhost:9000/api/spots/stats        # {"total":108,...}
 curl -s -b $CJ http://localhost:9000/api/zones | head -c 200
+curl -s -b $CJ -G --data-urlencode "keywords=观潮胜地公园" \
+  http://localhost:9000/api/places/suggest | head -c 200    # 联想接口（v2.1）
 curl -s http://localhost:9000/api/config                    # 高德 JS Key（无需登录）
 curl -s -b $CJ -X POST http://localhost:9000/api/plan -H "Content-Type: application/json" \
   -d "{\"mode\":\"时间优先\",\"origin\":{\"name\":\"西岑\",\"lng\":120.9175,\"lat\":31.0295},\"destination\":{\"name\":\"东山\",\"lng\":120.4203,\"lat\":31.2757}}" | head -c 300'
@@ -89,5 +96,6 @@ ssh -i C:/Users/Yaojie/Documents/openclaw.pem root@106.14.99.100 \
 - **首页打开是旧版**：v2 前端为 hash 路由 + 构建产物带指纹文件名，普通刷新即可；异常时硬刷新 `Ctrl+Shift+R`。
 - **登录 401**：口令错。正确 key 读远端 `.env` 的 `AUTH_TOKEN`。
 - **启动报 NOT NULL constraint / plan_jobs**：v2 修复了建任务 INSERT 缺列问题（显式写 `result/error/created_at/updated_at`），确保部署的是最新代码。
-- **数据没带上**：检查 `DATA_DIR=/opt/moto-map/data` 是否传入；启动日志会打印「限行区补种 skipped: count=8」即表示旧库迁移成功。
+- **数据没带上**：检查 `DATA_DIR=moto-map_moto-data` 是否传入；启动日志会打印「限行区同步」计数（当前 9 个区）即表示库内数据正常。
+- **中文关键字 curl 报 Invalid HTTP request**：uvicorn 拒绝未编码中文，须 `--data-urlencode`（见上方验证段）。
 - 本地调试：`cd backend && PYTHONPATH=. python3 -m uvicorn app.main:app --port 9000`。
