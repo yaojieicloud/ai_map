@@ -1,0 +1,53 @@
+# AnalysisApplicationOpen Method (String)
+
+| AnalysisApplicationOpen Method (String) | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Opens an analysis from the specified file, using the best 
+
+            matching reader.
+
+            Any currently open document will be closed.Namespace:[Spotfire.Dxp.Application](N_Spotfire_Dxp_Application.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public bool Open( string filePath )
+```
+
+##### Parameters
+filePathType:SystemStringThe path to the file to open.
+##### Return Value
+Type:BooleanThis method always returns true. If there is an error during loading or if the user
+
+            cancels a prompt, an exception is thrown.
+## Exceptions
+
+---
+
+| Exception | Condition |
+| --- | --- |
+| [ImportException](T_Spotfire_Dxp_Data_Exceptions_ImportException.md) | If the import fails, for example the data reader is not able to provide the data to import. |
+| [CanceledException](T_Spotfire_Dxp_Framework_ApplicationModel_CanceledException.md) | If the opening of the file is canceled by the user. |
+| NotSupportedException | This method is called in the Spotfire Web Player. |
+
+## Remarks
+
+---
+The operation is executed with progress information.
+When a document is opened using a call to this method, the document will not be auto configured. This means that: no default visual page is addedno default visualization is createdthe user preferences (for example whether or not to show the cover page, the page visualization mode, the filter panel mode, etc.) are not be appliedthe filter panel is not configured, that is, no filters are added. All of these operations must be performed explicitly through calls to AutoConfigure, ApplyUserPreferences, and AutoConfigure, respectively.
+
+This method is not supported in the Spotfire Web Player. Calling it there will cause a NotSupportedException to be thrown.
+
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[AnalysisApplication Class](T_Spotfire_Dxp_Application_AnalysisApplication.md)Open Overload[Spotfire.Dxp.Application Namespace](N_Spotfire_Dxp_Application.md)

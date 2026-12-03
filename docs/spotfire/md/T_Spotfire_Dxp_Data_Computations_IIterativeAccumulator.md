@@ -1,0 +1,45 @@
+# IIterativeAccumulator Interface
+
+| IIterativeAccumulator Interface | Spotfire 15.1 API Reference |
+| --- | --- |
+Extension of the[IAccumulator](T_Spotfire_Dxp_Data_Computations_IAccumulator.md)interface for methods which are iterative.Namespace:[Spotfire.Dxp.Data.Computations](N_Spotfire_Dxp_Data_Computations.md)Assembly:Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 72.0.22513.4690 (72.0.22513.4690)
+## Syntax
+
+---
+C#
+```csharp
+public interface IIterativeAccumulator : IAccumulator
+```
+
+The IIterativeAccumulator type exposes the following members.
+
+## Properties
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [Result](P_Spotfire_Dxp_Data_Computations_IAccumulator_Result.md) | Gets the result value after the calculation is finished. This property is only retrieved after the Terminate call.(Inherited from[IAccumulator](T_Spotfire_Dxp_Data_Computations_IAccumulator.md).) |
+Top
+## Methods
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [Accumulate](M_Spotfire_Dxp_Data_Computations_IIterativeAccumulator_Accumulate.md) | Adds the next row, as an array of DataValues, to the accumulator. This method is called once for each row in the dataset. |
+|   | [Initialize](M_Spotfire_Dxp_Data_Computations_IAccumulator_Initialize.md) | Initializes the accumulator. This method is called before the calculation starts. This method can be called multiple times on the same instance and the accumulator should reset internal state after each call.(Inherited from[IAccumulator](T_Spotfire_Dxp_Data_Computations_IAccumulator.md).) |
+|   | [Terminate](M_Spotfire_Dxp_Data_Computations_IAccumulator_Terminate.md) | Stops the calculations and calculates the result value.(Inherited from[IAccumulator](T_Spotfire_Dxp_Data_Computations_IAccumulator.md).) |
+Top
+## Version Information
+
+---
+
+##### 
+Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5, 14.4, 14.3, 14.2, 14.1, 14.0, 12.5, 12.4, 12.3, 12.2, 12.1
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Data.Computations Namespace](N_Spotfire_Dxp_Data_Computations.md)

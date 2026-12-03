@@ -1,0 +1,34 @@
+# DecimalDigitsMode Enumeration
+
+| DecimalDigitsMode Enumeration | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Defines how decimal digits should be handled by a[NumberFormatter](T_Spotfire_Dxp_Data_Formatters_NumberFormatter.md).Namespace:[Spotfire.Dxp.Data.Formatters](N_Spotfire_Dxp_Data_Formatters.md)Assembly:Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+[PersistenceVersionAttribute(4, 0)] public enum DecimalDigitsMode
+```
+
+## Members
+
+---
+
+|   | Member name | Value | Description |
+| --- | --- | --- | --- |
+|   | Specific | 0 | Use the number of decimal digits specified by[DecimalDigits](P_Spotfire_Dxp_Data_Formatters_NumberFormatter_DecimalDigits.md). |
+|   | Auto | 1 | Use a suitable number of decimal digits, individual for each value formatted. |
+
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Data.Formatters Namespace](N_Spotfire_Dxp_Data_Formatters.md)

@@ -1,0 +1,48 @@
+# DataConnectionOnDemandOperation Class
+
+| DataConnectionOnDemandOperation Class | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+This source operation represents On-Demand loaded data from a view in a Data Connection.
+## Inheritance Hierarchy
+
+---
+SystemObject[Spotfire.Dxp.Data.DataOperationsDataOperation](T_Spotfire_Dxp_Data_DataOperations_DataOperation.md)[Spotfire.Dxp.Data.DataOperationsDataConnectionOperation](T_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation.md)Spotfire.Dxp.Data.DataOperationsDataConnectionOnDemandOperationNamespace:[Spotfire.Dxp.Data.DataOperations](N_Spotfire_Dxp_Data_DataOperations.md)Assembly:Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public sealed class DataConnectionOnDemandOperation : DataConnectionOperation
+```
+
+The DataConnectionOnDemandOperation type exposes the following members.
+
+## Methods
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [CanReload](M_Spotfire_Dxp_Data_DataOperations_DataOperation_CanReload.md) | Checks whether the data for this operation can be reloaded.(Inherited from[DataOperation](T_Spotfire_Dxp_Data_DataOperations_DataOperation.md).) |
+|   | [CanReplaceTransformations](M_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation_CanReplaceTransformations.md) | Checks whether it is possible to replace transformations.(Inherited from[DataConnectionOperation](T_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation.md).) |
+|   | Equals | Determines whether the specified Object is equal to the current Object.(Inherited fromObject.) |
+|   | GetHashCode | Serves as a hash function for a particular type.(Inherited fromObject.) |
+|   | [GetTransformations](M_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation_GetTransformations.md) | Gets a copy of the DataTransformations performed on the result of the DataConnectionOperation output.(Inherited from[DataConnectionOperation](T_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation.md).) |
+|   | GetType | Gets the Type of the current instance.(Inherited fromObject.) |
+|   | [Reload](M_Spotfire_Dxp_Data_DataOperations_DataOperation_Reload.md) | Reloads the data for this operation.(Inherited from[DataOperation](T_Spotfire_Dxp_Data_DataOperations_DataOperation.md).) |
+|   | [ReplaceTransformations](M_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation_ReplaceTransformations.md) | Replaces the current (if any) DataTransformations performed on the result of the DataConnectionOperation output, with the supplied transformations.(Inherited from[DataConnectionOperation](T_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation.md).) |
+|   | ToString | Returns a string that represents the current object.(Inherited fromObject.) |
+|   | [TryGetOutputSignatures](M_Spotfire_Dxp_Data_DataOperations_DataOperation_TryGetOutputSignatures.md) | Tries to get the output DataColumnSignatures from this operation.(Inherited from[DataOperation](T_Spotfire_Dxp_Data_DataOperations_DataOperation.md).) |
+Top
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Data.DataOperations Namespace](N_Spotfire_Dxp_Data_DataOperations.md)

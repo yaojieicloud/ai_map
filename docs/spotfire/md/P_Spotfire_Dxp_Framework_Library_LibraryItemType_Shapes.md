@@ -1,0 +1,27 @@
+# LibraryItemTypeShapes Property
+
+| LibraryItemTypeShapes Property | Spotfire 15.1 API Reference |
+| --- | --- |
+Gets the library type for a shape collection.Namespace:[Spotfire.Dxp.Framework.Library](N_Spotfire_Dxp_Framework_Library.md)Assembly:Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 72.0.22513.4690 (72.0.22513.4690)
+## Syntax
+
+---
+C#
+```csharp
+public static LibraryItemType Shapes { get; }
+```
+
+##### Property Value
+Type:[LibraryItemType](T_Spotfire_Dxp_Framework_Library_LibraryItemType.md)
+## Version Information
+
+---
+
+##### 
+Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5
+## See Also
+
+---
+
+##### Reference
+[LibraryItemType Class](T_Spotfire_Dxp_Framework_Library_LibraryItemType.md)[Spotfire.Dxp.Framework.Library Namespace](N_Spotfire_Dxp_Framework_Library.md)

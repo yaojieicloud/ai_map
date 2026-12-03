@@ -1,0 +1,37 @@
+# DragDropHelperDispatchDragLeave Method
+
+| DragDropHelperDispatchDragLeave Method | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Method used to routeDragLeaveevents up in the view hierarchy.Namespace:[Spotfire.Dxp.Forms.Components](N_Spotfire_Dxp_Forms_Components.md)Assembly:Spotfire.Dxp.Forms (in Spotfire.Dxp.Forms.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public static void DispatchDragLeave( Control control, EventArgs e )
+```
+
+##### Parameters
+controlType:System.Windows.FormsControlOriginating control.eType:SystemEventArgsThe event arguments to route.
+## Remarks
+
+---
+The main purpose of this method is to make it possible for controls that
+
+            support drag and drop to route file drag and drop events to the main application UI.
+A control that supports drag and drop should use this method to dispatch drag over events when it is not interesting in receiveing the drop event itself.
+
+This method should be used in conjunction with the method.
+
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[DragDropHelper Class](T_Spotfire_Dxp_Forms_Components_DragDropHelper.md)[Spotfire.Dxp.Forms.Components Namespace](N_Spotfire_Dxp_Forms_Components.md)

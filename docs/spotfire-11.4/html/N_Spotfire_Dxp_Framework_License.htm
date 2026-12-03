@@ -1,0 +1,75 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Spotfire.Dxp.Framework.License Namespace</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="Spotfire.Dxp.Framework.License namespace" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Framework.License" />
+    <meta name="Microsoft.Help.Id" content="N:Spotfire.Dxp.Framework.License" />
+    <meta name="Description" content="The Spotfire.Dxp.Framework.License namespace contains classes for defining new licenses and license functions." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.License" />
+    <meta name="file" content="N_Spotfire_Dxp_Framework_License" />
+    <meta name="guid" content="N_Spotfire_Dxp_Framework_License" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>Spotfire.Dxp.Framework.License Namespace</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 11.4 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+                The <b>Spotfire.Dxp.Framework.License</b> namespace contains classes for defining new licenses and license functions.
+            </div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Classes</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tr><th class="ps_iconColumn">
+					 
+				</th><th>Class</th><th>Description</th></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_License_License.htm">License</a></td><td><div class="summary">
+            Abstract base class for all classes that define licenses.     
+            <p>
+            A license is defined by its <a href="P_Spotfire_Dxp_Framework_License_License_Id.htm">Id</a> which must be globally 
+            unique, a <a href="P_Spotfire_Dxp_Framework_License_License_Name.htm">Name</a>, and a <a href="P_Spotfire_Dxp_Framework_License_License_Description.htm">Description</a>.
+            </p></div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_License_License_Functions.htm">License<span id="LST2DB39518_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST2DB39518_0?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Functions</a></td><td><div class="summary">
+            A class declaring the functions of the <a href="T_Spotfire_Dxp_Framework_License_License.htm">License</a>.        
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_License_LicensedFunction.htm">LicensedFunction</a></td><td><div class="summary">
+            Instances of this class define parts of a license that can be enabled or
+            disabled by administrators. The licensed function consists of an 
+            identifier, a name, and a description. The <a href="P_Spotfire_Dxp_Framework_License_LicensedFunction_Id.htm">Id</a> of the 
+            function is required be unique within the <a href="T_Spotfire_Dxp_Framework_License_License.htm">License</a> to which
+            it is being added. The <a href="P_Spotfire_Dxp_Framework_License_LicensedFunction_Name.htm">Name</a> and <a href="P_Spotfire_Dxp_Framework_License_LicensedFunction_Description.htm">Description</a> 
+            together constitute a user-friendly representation of the feature. 
+            Therefore, it is recommended that these strings are localized.
+            <p>
+            Licensed functions are typically created as static members of a concrete
+            <a href="T_Spotfire_Dxp_Framework_License_License.htm">License</a> implementation.
+            </p></div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_License_LicenseManager.htm">LicenseManager</a></td><td><div class="summary">
+            The LicenseManager is an application wide service that provides 
+            information on which <a href="T_Spotfire_Dxp_Framework_License_LicensedFunction.htm">LicensedFunction</a> that are enabled.
+            New instances of this manager cannot be created. To access the one and
+            only instance of this class, use one of the service provider methods
+            available.
+            </div></td></tr></table></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/22/2021.<p><a href="http://www.tibco.com" target="_blank">©2021 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

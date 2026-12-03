@@ -1,0 +1,61 @@
+# FilterTypeIdentifiers Class
+
+| FilterTypeIdentifiers Class | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Defines the identifiers for
+
+            built-in filters.
+## Inheritance Hierarchy
+
+---
+SystemObject[Spotfire.Dxp.Framework.DocumentModelTypeIdentifiers](T_Spotfire_Dxp_Framework_DocumentModel_TypeIdentifiers.md)Spotfire.Dxp.Application.FiltersFilterTypeIdentifiersNamespace:[Spotfire.Dxp.Application.Filters](N_Spotfire_Dxp_Application_Filters.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public abstract class FilterTypeIdentifiers : TypeIdentifiers
+```
+
+The FilterTypeIdentifiers type exposes the following members.
+
+## Methods
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | Equals | Determines whether the specified Object is equal to the current Object.(Inherited fromObject.) |
+|   | Finalize | Allows an object to try to free resources and perform other cleanup operations before it is reclaimed by garbage collection.(Inherited fromObject.) |
+|   | GetHashCode | Serves as a hash function for a particular type.(Inherited fromObject.) |
+|   | GetType | Gets the Type of the current instance.(Inherited fromObject.) |
+|   | MemberwiseClone | Creates a shallow copy of the current Object.(Inherited fromObject.) |
+|   | ToString | Returns a string that represents the current object.(Inherited fromObject.) |
+|   | [TypeToIdentifier](M_Spotfire_Dxp_Application_Filters_FilterTypeIdentifiers_TypeToIdentifier.md) | Return the identifier for the specified type. |
+Top
+## Fields
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [CheckBoxFilter](F_Spotfire_Dxp_Application_Filters_FilterTypeIdentifiers_CheckBoxFilter.md) | CheckBoxFilter identifier. |
+|   | [CheckBoxHierarchyFilter](F_Spotfire_Dxp_Application_Filters_FilterTypeIdentifiers_CheckBoxHierarchyFilter.md) | CheckBoxHierarchyFilter identifier. |
+|   | [ItemFilter](F_Spotfire_Dxp_Application_Filters_FilterTypeIdentifiers_ItemFilter.md) | ItemFilter identifier. |
+|   | [ListBoxFilter](F_Spotfire_Dxp_Application_Filters_FilterTypeIdentifiers_ListBoxFilter.md) | ListBoxFilter identifier. |
+|   | [RadioButtonFilter](F_Spotfire_Dxp_Application_Filters_FilterTypeIdentifiers_RadioButtonFilter.md) | RadioButtonFilter identifier. |
+|   | [RangeFilter](F_Spotfire_Dxp_Application_Filters_FilterTypeIdentifiers_RangeFilter.md) | RangeFilter identifier. |
+|   | [TextFilter](F_Spotfire_Dxp_Application_Filters_FilterTypeIdentifiers_TextFilter.md) | TextFilter identifier. |
+Top
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Application.Filters Namespace](N_Spotfire_Dxp_Application_Filters.md)

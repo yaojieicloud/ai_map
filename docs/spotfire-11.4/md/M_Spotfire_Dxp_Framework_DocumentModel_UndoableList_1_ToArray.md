@@ -1,0 +1,27 @@
+# UndoableListTToArray Method
+
+| UndoableListTToArray Method | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Copies the elements of the list to a new array.Namespace:[Spotfire.Dxp.Framework.DocumentModel](N_Spotfire_Dxp_Framework_DocumentModel.md)Assembly:Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public T[] ToArray()
+```
+
+##### Return Value
+Type:[T](T_Spotfire_Dxp_Framework_DocumentModel_UndoableList_1.md)An array containing the elements of the List.
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[UndoableListT Class](T_Spotfire_Dxp_Framework_DocumentModel_UndoableList_1.md)[Spotfire.Dxp.Framework.DocumentModel Namespace](N_Spotfire_Dxp_Framework_DocumentModel.md)

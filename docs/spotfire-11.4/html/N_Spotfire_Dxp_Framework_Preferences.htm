@@ -1,0 +1,170 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Spotfire.Dxp.Framework.Preferences Namespace</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="Spotfire.Dxp.Framework.Preferences namespace" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Framework.Preferences" />
+    <meta name="Microsoft.Help.Id" content="N:Spotfire.Dxp.Framework.Preferences" />
+    <meta name="Description" content="The Spotfire.Dxp.Framework.Preferences namespace contains base classes and registries for extending TIBCO Spotfire with new preference types." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.Preferences" />
+    <meta name="file" content="N_Spotfire_Dxp_Framework_Preferences" />
+    <meta name="guid" content="N_Spotfire_Dxp_Framework_Preferences" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>Spotfire.Dxp.Framework.Preferences Namespace</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 11.4 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+                The <b>Spotfire.Dxp.Framework.Preferences</b> namespace contains base classes and registries for extending TIBCO Spotfire with new preference types.
+            </div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Classes</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tr><th class="ps_iconColumn">
+					 
+				</th><th>Class</th><th>Description</th></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceBase.htm">PreferenceBase</a></td><td><div class="summary">
+            Base class for Preference implementations.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceManager.htm">PreferenceManager</a></td><td><div class="summary">    
+            Provides functionality to retrieve and set preferences for the currently logged on user.
+            There is only one object of this type available in the application. This instance is registered as a top-level
+            service and can be accessed through one of the service provider methods. New instances of this type cannot be created.        
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObject_1.htm">PreferenceObject<span id="LST6787D143_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_0?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST6787D143_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_1?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a></td><td><div class="summary">
+            A preference object is a named value that can be stored on a user, 
+            group, and global level. Preference objects are managed through the 
+            <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectService.htm">PreferenceObjectService</a>, using which new objects 
+            can be added, removed, and queried. The addition and removal of objects
+            is, however, only available on a user (personal) level. Adding
+            preference object to one or more groups is only available through the 
+            user interface of the application itself.
+            <p>
+            A preference object consists of a unique identification (a name) within 
+            its preference object class (see below), and the actual value. This 
+            means that two different users cannot create an object with the same 
+            name within the same preference object class.
+            </p><p>
+            The value type of a preference object is generic to reflect the type of 
+            the preference class it belongs to. To be able to persist preference 
+            objects, the value type must be serializable. In addition, it is also 
+            recommended for the type to be immutable, that is, it should not be 
+            possible to change the state of objects of that type through public 
+            property setters or methods.
+            </p><p>
+            Once added to the <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectService.htm">PreferenceObjectService</a>, preference
+            objects are fully managed by that service and synchronized with the
+            server. If the <a href="P_Spotfire_Dxp_Framework_Preferences_PreferenceObject_1_Value.htm">Value</a> of the preference object changes,
+            the <a href="E_Spotfire_Dxp_Framework_Preferences_PreferenceObject_1_ValueChanged.htm">ValueChanged</a> event is 
+            fired with a <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectValueChangedEventArgs_1.htm">PreferenceObjectValueChangedEventArgs<span id="LST6787D143_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_2?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST6787D143_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_3?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a> 
+            containing the previous and the new value. Through this event, the
+            <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectService.htm">PreferenceObjectService</a> can track changes and reflect
+            them both locally and on the server. However, if
+            the value type of the object is not immutable and its internal state
+            changes, the event is not fired and the changes will not be detected by 
+            the manager. In such cases, it is absolutely necessary to explicitly 
+            requested for the changes to be persisted
+            through a call to <a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceObjectService_ApplyChanges__1.htm">ApplyChanges<span id="LST6787D143_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_4?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script>T<span id="LST6787D143_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_5?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script>(PreferenceObject<span id="LST6787D143_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_6?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script>T<span id="LST6787D143_7"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_7?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script>)</a>.
+            </p><p>
+            In some cases it is not possible to alter the value of a preference
+            object. Whether or not the value of an object can be changed is 
+            reflected through the <a href="P_Spotfire_Dxp_Framework_Preferences_PreferenceObject_1_IsReadOnly.htm">IsReadOnly</a> property.
+            Objects that are inherited from the group or those that are global are
+            examples of read-only objects.
+            </p><p>
+            A group of (that is, one or more) preference objects belong to one 
+            preference class. One such class is globally identified through its
+            name (a string), for example <span class="code">MyPreferenceObjects</span> or 
+            <span class="code">Spotfire.Dxp.PreferenceObjects</span>. Note that a preference class does 
+            not physically exist either locally or on the server.
+            They are comparable to the concept of namespaces in .Net programming 
+            languages. All preference objects belonging to the same preference class
+            must have the same value type <span class="code">T</span>. This implies that classes should 
+            be logically named to hold preference objects for a well defined area.
+            </p><p>
+            It is possible to define default preference objects at group and
+            application level. Such default objects are used as fallback objects,
+            for example when searching a class 
+            (see <a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceObjectService_Find__1.htm">Find<span id="LST6787D143_8"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_8?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script>T<span id="LST6787D143_9"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_9?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script>(String, T, PreferenceObjectIdentifier)</a>).
+            </p></div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectIdentifier.htm">PreferenceObjectIdentifier</a></td><td><div class="summary">Objects of this type identify objects of type <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObject_1.htm">PreferenceObject<span id="LST6787D143_10"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_10?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST6787D143_11"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_11?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectService.htm">PreferenceObjectService</a></td><td><div class="summary">
+            Provides functionality to retrieve, add, and delete preference objects
+            for the currently logged on user. There is only one object of this type
+            available in the application. This instance is registered as a top-level
+            service and can be accessed through one of the service provider methods.
+            New instances of this type cannot be created.
+            <p>
+            A preference object defines a value that can be set as a preference.
+            All preference objects are ordered in preference classes which defines
+            categories of preference values.
+            </p><p>
+            Preference objects created through this service, are cached locally on 
+            the computer until synchronized with the server, at which point the 
+            settings are written to the server. The synchronization procedure is 
+            automatically managed, but doing so requires the application to be 
+            connected to the server.
+            </p><p>
+            When this service is initialized during application start-up, it will
+            synchronize with the server to download new preference objects that
+            may have been added for the currently logged on user. This, again,
+            requires a connection to the server.
+            </p></div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectValueChangedEventArgs_1.htm">PreferenceObjectValueChangedEventArgs<span id="LST6787D143_12"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_12?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST6787D143_13"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_13?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a></td><td><div class="summary">Event argument used when a preference objects value has changed.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1.htm">PreferenceProperty<span id="LST6787D143_14"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_14?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST6787D143_15"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_15?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a></td><td><div class="summary">
+            One or more preference properties constitute a preference implemented as
+            a type extending <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceBase.htm">PreferenceBase</a>. Each preference 
+            property is identified by a name and the 
+            <span class="nolink">Category</span> and 
+            <span class="nolink">SubCategory</span> of the preference that it 
+            is contained in.
+            <p>
+            The value of a preference property is decided through inheritance, where
+            user values always have precedence before group values, that is, a user
+            can override that value of a property inherited from a group. The same
+            way, a group can override the value of a parent group. In addition, 
+            the preference property may have a default values which is returned when
+            neither parent group(s) nor the user has defined a value for the 
+            property.
+            </p><p>
+            Each property is also associated with a version number. This version 
+            number must always be increased if the property is changed from the 
+            prior version such that the new version cannot be interpreted 
+            by older version through the default behavior of the .Net serialization
+            framework. For instance, if the type <span class="typeparameter">T</span> is changed 
+            from <span class="nolink">String</span> to <span class="nolink">Int32</span>, the version number 
+            should be increased. The version number should also be increased if 
+            properties are added to or removed from <span class="typeparameter">T</span>.
+            </p></div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase.htm">PreferencePropertyBase</a></td><td><div class="summary">Base class for a preference property. 
+            For more information, refer to <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1.htm">PreferenceProperty<span id="LST6787D143_16"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_16?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST6787D143_17"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_17?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a>.
+            </div></td></tr></table><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Delegates</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tr><th class="ps_iconColumn">
+					 
+				</th><th>Delegate</th><th>Description</th></tr><tr data="delegate; public"><td><img src="../icons/pubdelegate.gif" alt="Public delegate" title="Public delegate" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1_DefaultValueCalculatorCallback.htm">PreferenceProperty<span id="LST6787D143_18"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_18?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST6787D143_19"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_19?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script><span id="LST6787D143_20"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST6787D143_20?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>DefaultValueCalculatorCallback</a></td><td><div class="summary">
+            Delegate that calculates a default value for the preference property.
+            </div></td></tr></table><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Enumerations</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tr><th class="ps_iconColumn">
+					 
+				</th><th>Enumeration</th><th>Description</th></tr><tr data="enumeration; public"><td><img src="../icons/pubenumeration.gif" alt="Public enumeration" title="Public enumeration" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferencePersistenceScope.htm">PreferencePersistenceScope</a></td><td><div class="summary">Specifies identifiers to indicate the scope of preference persistence, 
+            that is, whether to store it locally or on the server.
+            </div></td></tr><tr data="enumeration; public"><td><img src="../icons/pubenumeration.gif" alt="Public enumeration" title="Public enumeration" /></td><td><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceUsage.htm">PreferenceUsage</a></td><td><div class="summary">Specifies identifiers that define the usage of a preference.
+            </div></td></tr></table></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/22/2021.<p><a href="http://www.tibco.com" target="_blank">©2021 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

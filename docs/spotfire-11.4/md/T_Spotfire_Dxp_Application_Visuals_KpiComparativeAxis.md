@@ -1,0 +1,73 @@
+# KpiComparativeAxis Class
+
+| KpiComparativeAxis Class | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Represents an axis used to define a comparative value for a KPI.
+## Inheritance Hierarchy
+
+---
+SystemObjectNode[Spotfire.Dxp.Framework.DocumentModelDocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md)[Spotfire.Dxp.Application.VisualsAxis](T_Spotfire_Dxp_Application_Visuals_Axis.md)Spotfire.Dxp.Application.VisualsKpiComparativeAxisNamespace:[Spotfire.Dxp.Application.Visuals](N_Spotfire_Dxp_Application_Visuals.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+[SerializableAttribute] [PersistenceVersionAttribute(27, 0)] public sealed class KpiComparativeAxis : Axis
+```
+
+The KpiComparativeAxis type exposes the following members.
+
+## Properties
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [AxisMode](P_Spotfire_Dxp_Application_Visuals_Axis_AxisMode.md) | Gets or sets the axis mode.(Inherited from[Axis](T_Spotfire_Dxp_Application_Visuals_Axis.md).) |
+|   | [Binding](P_Spotfire_Dxp_Application_Visuals_Axis_Binding.md) | Gets or sets the axis binding.(Inherited from[Axis](T_Spotfire_Dxp_Application_Visuals_Axis.md).) |
+|   | [CategoryMode](P_Spotfire_Dxp_Application_Visuals_Axis_CategoryMode.md) | Gets or sets a value controlling how a categorical axis responds to filtering. This property only affects axes where the categories are laid out spatially.(Inherited from[Axis](T_Spotfire_Dxp_Application_Visuals_Axis.md).) |
+|   | [Context](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Context.md) | Gets the context of this node.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [EvaluationMode](P_Spotfire_Dxp_Application_Visuals_Axis_EvaluationMode.md) | Gets or sets a value controlling whether the axis expression should be evaluated on all data or on filtered data.(Inherited from[Axis](T_Spotfire_Dxp_Application_Visuals_Axis.md).) |
+|   | [Expression](P_Spotfire_Dxp_Application_Visuals_Axis_Expression.md) | Gets or sets the expression that defines how data is mapped to this axis.(Inherited from[Axis](T_Spotfire_Dxp_Application_Visuals_Axis.md).) |
+|   | [Formatting](P_Spotfire_Dxp_Application_Visuals_KpiComparativeAxis_Formatting.md) | Gets the formatting for this comparative axis. |
+|   | [IsAttached](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_IsAttached.md) | Gets a value indicating whether this node is attached.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [Name](P_Spotfire_Dxp_Application_Visuals_Axis_Name.md) | Gets the axis name.(Inherited from[Axis](T_Spotfire_Dxp_Application_Visuals_Axis.md).) |
+|   | [ShowAllCategories](P_Spotfire_Dxp_Application_Visuals_Axis_ShowAllCategories.md) | Obsolete.Gets or sets a value indicating whether to show all categories or not. This property only affects categorical axes where the categories are laid out spatially. If set to true, categories that are filtered out will still be visible.(Inherited from[Axis](T_Spotfire_Dxp_Application_Visuals_Axis.md).) |
+|   | [TitleFont](P_Spotfire_Dxp_Application_Visuals_Axis_TitleFont.md) | Gets or sets the title font for this axis.(Inherited from[Axis](T_Spotfire_Dxp_Application_Visuals_Axis.md).) |
+|   | [Transactions](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Transactions.md) | Gets a collection of methods for executing transactions on the document.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+Top
+## Methods
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | GetType | Gets the Type of the current instance.(Inherited fromObject.) |
+|   | ToString | Returns a string that represents the current object.(Inherited fromObject.) |
+Top
+## Explicit Interface Implementations
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [INodeContextGetAncestorT](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_INodeContext_GetAncestor__1.md) | Implements GetAncestorT.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [INodeContextGetServiceT](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_INodeContext_GetService__1.md) | Implements GetServiceT.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [INodeContextIsDescendantOf](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_INodeContext_IsDescendantOf.md) | Implements IsDescendantOf(DocumentNode).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsBeginAggregatedTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_BeginAggregatedTransaction.md) | Implements BeginAggregatedTransaction.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsExecuteInvisibleTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_ExecuteInvisibleTransaction.md) | Implements ExecuteInvisibleTransaction(Executor).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsExecuteStickyTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_ExecuteStickyTransaction.md) | Implements ExecuteStickyTransaction(Guid, Executor).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsExecuteTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_ExecuteTransaction.md) | Implements ExecuteTransaction(Executor).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+Top
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Application.Visuals Namespace](N_Spotfire_Dxp_Application_Visuals.md)

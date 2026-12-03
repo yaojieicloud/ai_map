@@ -1,0 +1,140 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>PreferenceProperty(T) Class</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="PreferenceProperty%3CT%3E class" />
+    <meta name="System.Keywords" content="Spotfire.Dxp.Framework.Preferences.PreferenceProperty%3CT%3E class" />
+    <meta name="System.Keywords" content="PreferenceProperty(Of T) class" />
+    <meta name="System.Keywords" content="Spotfire.Dxp.Framework.Preferences.PreferenceProperty(Of T) class" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Framework.Preferences.PreferenceProperty`1" />
+    <meta name="Microsoft.Help.Id" content="T:Spotfire.Dxp.Framework.Preferences.PreferenceProperty`1" />
+    <meta name="Description" content="One or more preference properties constitute a preference implemented as a type extending . Each preference property is identified by a name and the and of the preference that it is contained in." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.Preferences" />
+    <meta name="file" content="T_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1" />
+    <meta name="guid" content="T_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>PreferenceProperty<span id="LSTDC3EBE1A_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_0?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script><span class="typeparameter">T</span><span id="LSTDC3EBE1A_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_1?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script> Class</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            One or more preference properties constitute a preference implemented as
+            a type extending <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceBase.htm">PreferenceBase</a>. Each preference 
+            property is identified by a name and the 
+            <span class="nolink">Category</span> and 
+            <span class="nolink">SubCategory</span> of the preference that it 
+            is contained in.
+            <p>
+            The value of a preference property is decided through inheritance, where
+            user values always have precedence before group values, that is, a user
+            can override that value of a property inherited from a group. The same
+            way, a group can override the value of a parent group. In addition, 
+            the preference property may have a default values which is returned when
+            neither parent group(s) nor the user has defined a value for the 
+            property.
+            </p><p>
+            Each property is also associated with a version number. This version 
+            number must always be increased if the property is changed from the 
+            prior version such that the new version cannot be interpreted 
+            by older version through the default behavior of the .Net serialization
+            framework. For instance, if the type <span class="typeparameter">T</span> is changed 
+            from <span class="nolink">String</span> to <span class="nolink">Int32</span>, the version number 
+            should be increased. The version number should also be increased if 
+            properties are added to or removed from <span class="typeparameter">T</span>.
+            </p></div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Inheritance Hierarchy</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><span class="nolink">System<span id="LSTDC3EBE1A_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Object</span><br />  <span class="nolink">DedicatedThreadAccessible</span><br />    <a href="T_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase.htm">Spotfire.Dxp.Framework.Preferences<span id="LSTDC3EBE1A_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_3?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>PreferencePropertyBase</a><br />      <span class="selflink">Spotfire.Dxp.Framework.Preferences<span id="LSTDC3EBE1A_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_4?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>PreferenceProperty<span id="LSTDC3EBE1A_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_5?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_6?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></span><br /><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Framework_Preferences.htm">Spotfire.Dxp.Framework.Preferences</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">sealed</span> <span class="keyword">class</span> <span class="identifier">PreferenceProperty</span>&lt;T&gt; : <span class="identifier">PreferencePropertyBase</span>
+</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Type Parameters</h4><dl><dt><span class="parameter">T</span></dt><dd>
+            The value type of this property. Note that it is highly recommended for
+            this type to be immutable, that is, it should not be possible to make 
+            changes to the internal state of object of the type. If the type is
+            not immutable, internal changes in object must be manually reported to
+            the framework through calls to <a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1_OnValueChanged.htm">OnValueChanged<span id="LSTDC3EBE1A_7"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_7?cs=()|vb=|cpp=()|nu=()|fs=()");</script></a>.
+            <p>
+            Since the property is persisted using serialization, it is required of
+            type <span class="code">T</span> to be serializable. If <span class="code">T</span> is a custom type, it must have a <span class="code">PersistenceVersion</span> attribute.
+            </p></dd></dl><p>The <span class="selflink">PreferenceProperty<span id="LSTDC3EBE1A_8"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_8?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_9"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_9?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Constructors</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="constructorList"><tr><th class="ps_iconColumn">
+								 
+							</th><th>Name</th><th>Description</th></tr><tr data="public;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1__ctor.htm">PreferenceProperty<span id="LSTDC3EBE1A_10"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_10?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_11"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_11?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script>(String, String, PreferencePersistenceScope, PreferenceUsage)</a></td><td><div class="summary">
+            Initializes a new instance of type <span class="selflink">PreferenceProperty<span id="LSTDC3EBE1A_12"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_12?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_13"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_13?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></span>.
+            </div></td></tr><tr data="public;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1__ctor_1.htm">PreferenceProperty<span id="LSTDC3EBE1A_14"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_14?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_15"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_15?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script>(String, String, PreferencePersistenceScope, PreferenceUsage, PreferenceProperty<span id="LSTDC3EBE1A_16"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_16?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script>T<span id="LSTDC3EBE1A_17"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_17?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script><span id="LSTDC3EBE1A_18"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_18?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>DefaultValueCalculatorCallback)</a></td><td><div class="summary">
+            Initializes a new instance of type <span class="selflink">PreferenceProperty<span id="LSTDC3EBE1A_19"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_19?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_20"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_20?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></span>.
+            </div></td></tr><tr data="public;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1__ctor_3.htm">PreferenceProperty<span id="LSTDC3EBE1A_21"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_21?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_22"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_22?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script>(String, String, PreferencePersistenceScope, PreferenceUsage, T)</a></td><td><div class="summary">
+            Initializes a new instance of type <span class="selflink">PreferenceProperty<span id="LSTDC3EBE1A_23"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_23?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_24"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_24?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></span>.
+            </div></td></tr><tr data="public;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1__ctor_4.htm">PreferenceProperty<span id="LSTDC3EBE1A_25"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_25?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_26"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_26?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script>(String, String, PreferencePersistenceScope, PreferenceUsage, T, T)</a></td><td><div class="summary">
+            Initializes a new instance of type <span class="selflink">PreferenceProperty<span id="LSTDC3EBE1A_27"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_27?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_28"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_28?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></span>.
+            </div></td></tr><tr data="public;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1__ctor_2.htm">PreferenceProperty<span id="LSTDC3EBE1A_29"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_29?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_30"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_30?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script>(String, String, PreferencePersistenceScope, PreferenceUsage, PreferenceProperty<span id="LSTDC3EBE1A_31"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_31?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script>T<span id="LSTDC3EBE1A_32"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_32?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script><span id="LSTDC3EBE1A_33"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_33?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>DefaultValueCalculatorCallback, T, T)</a></td><td><div class="summary">
+            Initializes a new instance of type <span class="selflink">PreferenceProperty<span id="LSTDC3EBE1A_34"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_34?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_35"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_35?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></span>.
+            </div></td></tr><tr data="public;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1__ctor_5.htm">PreferenceProperty<span id="LSTDC3EBE1A_36"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_36?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_37"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_37?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script>(String, String, PreferencePersistenceScope, PreferenceUsage, T, T, T)</a></td><td><div class="summary">
+            Initializes a new instance of type <span class="selflink">PreferenceProperty<span id="LSTDC3EBE1A_38"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_38?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_39"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_39?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></span>.
+            </div></td></tr></table><a href="#mainBody">Top</a><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Properties</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="propertyList"><tr><th class="ps_iconColumn">
+								 
+							</th><th>Name</th><th>Description</th></tr><tr data="public;inherited;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubproperty.gif" alt="Public property" title="Public property" /></td><td><a href="P_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase_Name.htm">Name</a></td><td><div class="summary">Gets the name of this property.
+            </div> (Inherited from <a href="T_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase.htm">PreferencePropertyBase</a>.)</td></tr><tr data="public;inherited;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubproperty.gif" alt="Public property" title="Public property" /></td><td><a href="P_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase_Usage.htm">Usage</a></td><td><div class="summary">Gets the usage of the property.
+            </div> (Inherited from <a href="T_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase.htm">PreferencePropertyBase</a>.)</td></tr><tr data="public;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubproperty.gif" alt="Public property" title="Public property" /></td><td><a href="P_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1_Value.htm">Value</a></td><td><div class="summary">Gets or sets the value of the property.
+            A get request to this property will return the overridden value of a
+            preference property. That is, if the user has overridden the value
+            inherited from the user group, that inherited value is returned.
+            Otherwise, the group value is returned. The same way, group values
+            may override the values inherited from parent groups. If no value
+            can be found, neither at the group level nor at the user level, 
+            a default value is returned. The default value is passed to the  
+            constructors of this class, either as a value or a 
+            <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1_DefaultValueCalculatorCallback.htm">PreferenceProperty<span id="LSTDC3EBE1A_40"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_40?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTDC3EBE1A_41"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_41?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script><span id="LSTDC3EBE1A_42"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_42?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>DefaultValueCalculatorCallback</a>. If no default value 
+            exists, <span class="code">null</span> is returned for reference types, and 
+            <span class="code">0</span> is returned for value types.
+            <p>
+            Setting the property will only affect the user level value and 
+            override the inherited group value (if such exists). 
+            </p><p>
+            After setting or resetting the value of a preference property, Save() 
+            must be called on the owning preference to cause the property
+            to be persisted.
+            </p></div></td></tr><tr data="public;inherited;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubproperty.gif" alt="Public property" title="Public property" /></td><td><a href="P_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase_ValueType.htm">ValueType</a></td><td><div class="summary">Gets the type of the value of this property.
+            </div> (Inherited from <a href="T_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase.htm">PreferencePropertyBase</a>.)</td></tr></table><a href="#mainBody">Top</a><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Methods</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tr><th class="ps_iconColumn">
+								 
+							</th><th>Name</th><th>Description</th></tr><tr data="public;inherited;notNetfw;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><span class="nolink">Equals</span></td><td><div class="summary">Determines whether the specified object is equal to the current object.</div> (Inherited from <span class="nolink">Object</span>.)</td></tr><tr data="public;inherited;notNetfw;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><span class="nolink">GetHashCode</span></td><td><div class="summary">Serves as the default hash function.</div> (Inherited from <span class="nolink">Object</span>.)</td></tr><tr data="public;inherited;notNetfw;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><span class="nolink">GetType</span></td><td><div class="summary">Gets the <span class="nolink">Type</span> of the current instance.</div> (Inherited from <span class="nolink">Object</span>.)</td></tr><tr data="public;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1_OnValueChanged.htm">OnValueChanged</a></td><td><div class="summary">
+            Use this method to report changes that may have occurred inside of
+            an mutable property value. The <a href="M_Spotfire_Dxp_Framework_Preferences_PreferenceBase_Save.htm">Save<span id="LSTDC3EBE1A_43"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_43?cs=()|vb=|cpp=()|nu=()|fs=()");</script></a>
+            must be used to persist the changes.
+            </div></td></tr><tr data="public;inherited;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><a href="M_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase_Reset.htm">Reset</a></td><td><div class="summary">
+            Resets any value that may explicitly have been given to this property
+            on a user level basis through a call to 
+            <a href="P_Spotfire_Dxp_Framework_Preferences_PreferenceProperty_1_Value.htm">Value</a>. The effect of 
+            resetting a property is that when the Value of it is queried, either 
+            the group value or the default value will be returned.
+            </div> (Inherited from <a href="T_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase.htm">PreferencePropertyBase</a>.)</td></tr><tr data="public;inherited;notNetfw;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><span class="nolink">ToString</span></td><td><div class="summary">Returns a string that represents the current object.</div> (Inherited from <span class="nolink">Object</span>.)</td></tr><tr data="public;inherited;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /></td><td><a href="M_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase_UndoChanges.htm">UndoChanges</a></td><td><div class="summary">Undoes any changes that may have been to the value of this property 
+            since it was last saved.
+            </div> (Inherited from <a href="T_Spotfire_Dxp_Framework_Preferences_PreferencePropertyBase.htm">PreferencePropertyBase</a>.)</td></tr></table><a href="#mainBody">Top</a><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5, 14.4, 14.3, 14.2, 14.1, 14.0, 12.5, 12.4, 12.3, 12.2, 12.1<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Framework_Preferences.htm">Spotfire.Dxp.Framework.Preferences Namespace</a></div><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceBase.htm">Spotfire.Dxp.Framework.Preferences<span id="LSTDC3EBE1A_44"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_44?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>PreferenceBase</a></div><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceManager.htm">Spotfire.Dxp.Framework.Preferences<span id="LSTDC3EBE1A_45"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDC3EBE1A_45?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>PreferenceManager</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

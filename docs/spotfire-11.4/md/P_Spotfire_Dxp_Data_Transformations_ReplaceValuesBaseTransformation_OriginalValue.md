@@ -1,0 +1,27 @@
+# ReplaceValuesBaseTransformationOriginalValue Property
+
+| ReplaceValuesBaseTransformationOriginalValue Property | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Gets the original value.Namespace:[Spotfire.Dxp.Data.Transformations](N_Spotfire_Dxp_Data_Transformations.md)Assembly:Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public Object OriginalValue { get; }
+```
+
+##### Property Value
+Type:Object
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[ReplaceValuesBaseTransformation Class](T_Spotfire_Dxp_Data_Transformations_ReplaceValuesBaseTransformation.md)[Spotfire.Dxp.Data.Transformations Namespace](N_Spotfire_Dxp_Data_Transformations.md)

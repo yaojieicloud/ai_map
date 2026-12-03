@@ -1,0 +1,100 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>ProgressService.ExecuteWithProgress Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="ExecuteWithProgress method" />
+    <meta name="System.Keywords" content="ProgressService.ExecuteWithProgress method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Framework.ApplicationModel.ProgressService.ExecuteWithProgress" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Framework.ApplicationModel.ProgressService.ExecuteWithProgress(System.String,System.String,Spotfire.Dxp.Framework.ApplicationModel.ProgressOperation)" />
+    <meta name="Description" content="Creates a new object and executes the given top-level in the context of that progress." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.ApplicationModel" />
+    <meta name="file" content="M_Spotfire_Dxp_Framework_ApplicationModel_ProgressService_ExecuteWithProgress" />
+    <meta name="guid" content="M_Spotfire_Dxp_Framework_ApplicationModel_ProgressService_ExecuteWithProgress" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>ProgressService<span id="LSTC580EE7B_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTC580EE7B_0?cpp=::|nu=.");</script>ExecuteWithProgress Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+             Creates a new <span class="nolink">Progress</span> object and executes the given 
+             top-level <span class="parameter">operation</span> in the context of that
+             progress. 
+             </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Framework_ApplicationModel.htm">Spotfire.Dxp.Framework.ApplicationModel</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">ExecuteWithProgress</span>(
+	<span class="identifier">string</span> <span class="parameter">title</span>,
+	<span class="identifier">string</span> <span class="parameter">description</span>,
+	<span class="identifier">ProgressOperation</span> <span class="parameter">operation</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">title</span></dt><dd>Type: <span class="nolink">System<span id="LSTC580EE7B_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTC580EE7B_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />A user-friendly title for the progress. 
+             The title will be shown as the title of the progress. 
+             The title may not be <span class="code">null</span>.
+             </dd><dt><span class="parameter">description</span></dt><dd>Type: <span class="nolink">System<span id="LSTC580EE7B_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTC580EE7B_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />
+             A user-friendly description of what the operation performs. 
+             The description is shown in the first line of the progress.
+             The description may not be <span class="code">null</span>.
+             </dd><dt><span class="parameter">operation</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Framework_ApplicationModel_ProgressOperation.htm">Spotfire.Dxp.Framework.ApplicationModel<span id="LSTC580EE7B_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTC580EE7B_3?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>ProgressOperation</a><br />
+             The operation to run while the progress is active.
+             </dd></dl><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Exceptions</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><span class="nolink">ArgumentNullException</span></td><td>
+             If either <span class="parameter">title</span><span class="parameter">description</span>, 
+             or <span class="parameter">operation</span> is <span class="code">null</span>.
+             </td></tr><tr><td><a href="T_Spotfire_Dxp_Framework_ApplicationModel_ProgressCanceledException.htm">ProgressCanceledException</a></td><td>
+             If an ProgressCanceledException is thrown by the operation.
+             This occurs when the user cancels the operation using the progress
+             dialog.
+             </td></tr><tr><td><span class="nolink">TargetInvocationException</span></td><td>
+             If any other (unhandled) exception is thrown by the operation.
+             </td></tr><tr><td><span class="nolink">InvalidOperationException</span></td><td>
+             If a transaction on the document is in progress.
+             </td></tr><tr><td><span class="nolink">InvalidOperationException</span></td><td>
+             If a nested call to ExecuteWithProgress is being made.
+             </td></tr></table></div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Remarks</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+             The <span class="parameter">operation</span>  and all of its sub tasks might be run in a
+             worker thread depending on which type of application (Professional, Web Player)
+             that hosts the current Spotfire instance.
+             
+             Any dialogs that need to be shown during the <span class="parameter">operation</span> shall
+             be prompted using the <a href="T_Spotfire_Dxp_Framework_ApplicationModel_PromptService.htm">PromptService</a>. The PromptService requires
+             the dialog to be modal.
+            
+             <p>
+             Note that a call to this method is synchronous, that is,
+             the call will not return until the operation and all of its sub tasks
+             have finished, or if the user cancels the operation, or if an
+             unhandled exception causes the operation to be canceled.
+             </p><p>The created <span class="nolink">Progress</span> object is available through the
+             static property <span class="nolink">CurrentProgress</span>.
+             </p><p>This method may be called on a background thread created by the threading
+             framework in which case a background progress will be created.
+             </p><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5, 14.4, 14.3, 14.2, 14.1, 14.0, 12.5, 12.4, 12.3, 12.2, 12.1<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Framework_ApplicationModel_ProgressService.htm">ProgressService Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Framework_ApplicationModel.htm">Spotfire.Dxp.Framework.ApplicationModel Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Spotfire.Dxp.Application.Tools Namespace</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="Spotfire.Dxp.Application.Tools namespace" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Application.Tools" />
+    <meta name="Microsoft.Help.Id" content="N:Spotfire.Dxp.Application.Tools" />
+    <meta name="Description" content="The Spotfire.Dxp.Application.Tools namespace contains classes used in various tool contexts. The classes are normally instantiated from within the tools, and provide information for the current context that the tool is operating in." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Application.Tools" />
+    <meta name="file" content="N_Spotfire_Dxp_Application_Tools" />
+    <meta name="guid" content="N_Spotfire_Dxp_Application_Tools" />
+    
+    <link type="text/css" rel="stylesheet" href="../styles/highlight.css" />
+    <script type="text/javascript" src="../scripts/highlight.js"> </script>
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>Spotfire.Dxp.Application.Tools Namespace</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+                The <b>Spotfire.Dxp.Application.Tools</b> namespace contains classes used in various tool contexts.
+                <p>
+                    The classes are normally instantiated from within the tools, and provide information for the current context that the tool is operating in.
+                </p><p>
+                    The normal way of interacting with these classes is to provide them as the context for a custom tool:
+                    <div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EAAAABA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EAAAABA');return false;" title="Copy">Copy</a></div></div><div id="ID0EAAAABA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="highlight-keyword">public</span> <span class="highlight-keyword">sealed</span> <span class="highlight-keyword">class</span> MyTablePlotCellTool : CustomTool&lt;TablePlotCellContext&gt;
+{
+}</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EAAAABA");</script></p></div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Classes</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tr><th class="ps_iconColumn">
+					 
+				</th><th>Class</th><th>Description</th></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Tools_CopyCellValueContext.htm">CopyCellValueContext</a></td><td><div class="summary">
+            Represents a tool context class for cell values, which
+            contain a cell value, its <a href="P_Spotfire_Dxp_Application_Tools_CopyCellValueContext_DataType.htm">DataType</a> and its ContentType.
+            Custom tools using this class is used when a value is to be copied, i.e. on
+            the "Copy Cell" submenu in the table plot.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Tools_ExportResult.htm">ExportResult</a></td><td><div class="summary">
+            A container with the parts representing the result of an export tool.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Tools_ExportResultPart.htm">ExportResultPart</a></td><td><div class="summary">A part in an export result.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Tools_ExportTool.htm">ExportTool</a></td><td><div class="summary">
+            This is the base class for creating export tools. It provides the ability
+            to package export results and to perform asynchronous prompting. An export tool
+            always operates with the <a href="T_Spotfire_Dxp_Application_Document.htm">Document</a> as context.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Tools_ExportTool_1.htm">ExportTool<span id="LST772F5859_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST772F5859_0?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST772F5859_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST772F5859_1?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a></td><td><div class="summary">
+            This is the base class for creating export tools. It provides the ability
+            to package export results and to perform asynchronous prompting. 
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Tools_MapChartCoordinatesContext.htm">MapChartCoordinatesContext</a></td><td><div class="summary">
+            Represents a tool context class for the <a href="T_Spotfire_Dxp_Application_Visuals_Maps_MapChart.htm">MapChart</a>,
+            which contains information about the geographic coordinates
+            for the location a right click has been made on the map chart.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Tools_TablePlotCellContext.htm">TablePlotCellContext</a></td><td><div class="summary">
+            Represents a tool context class for the <a href="P_Spotfire_Dxp_Application_Tools_TablePlotCellContext_TablePlot.htm">TablePlot</a>, which
+            contains information about which row and column in the plot's data table
+            the tool is being launched for.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Tools_TablePlotColumnContext.htm">TablePlotColumnContext</a></td><td><div class="summary">
+            Represents a tool context class for the <a href="P_Spotfire_Dxp_Application_Tools_TablePlotColumnContext_TablePlot.htm">TablePlot</a>, which
+            contains information about which column in the plot's data table
+            the tool is being launched for.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Tools_ToolContextAttribute.htm">ToolContextAttribute</a></td><td><div class="summary">
+            Use this attribute to mark a class in order to enable tools to use it
+            as their context.
+            </div></td></tr></table></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

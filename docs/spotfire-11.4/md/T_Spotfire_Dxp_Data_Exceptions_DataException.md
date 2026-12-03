@@ -1,0 +1,69 @@
+# DataException Class
+
+| DataException Class | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Base class for exceptions that regards data in some way.
+## Inheritance Hierarchy
+
+---
+SystemObjectSystemExceptionSpotfire.Dxp.Data.ExceptionsDataException[Spotfire.Dxp.Data.ExceptionsDataFunctionExecutorException](T_Spotfire_Dxp_Data_Exceptions_DataFunctionExecutorException.md)[Spotfire.Dxp.Data.ExceptionsExpressionException](T_Spotfire_Dxp_Data_Exceptions_ExpressionException.md)[Spotfire.Dxp.Data.ExceptionsImportException](T_Spotfire_Dxp_Data_Exceptions_ImportException.md)Namespace:[Spotfire.Dxp.Data.Exceptions](N_Spotfire_Dxp_Data_Exceptions.md)Assembly:Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+[SerializableAttribute] public class DataException : Exception, ISerializable
+```
+
+The DataException type exposes the following members.
+
+## Properties
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | Data | Gets a collection of key/value pairs that provide additional user-defined information about the exception.(Inherited fromException.) |
+|   | HelpLink | Gets or sets a link to the help file associated with this exception.(Inherited fromException.) |
+|   | HResult | Gets or sets HRESULT, a coded numerical value that is assigned to a specific exception.(Inherited fromException.) |
+|   | InnerException | Gets the Exception instance that caused the current exception.(Inherited fromException.) |
+|   | Message | Gets a message that describes the current exception.(Inherited fromException.) |
+|   | Source | Gets or sets the name of the application or the object that causes the error.(Inherited fromException.) |
+|   | StackTrace | Gets a string representation of the immediate frames on the call stack.(Inherited fromException.) |
+|   | TargetSite | Gets the method that throws the current exception.(Inherited fromException.) |
+Top
+## Methods
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | Equals | Determines whether the specified Object is equal to the current Object.(Inherited fromObject.) |
+|   | Finalize | Allows an object to try to free resources and perform other cleanup operations before it is reclaimed by garbage collection.(Inherited fromObject.) |
+|   | GetBaseException | When overridden in a derived class, returns the Exception that is the root cause of one or more subsequent exceptions.(Inherited fromException.) |
+|   | GetHashCode | Serves as a hash function for a particular type.(Inherited fromObject.) |
+|   | [GetObjectData](M_Spotfire_Dxp_Data_Exceptions_DataException_GetObjectData.md) | Implements ISerializable.(OverridesExceptionGetObjectData(SerializationInfo, StreamingContext).) |
+|   | GetType | Gets the runtime type of the current instance.(Inherited fromException.) |
+|   | MemberwiseClone | Creates a shallow copy of the current Object.(Inherited fromObject.) |
+|   | ToString | Creates and returns a string representation of the current exception.(Inherited fromException.) |
+Top
+## Events
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | SerializeObjectState | Occurs when an exception is serialized to create an exception state object that contains serialized data about the exception.(Inherited fromException.) |
+Top
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Data.Exceptions Namespace](N_Spotfire_Dxp_Data_Exceptions.md)

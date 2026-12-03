@@ -1,0 +1,27 @@
+# DataFlowBuilderRemoveTransformation Method
+
+| DataFlowBuilderRemoveTransformation Method | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Removes the last added[DataTransformation](T_Spotfire_Dxp_Data_DataTransformation.md).Namespace:[Spotfire.Dxp.Data](N_Spotfire_Dxp_Data.md)Assembly:Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public bool RemoveTransformation()
+```
+
+##### Return Value
+Type:BooleanTrueif the last transformation was successfully removed; otherwiseFalse.
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[DataFlowBuilder Class](T_Spotfire_Dxp_Data_DataFlowBuilder.md)[Spotfire.Dxp.Data Namespace](N_Spotfire_Dxp_Data.md)

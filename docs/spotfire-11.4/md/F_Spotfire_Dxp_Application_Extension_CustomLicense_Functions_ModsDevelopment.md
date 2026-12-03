@@ -1,0 +1,27 @@
+# CustomLicenseFunctionsModsDevelopment Field
+
+| CustomLicenseFunctionsModsDevelopment Field | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+This feature must be enabled for users who should be allowed to develop visualization mods in Spotfire.Namespace:[Spotfire.Dxp.Application.Extension](N_Spotfire_Dxp_Application_Extension.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public static readonly LicensedFunction ModsDevelopment
+```
+
+##### Field Value
+Type:[LicensedFunction](T_Spotfire_Dxp_Framework_License_LicensedFunction.md)
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0
+## See Also
+
+---
+
+##### Reference
+[CustomLicenseFunctions Class](T_Spotfire_Dxp_Application_Extension_CustomLicense_Functions.md)[Spotfire.Dxp.Application.Extension Namespace](N_Spotfire_Dxp_Application_Extension.md)

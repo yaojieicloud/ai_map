@@ -1,0 +1,73 @@
+# ShapeSchemeEntryCollection Class
+
+| ShapeSchemeEntryCollection Class | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+
+Note: This API is now obsolete.
+Maps between categories and shapes.
+## Inheritance Hierarchy
+
+---
+SystemObjectNode[Spotfire.Dxp.Framework.DocumentModelDocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md)[Spotfire.Dxp.Framework.DocumentModelDocumentNodeKeyedCollectionBase](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2.md)[CategoryKey](T_Spotfire_Dxp_Application_Visuals_CategoryKey.md),[ShapeSchemeEntry](T_Spotfire_Dxp_Application_Visuals_ShapeSchemeEntry.md)Spotfire.Dxp.Application.VisualsShapeSchemeEntryCollectionNamespace:[Spotfire.Dxp.Application.Visuals](N_Spotfire_Dxp_Application_Visuals.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+[SerializableAttribute] [PersistenceVersionAttribute(10, 10)] [ObsoleteAttribute("This class is obsolete. Use ShapeMap instead.")] public sealed class ShapeSchemeEntryCollection : DocumentNodeKeyedCollectionBase<CategoryKey, ShapeSchemeEntry>
+```
+
+The ShapeSchemeEntryCollection type exposes the following members.
+
+## Properties
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [Context](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Context.md) | Gets the context of this node.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [Count](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2_Count.md) | Gets the count.(Inherited from[DocumentNodeKeyedCollectionBaseTKey, TNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2.md).) |
+|   | [IsAttached](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_IsAttached.md) | Gets a value indicating whether this node is attached.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [Item](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2_Item.md) | Gets the TNode at the specified index.(Inherited from[DocumentNodeKeyedCollectionBaseTKey, TNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2.md).) |
+|   | [Transactions](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Transactions.md) | Gets a collection of methods for executing transactions on the document.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+Top
+## Methods
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [Contains](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2_Contains.md) | Determines whether this DocumentNodeKeyedCollectionBaseTKey, TNode contains the specified node.(Inherited from[DocumentNodeKeyedCollectionBaseTKey, TNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2.md).) |
+|   | [GetEnumerator](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2_GetEnumerator.md) | Returns an enumerator that iterates through the collection.(Inherited from[DocumentNodeKeyedCollectionBaseTKey, TNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2.md).) |
+|   | GetType | Gets the Type of the current instance.(Inherited fromObject.) |
+|   | [IndexOf](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2_IndexOf.md) | Gets the index of the specified node, or -1 if the node is not contained in this instance.(Inherited from[DocumentNodeKeyedCollectionBaseTKey, TNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2.md).) |
+|   | [ToArray](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2_ToArray.md) | Copies the nodes of this DocumentNodeKeyedCollectionBaseTKey, TNode to a new array.(Inherited from[DocumentNodeKeyedCollectionBaseTKey, TNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2.md).) |
+|   | ToString | Returns a string that represents the current object.(Inherited fromObject.) |
+Top
+## Explicit Interface Implementations
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [IEnumerableGetEnumerator](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2_System_Collections_IEnumerable_GetEnumerator.md) | Returns an enumerator that iterates through this collection.(Inherited from[DocumentNodeKeyedCollectionBaseTKey, TNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNodeKeyedCollectionBase_2.md).) |
+|   | [INodeContextGetAncestorT](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_INodeContext_GetAncestor__1.md) | Implements GetAncestorT.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [INodeContextGetServiceT](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_INodeContext_GetService__1.md) | Implements GetServiceT.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [INodeContextIsDescendantOf](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_INodeContext_IsDescendantOf.md) | Implements IsDescendantOf(DocumentNode).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsBeginAggregatedTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_BeginAggregatedTransaction.md) | Implements BeginAggregatedTransaction.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsExecuteInvisibleTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_ExecuteInvisibleTransaction.md) | Implements ExecuteInvisibleTransaction(Executor).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsExecuteStickyTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_ExecuteStickyTransaction.md) | Implements ExecuteStickyTransaction(Guid, Executor).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsExecuteTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_ExecuteTransaction.md) | Implements ExecuteTransaction(Executor).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+Top
+## Version Information
+
+---
+
+##### 
+Obsolete (compiler warning) in 11.4Obsolete (compiler warning) in 11.3Obsolete (compiler warning) in 11.2Obsolete (compiler warning) in 11.1Obsolete (compiler warning) in 11.0Obsolete (compiler warning) in 10.10Obsolete (compiler warning) in 7.11
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Application.Visuals Namespace](N_Spotfire_Dxp_Application_Visuals.md)

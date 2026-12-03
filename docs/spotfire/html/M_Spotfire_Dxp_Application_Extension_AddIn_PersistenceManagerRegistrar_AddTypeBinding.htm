@@ -1,0 +1,93 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>AddIn.PersistenceManagerRegistrar.AddTypeBinding Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="AddTypeBinding method" />
+    <meta name="System.Keywords" content="AddIn.PersistenceManagerRegistrar.AddTypeBinding method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Application.Extension.AddIn.PersistenceManagerRegistrar.AddTypeBinding" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Application.Extension.AddIn.PersistenceManagerRegistrar.AddTypeBinding(System.String,System.String,System.Int32,System.Int32,System.Type)" />
+    <meta name="Description" content="Adds a binding of a type with the specified original assembly and type name. Use this method to add support for backwards compatibility with respect to removed types." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Application.Extension" />
+    <meta name="file" content="M_Spotfire_Dxp_Application_Extension_AddIn_PersistenceManagerRegistrar_AddTypeBinding" />
+    <meta name="guid" content="M_Spotfire_Dxp_Application_Extension_AddIn_PersistenceManagerRegistrar_AddTypeBinding" />
+    
+    <link type="text/css" rel="stylesheet" href="../styles/highlight.css" />
+    <script type="text/javascript" src="../scripts/highlight.js"> </script>
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>AddIn<span id="LSTF077B64F_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTF077B64F_0?cpp=::|nu=.");</script>PersistenceManagerRegistrar<span id="LSTF077B64F_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTF077B64F_1?cpp=::|nu=.");</script>AddTypeBinding Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Adds a binding of a type with the specified original assembly and type name. 
+            Use this method to add support for backwards compatibility with respect to removed types.
+            When an object with the specified specified original assembly and type, marked with a PersistenceVersion 
+            attribute less than the specified majorUpperVersion and minorUpperVersion, is encountered in the 
+            serialized format, an object of the specified boundType will be deserialized in place of the
+            original type.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Application_Extension.htm">Spotfire.Dxp.Application.Extension</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">AddTypeBinding</span>(
+	<span class="identifier">string</span> <span class="parameter">originalAssemblyName</span>,
+	<span class="identifier">string</span> <span class="parameter">originalTypeName</span>,
+	<span class="identifier">int</span> <span class="parameter">majorUpperVersion</span>,
+	<span class="identifier">int</span> <span class="parameter">minorUpperVersion</span>,
+	<span class="identifier">Type</span> <span class="parameter">boundType</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">originalAssemblyName</span></dt><dd>Type: <span class="nolink">System<span id="LSTF077B64F_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTF077B64F_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />Name of the original assembly.</dd><dt><span class="parameter">originalTypeName</span></dt><dd>Type: <span class="nolink">System<span id="LSTF077B64F_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTF077B64F_3?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />Name of the original type.</dd><dt><span class="parameter">majorUpperVersion</span></dt><dd>Type: <span class="nolink">System<span id="LSTF077B64F_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTF077B64F_4?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Int32</span><br />Used with minorVersion to specify when this binding shall apply.</dd><dt><span class="parameter">minorUpperVersion</span></dt><dd>Type: <span class="nolink">System<span id="LSTF077B64F_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTF077B64F_5?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Int32</span><br />The smallest minor version (within the specified majorVersion) 
+            of the specified original type for which  
+            this binding shall not apply.</dd><dt><span class="parameter">boundType</span></dt><dd>Type: <span class="nolink">System<span id="LSTF077B64F_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTF077B64F_6?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Type</span><br />The type that is to be bound to the specified original type.</dd></dl><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Examples</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Assume that type A is no longer available and has been replaced by type B. Also assume that the last 
+            PersistenceVersion of A was 1.7. To deserialize a 
+            document containing objects of type A as objects of type B, a call to 
+            PersistenceManager.AddTypeBinding() must be made. 
+            Typically, the call shall be made by an AddIn related to A and B.
+            <div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACABA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACABA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACABA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve">persistenceManager.AddTypeBinding(
+        <span class="highlight-literal">"The.Assembly.Name.Of.Type.A, Version=1.0.0.0, PublicKeyToken=094358714857..."</span>, 
+        <span class="highlight-literal">"Some.Namespace.A"</span>, 
+        <span class="highlight-number">1</span>, <span class="highlight-number">8</span>, <span class="highlight-keyword">typeof</span>(B));</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACABA");</script>
+            With the binding above, all occurences of type A in the serialized document will be replaced 
+            with type B, including uses as array element type and generic arguments. Thus a serialized List&lt;A&gt;
+            will deserialize as a List&lt;B&gt;.
+            
+            <p>
+            It is also possible to add bindings for generic types. Assume that the type Foo&lt;T&gt;
+            is no longer available and has been replaced by type Bar&lt;T&gt;. Also assume that the last 
+            PersistenceVersion of Foo&lt;T&gt; was 1.0. To deserialize a 
+            document containing objects of type Foo&lt;int&gt;, Foo&lt;string&gt;, etc., 
+            as objects of type Bar&lt;int&gt; and Bar&lt;string&gt;, a call to 
+            PersistenceManager.AddTypeBinding() must be made as follows: 
+            <div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EAAAABA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EAAAABA');return false;" title="Copy">Copy</a></div></div><div id="ID0EAAAABA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve">persistenceManager.AddTypeBinding(
+        <span class="highlight-literal">"The.Assembly.Name.Of.Type.Foo, Version=1.0.0.0, PublicKeyToken=094358714857..."</span>, 
+        <span class="highlight-literal">"Some.Namespace.Foo`1"</span>,  <span class="highlight-comment">// The "`1" syntax means "Generic type with one type argument". </span>
+        <span class="highlight-number">1</span>, <span class="highlight-number">1</span>, <span class="highlight-keyword">typeof</span>(Bar&lt;&gt;));</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EAAAABA");</script></p><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5, 14.4, 14.3, 14.2, 14.1, 14.0, 12.5, 12.4, 12.3, 12.2, 12.1<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Application_Extension_AddIn_PersistenceManagerRegistrar.htm">AddIn<span id="LSTF077B64F_7"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTF077B64F_7?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>PersistenceManagerRegistrar Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Application_Extension.htm">Spotfire.Dxp.Application.Extension Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

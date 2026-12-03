@@ -1,0 +1,86 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>BuiltInDataFunction.GeographicNearestNeighbors Field</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="GeographicNearestNeighbors field" />
+    <meta name="System.Keywords" content="BuiltInDataFunction.GeographicNearestNeighbors field" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Data.DataFunctions.BuiltInDataFunction.GeographicNearestNeighbors" />
+    <meta name="Microsoft.Help.Id" content="F:Spotfire.Dxp.Data.DataFunctions.BuiltInDataFunction.GeographicNearestNeighbors" />
+    <meta name="Description" content="A built-in data function for calculating nearest neighbors for a given set of points either within the set or with respect to a second set of points." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Data.DataFunctions" />
+    <meta name="file" content="F_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction_GeographicNearestNeighbors" />
+    <meta name="guid" content="F_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction_GeographicNearestNeighbors" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>BuiltInDataFunction<span id="LST33885C4C_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST33885C4C_0?cpp=::|nu=.");</script>GeographicNearestNeighbors Field</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+             A built-in data function for calculating nearest neighbors for a given set of points either within
+             the set or with respect to a second set of points.
+            
+             <p>
+             The function takes the following inputs:
+             <ol><li><strong>crs</strong> - A string or integer value containing a valid EPSG code (a value between 2000 and 32766),
+             or a known projection for the coordinate reference system of the input data.
+             <p>
+             Examples of known projections (case-insensitive):
+             <ul><li><span class="code">robinson</span></li><li><span class="code">winkel tripel</span></li><li><span class="code">web mercator</span></li><li><span class="code">gps</span></li><li><span class="code">wgs84</span></li></ul></p></li><li><strong>distance_metric</strong> - The method to use for calculating distances.
+             <p>
+             For the CRS WGS84 (standard latitude/longitude) the metric can have the following values:
+             <ul><li><span class="code">haversine</span> (the great circle distance)</li><li><span class="code">haversine_r</span> (modified with variable radius)</li><li><span class="code">geodesic</span> (most accurate but slowest)</li></ul></p><p>
+             For a projected CRS (for example, <span class="code">web mercator</span>) the only available metric is <span class="code">cartesian</span>.
+             </p></li><li><strong>point1_first_coordinate</strong> - A numeric column representing the first coordinate to express the point's location.
+             If the CRS is projected, this will be the X (easting) coordinate. If the CRS is geographic, this will be
+             the latitude of the point.</li><li><strong>point1_second_coordinate</strong> - A numeric column representing the second coordinate to express the point's location.
+             If the CRS is projected, this will be the Y (northing) coordinate. If the CRS is geographic, this will be
+             the longitude of the point.</li><li><strong>point1_id</strong> - An integer or string column identifying each point in the first set of coordinates.</li><li><strong>distance_unit</strong> - The unit to specify the calculated distances and buffer.
+             <p>
+             Allowed units (case-insensitive and including different spelling and abbreviations):
+             <ul><li><span class="code">meters</span></li><li><span class="code">km</span></li><li><span class="code">miles</span></li></ul></p></li><li><strong>distance_buffer</strong> - (Optional) A number indicating the maximum distance to return. It will be expressed in the selected
+             distance unit. Default is <span class="code">None</span>. If less than or equal to zero, it will be changed to <span class="code">None</span>
+             (that is, all distances will be returned).</li><li><strong>number_of_neighbors</strong> - (Optional) The number of nearest neighbors to return for each point. Default is 1.</li><li><strong>point2_first_coordinate</strong> - (Optional) A numeric column representing the first coordinate to express the point's location.
+             If the CRS is projected, this will be the X (easting) coordinate. If the CRS is geographic, this will be
+             the latitude of the point. Default is <span class="code">None</span>. Only specify this parameter if distances should be calculated
+             between two distinct data sets.</li><li><strong>point2_second_coordinate</strong> - (Optional) A numeric column representing the second coordinate to express the point's location.
+             If the CRS is projected, this will be the Y (northing) coordinate. If the CRS is geographic, this will be
+             the longitude of the point. Default is <span class="code">None</span>. Only specify this parameter if distances should be<br />calculated
+             between two distinct data sets.</li><li><strong>point2_id</strong> - (Optional) An integer or string column identifying each point in the first set of coordinates. Default
+             is <span class="code">None</span>. Only specify this parameter if distances should be calculated between two distinct data sets.
+             </li></ol></p><p>
+             Outputs:
+             <div class="tableSection"><table><tr><td>nearest_neighbors</td><td>A data table representing the nearest neighbor information.</td></tr></table></div></p></div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Data_DataFunctions.htm">Spotfire.Dxp.Data.DataFunctions</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">readonly</span> <span class="identifier">BuiltInDataFunction</span> <span class="identifier">GeographicNearestNeighbors</span></pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Field Value</h4>Type: <a href="T_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction.htm">BuiltInDataFunction</a><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 14.5<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction.htm">BuiltInDataFunction Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Data_DataFunctions.htm">Spotfire.Dxp.Data.DataFunctions Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

@@ -1,0 +1,41 @@
+# VirtualColumnProducerOnConfigure Method
+
+| VirtualColumnProducerOnConfigure Method | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+This method is called when this node is attached (added to) to the document for the first time.
+
+            This method is not called at undo or redo.
+
+            The purpose of the method is to allow a node to configure itself depending on the
+
+            surrounding document. It may especially configure itself with respect to the DataManager.
+
+            The node may modify its undoable state. These modifications will not be recorded on the undo
+
+            stack.
+
+            The node has an owner and can lookup services.
+
+            The owner of the node has been configured when this method is called but the children of the node have not been configured yet.
+
+            Make sure to callbase.OnConfigure()at the start of the overriding method.Namespace:[Spotfire.Dxp.Data.VirtualColumns](N_Spotfire_Dxp_Data_VirtualColumns.md)Assembly:Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+protected override void OnConfigure()
+```
+
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[VirtualColumnProducer Class](T_Spotfire_Dxp_Data_VirtualColumns_VirtualColumnProducer.md)[Spotfire.Dxp.Data.VirtualColumns Namespace](N_Spotfire_Dxp_Data_VirtualColumns.md)

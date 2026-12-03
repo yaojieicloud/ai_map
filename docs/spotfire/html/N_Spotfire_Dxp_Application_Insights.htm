@@ -1,0 +1,127 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Spotfire.Dxp.Application.Insights Namespace</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="Spotfire.Dxp.Application.Insights namespace" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Application.Insights" />
+    <meta name="Microsoft.Help.Id" content="N:Spotfire.Dxp.Application.Insights" />
+    <meta name="Description" content=" " />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Application.Insights" />
+    <meta name="file" content="N_Spotfire_Dxp_Application_Insights" />
+    <meta name="guid" content="N_Spotfire_Dxp_Application_Insights" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>Spotfire.Dxp.Application.Insights Namespace</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary"> </div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Classes</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tr><th class="ps_iconColumn">
+					 
+				</th><th>Class</th><th>Description</th></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_ActionInsight.htm">ActionInsight</a></td><td><div class="summary">
+            Represents an insight with a delegate action that is invoked on the application thread
+            when the user selects it. This is the C# extension API counterpart to <a href="T_Spotfire_Dxp_Application_Insights_ActionModInsight.htm">ActionModInsight</a>,
+            which is used by action mods.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_ActionInsightBase.htm">ActionInsightBase</a></td><td><div class="summary">
+            Base class for agent findings that the panel presents directly as a card with a title, explanation,
+            and optional image. Most subclasses execute an action when the user selects them (see
+            <a href="T_Spotfire_Dxp_Application_Insights_ActionInsight.htm">ActionInsight</a> and <a href="T_Spotfire_Dxp_Application_Insights_ActionModInsight.htm">ActionModInsight</a>); <a href="T_Spotfire_Dxp_Application_Insights_TextInsight.htm">TextInsight</a> is purely
+            informational and has no action.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_ActionModInsight.htm">ActionModInsight</a></td><td><div class="summary">
+            Represents an insight produced by an agent in an action mod.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_AgentInsight.htm">AgentInsight</a></td><td><div class="summary">
+            Base class for insights produced by AI-powered insight agents. These insights typically execute actions when
+            selected by the user.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_DocumentInsightAgent.htm">DocumentInsightAgent</a></td><td><div class="summary">
+            Defines the contract for a custom insight agent that analyzes the analysis as a whole.
+            Implementations run in a background thread with asynchronous progress and operate
+            on a document snapshot provided by the <a href="T_Spotfire_Dxp_Application_Insights_DocumentInsightAgentContext.htm">DocumentInsightAgentContext</a>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_DocumentInsightAgentContext.htm">DocumentInsightAgentContext</a></td><td><div class="summary">
+            Provides the execution context for a <a href="T_Spotfire_Dxp_Application_Insights_DocumentInsightAgent.htm">DocumentInsightAgent</a>.
+            The context is created inside a snapshot read callback, so all document node
+            properties are snapshot nodes that can be accessed directly without additional
+            snapshot reads.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_DocumentInsightAgentFactory.htm">DocumentInsightAgentFactory</a></td><td><div class="summary">
+            Factory class for document insight agents.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_InsightAgent.htm">InsightAgent</a></td><td><div class="summary">
+            Abstract base class for all insight agents. An insight agent discovers insights
+            from document data and returns them to the user.
+            <p />
+            Do not use this class directly, instead use <a href="T_Spotfire_Dxp_Application_Extension_CustomMarkingInsightAgent.htm">CustomMarkingInsightAgent</a>,
+            <a href="T_Spotfire_Dxp_Application_Extension_CustomVisualInsightAgent.htm">CustomVisualInsightAgent</a> or <a href="T_Spotfire_Dxp_Application_Extension_CustomDocumentInsightAgent.htm">CustomDocumentInsightAgent</a>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_InsightAgentFactory.htm">InsightAgentFactory</a></td><td><div class="summary">
+            Abstract base factory class for insight agents.
+            <p />
+            Do not use this class directly, instead use <a href="T_Spotfire_Dxp_Application_Extension_CustomMarkingInsightAgentFactory_1.htm">CustomMarkingInsightAgentFactory<span id="LST25FBA964_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST25FBA964_0?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST25FBA964_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST25FBA964_1?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a>,
+            <a href="T_Spotfire_Dxp_Application_Extension_CustomVisualInsightAgentFactory_1.htm">CustomVisualInsightAgentFactory<span id="LST25FBA964_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST25FBA964_2?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST25FBA964_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST25FBA964_3?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a> or <a href="T_Spotfire_Dxp_Application_Extension_CustomDocumentInsightAgentFactory_1.htm">CustomDocumentInsightAgentFactory<span id="LST25FBA964_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST25FBA964_4?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST25FBA964_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST25FBA964_5?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_InsightBase.htm">InsightBase</a></td><td><div class="summary">
+            Common interface for all insight results, whether produced by classic insight modules
+            or by AI-powered insight agents.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_InsightImage.htm">InsightImage</a></td><td><div class="summary">
+            Contains settings for the image or icon to show for an insight.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_MarkingInsightAgent.htm">MarkingInsightAgent</a></td><td><div class="summary">
+            Defines the contract for a custom insight agent that analyzes marked data.
+            Implementations run in a background thread with asynchronous progress and operate
+            on a document snapshot provided by the <a href="T_Spotfire_Dxp_Application_Insights_MarkingInsightAgentContext.htm">MarkingInsightAgentContext</a>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_MarkingInsightAgentContext.htm">MarkingInsightAgentContext</a></td><td><div class="summary">
+            Provides the execution context for a <a href="T_Spotfire_Dxp_Application_Insights_MarkingInsightAgent.htm">MarkingInsightAgent</a>.
+            The context is created inside a snapshot read callback, so all document node
+            properties are snapshot nodes that can be accessed directly without additional
+            snapshot reads.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_MarkingInsightAgentFactory.htm">MarkingInsightAgentFactory</a></td><td><div class="summary">
+            Factory class for marking insight agents.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_TextInsight.htm">TextInsight</a></td><td><div class="summary">
+            Represents an informational finding that presents text only and has no action to apply. Unlike
+            <a href="T_Spotfire_Dxp_Application_Insights_ActionInsight.htm">ActionInsight</a> and <a href="T_Spotfire_Dxp_Application_Insights_ActionModInsight.htm">ActionModInsight</a> it is not interactive: the panel
+            renders its title and explanation as plain text, without a hover effect, pointer cursor, tooltip,
+            or click-to-apply behaviour. It may still carry a static <a href="T_Spotfire_Dxp_Application_Insights_InsightImage.htm">InsightImage</a> icon as a visual
+            cue (for example to highlight a pattern). Use it for findings that report an answer (for example a
+            how-to or documentation answer) rather than a change to the document.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_UserInteraction.htm">UserInteraction</a></td><td><div class="summary">
+            Provides methods for an insight agent to interact with the user, including reporting progress and prompting for input.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_UserQuestionOption.htm">UserQuestionOption</a></td><td><div class="summary">
+            Option to present to the user when prompting via <a href="T_Spotfire_Dxp_Application_Insights_UserInteraction.htm">UserInteraction</a>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_VisualInsightAgent.htm">VisualInsightAgent</a></td><td><div class="summary">
+            Defines the contract for a custom insight agent that analyzes a visualization.
+            Implementations run in a background thread with asynchronous progress and operate
+            on a document snapshot provided by the <a href="T_Spotfire_Dxp_Application_Insights_VisualInsightAgentContext.htm">VisualInsightAgentContext</a>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_VisualInsightAgentContext.htm">VisualInsightAgentContext</a></td><td><div class="summary">
+            Provides the execution context for a <a href="T_Spotfire_Dxp_Application_Insights_VisualInsightAgent.htm">VisualInsightAgent</a>.
+            The context is created inside a snapshot read callback, so all document node
+            properties are snapshot nodes that can be accessed directly without additional
+            snapshot reads.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_VisualInsightAgentFactory.htm">VisualInsightAgentFactory</a></td><td><div class="summary">
+            Factory class for visual insight agents.
+            </div></td></tr></table><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Enumerations</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="enumerationList"><tr><th class="ps_iconColumn">
+					 
+				</th><th>Enumeration</th><th>Description</th></tr><tr data="enumeration; public"><td><img src="../icons/pubenumeration.gif" alt="Public enumeration" title="Public enumeration" /></td><td><a href="T_Spotfire_Dxp_Application_Insights_InsightImageType.htm">InsightImageType</a></td><td><div class="summary">
+            Defines the types of images that can be shown for an insight.
+            </div></td></tr></table></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

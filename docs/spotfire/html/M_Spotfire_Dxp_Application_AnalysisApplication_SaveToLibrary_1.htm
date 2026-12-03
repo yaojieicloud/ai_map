@@ -1,0 +1,86 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>AnalysisApplication.SaveToLibrary Method (String, String, String, String)</title>
+    <meta name="Language" content="en-us" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Application.AnalysisApplication.SaveToLibrary(System.String,System.String,System.String,System.String)" />
+    <meta name="Description" content="Saves the current document in the Spotfire Server Library." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Application" />
+    <meta name="file" content="M_Spotfire_Dxp_Application_AnalysisApplication_SaveToLibrary_1" />
+    <meta name="guid" content="M_Spotfire_Dxp_Application_AnalysisApplication_SaveToLibrary_1" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>AnalysisApplication<span id="LSTA06FE403_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTA06FE403_0?cpp=::|nu=.");</script>SaveToLibrary Method (String, String, String, String)</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <p><strong>Note: This API is now obsolete.</strong></p><div class="summary">
+            Saves the current document in the Spotfire Server Library.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Application.htm">Spotfire.Dxp.Application</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve">[<span class="identifier">ObsoleteAttribute</span>("Use Save() or SaveAs(LibraryItem, ...) instead.")]
+<span class="keyword">public</span> <span class="identifier">bool</span> <span class="identifier">SaveToLibrary</span>(
+	<span class="identifier">string</span> <span class="parameter">path</span>,
+	<span class="identifier">string</span> <span class="parameter">name</span>,
+	<span class="identifier">string</span> <span class="parameter">description</span>,
+	<span class="identifier">string</span> <span class="parameter">keywords</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">path</span></dt><dd>Type: <span class="nolink">System<span id="LSTA06FE403_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTA06FE403_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />The parent path in which the file shall be created. 
+            The parent type must be a Section or a Folder.</dd><dt><span class="parameter">name</span></dt><dd>Type: <span class="nolink">System<span id="LSTA06FE403_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTA06FE403_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />The name of the document to store in the library. 
+            Must be a name that is unique for an Analysis file with the given 
+            <span class="parameter">path</span>.</dd><dt><span class="parameter">description</span></dt><dd>Type: <span class="nolink">System<span id="LSTA06FE403_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTA06FE403_3?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />A brief description of the analysis.</dd><dt><span class="parameter">keywords</span></dt><dd>Type: <span class="nolink">System<span id="LSTA06FE403_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTA06FE403_4?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />Searchable keywords for the analysis.</dd></dl><h4 class="subHeading">Return Value</h4>Type: <span class="nolink">Boolean</span><br /><span class="code">true</span> if the document was successfully saved.
+            <div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Exceptions</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><span class="nolink">InvalidOperationException</span></td><td>
+            This method is not called from the application main thread.
+            </td></tr><tr><td><span class="nolink">ArgumentNullException</span></td><td>
+            Any of the parameters are <span class="code">null</span>.</td></tr><tr><td><span class="nolink">ArgumentException</span></td><td><span class="parameter">name</span> is 
+            an empty string.</td></tr><tr><td><a href="T_Spotfire_Dxp_Framework_Library_LibraryException.htm">LibraryException</a></td><td>
+            there already exist an Analysis document with the same name at the 
+            same path in the Library.<br />
+            -or-<br />
+            the <span class="parameter">path</span> is not a valid folder or section.<br />
+            -or-<br />
+            the <span class="parameter">name</span> is greater than 50 characters or 
+            contains invalid characters.<br />
+            -or-<br />
+            there exists a library entry with the given <span class="parameter">name</span>.<br />
+            -or-<br />
+            a communication error occurs when saving the document in the Library.
+            </td></tr><tr><td><span class="nolink">NotSupportedException</span></td><td>
+            This method is called in the Spotfire Web Player.
+            </td></tr></table></div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Remarks</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This operation is not executed with progress, that is, no progress
+            dialog is shown while the current document is being uploaded and
+            saved in the library.
+            <p>
+            This method is not supported in the Spotfire Web Player. Calling it there will cause a 
+            <span class="nolink">NotSupportedException</span> to be thrown.
+            </p><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Obsolete (compiler warning) in 15.1<br />Obsolete (compiler warning) in 15.0<br />Obsolete (compiler warning) in 14.8<br />Obsolete (compiler warning) in 14.7<br />Obsolete (compiler warning) in 14.6<br />Obsolete (compiler warning) in 14.5<br />Obsolete (compiler warning) in 14.4<br />Obsolete (compiler warning) in 14.3<br />Obsolete (compiler warning) in 14.2<br />Obsolete (compiler warning) in 14.1<br />Obsolete (compiler warning) in 14.0<br />Obsolete (compiler warning) in 12.5<br />Obsolete (compiler warning) in 12.4<br />Obsolete (compiler warning) in 12.3<br />Obsolete (compiler warning) in 12.2<br />Obsolete (compiler warning) in 12.1<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Application_AnalysisApplication.htm">AnalysisApplication Class</a></div><div class="seeAlsoStyle"><a href="Overload_Spotfire_Dxp_Application_AnalysisApplication_SaveToLibrary.htm">SaveToLibrary Overload</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Application.htm">Spotfire.Dxp.Application Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

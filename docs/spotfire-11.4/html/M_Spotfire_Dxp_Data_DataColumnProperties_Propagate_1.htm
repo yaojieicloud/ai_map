@@ -1,0 +1,68 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>DataColumnProperties.Propagate Method (ImportContext, Boolean, IDataFormatter, DataType)</title>
+    <meta name="Language" content="en-us" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Data.DataColumnProperties.Propagate(Spotfire.Dxp.Data.Import.ImportContext,System.Boolean,Spotfire.Dxp.Data.Formatters.IDataFormatter,Spotfire.Dxp.Data.DataType)" />
+    <meta name="Description" content="Create a new collection of column properties where all the properties that are defined in the with the IsPropagated are forwarded." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Data" />
+    <meta name="file" content="M_Spotfire_Dxp_Data_DataColumnProperties_Propagate_1" />
+    <meta name="guid" content="M_Spotfire_Dxp_Data_DataColumnProperties_Propagate_1" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>DataColumnProperties<span id="LST41EC373F_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST41EC373F_0?cpp=::|nu=.");</script>Propagate Method (ImportContext, Boolean, IDataFormatter, DataType)</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 11.4 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">Create a new collection of column properties where all the
+            properties that are defined in the <a href="T_Spotfire_Dxp_Data_DataPropertyRegistry.htm">DataPropertyRegistry</a>
+            with the <a href="T_Spotfire_Dxp_Data_DataPropertyAttributes.htm">DataPropertyAttributes</a><b>IsPropagated</b> are forwarded.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Data.htm">Spotfire.Dxp.Data</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 51.0.16121.3915 (51.0.16121.3915)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">DataColumnProperties</span> <span class="identifier">Propagate</span>(
+	<span class="identifier">ImportContext</span> <span class="parameter">importContext</span>,
+	<span class="identifier">bool</span> <span class="parameter">propagateUnknownProperties</span>,
+	<span class="identifier">IDataFormatter</span> <span class="parameter">suggestedFormatter</span>,
+	<span class="identifier">DataType</span> <span class="parameter">resultType</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">importContext</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Data_Import_ImportContext.htm">Spotfire.Dxp.Data.Import<span id="LST41EC373F_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST41EC373F_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>ImportContext</a><br />The import context.</dd><dt><span class="parameter">propagateUnknownProperties</span></dt><dd>Type: <span class="nolink">System<span id="LST41EC373F_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST41EC373F_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Boolean</span><br />A setting which defined if properties that
+            are not defined in the <a href="T_Spotfire_Dxp_Data_DataPropertyRegistry.htm">DataPropertyRegistry</a> should be propagated.
+            </dd><dt><span class="parameter">suggestedFormatter</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Data_Formatters_IDataFormatter.htm">Spotfire.Dxp.Data.Formatters<span id="LST41EC373F_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST41EC373F_3?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>IDataFormatter</a><br />The suggested <a href="T_Spotfire_Dxp_Data_Formatters_IDataFormatter.htm">IDataFormatter</a> for
+            the resulting property collection.</dd><dt><span class="parameter">resultType</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Data_DataType.htm">Spotfire.Dxp.Data<span id="LST41EC373F_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST41EC373F_4?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>DataType</a><br />The <a href="P_Spotfire_Dxp_Data_DataColumnProperties_DataType.htm">DataType</a> that should be used for the
+            resulting property collection.</dd></dl><h4 class="subHeading">Return Value</h4>Type: <a href="T_Spotfire_Dxp_Data_DataColumnProperties.htm">DataColumnProperties</a><br />A new collection of properties where the propagatable properties are
+            propagated.<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Exceptions</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><span class="nolink">ArgumentNullException</span></td><td><span class="parameter">importContext</span> is <span class="code">null.</span><br />
+            -or-<br /><span class="parameter">suggestedFormatter</span> is <span class="code">null.</span><br />
+            -or-<br /><span class="parameter">resultType</span> is <span class="code">null</span>.</td></tr></table></div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Remarks</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>The <span class="parameter">suggestedFormatter</span> is just a suggestion and heuristics
+            are applied to determine if the <span class="parameter">suggestedFormatter</span> or the original
+            formatter should be used. If a specific formatter should be set then set this formatter
+            after the propagation has been done.
+            <div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Data_DataColumnProperties.htm">DataColumnProperties Class</a></div><div class="seeAlsoStyle"><a href="Overload_Spotfire_Dxp_Data_DataColumnProperties_Propagate.htm">Propagate Overload</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Data.htm">Spotfire.Dxp.Data Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/22/2021.<p><a href="http://www.tibco.com" target="_blank">©2021 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+# VisualizationRelationsResetPreferred Method
+
+| VisualizationRelationsResetPreferred Method | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Reset the preferred column relation and use the default column relation instead.Namespace:[Spotfire.Dxp.Application.Visuals](N_Spotfire_Dxp_Application_Visuals.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public void ResetPreferred( ColumnRelation relation )
+```
+
+##### Parameters
+relationType:[Spotfire.Dxp.DataColumnRelation](T_Spotfire_Dxp_Data_ColumnRelation.md)The column relation to reset to default.
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[VisualizationRelations Class](T_Spotfire_Dxp_Application_Visuals_VisualizationRelations.md)[Spotfire.Dxp.Application.Visuals Namespace](N_Spotfire_Dxp_Application_Visuals.md)

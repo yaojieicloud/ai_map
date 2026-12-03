@@ -1,0 +1,64 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>ValueRendererFactory.GetRendererMatchCore Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="GetRendererMatchCore method" />
+    <meta name="System.Keywords" content="ValueRendererFactory.GetRendererMatchCore method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Application.Extension.ValueRendererFactory.GetRendererMatchCore" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Application.Extension.ValueRendererFactory.GetRendererMatchCore(Spotfire.Dxp.Data.DataValueProperties)" />
+    <meta name="Description" content="Override this method to indicate whether the created value renderer can support the specified content type and data type." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Application.Extension" />
+    <meta name="file" content="M_Spotfire_Dxp_Application_Extension_ValueRendererFactory_GetRendererMatchCore" />
+    <meta name="guid" content="M_Spotfire_Dxp_Application_Extension_ValueRendererFactory_GetRendererMatchCore" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>ValueRendererFactory<span id="LSTEA58FE7F_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEA58FE7F_0?cpp=::|nu=.");</script>GetRendererMatchCore Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">Override this method to indicate whether the created value renderer
+            can support the specified content type and data type.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Application_Extension.htm">Spotfire.Dxp.Application.Extension</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">protected</span> <span class="keyword">abstract</span> <span class="identifier">float</span> <span class="identifier">GetRendererMatchCore</span>(
+	<span class="identifier">DataValueProperties</span> <span class="parameter">dataValueProperties</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">dataValueProperties</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Data_DataValueProperties.htm">Spotfire.Dxp.Data<span id="LSTEA58FE7F_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEA58FE7F_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>DataValueProperties</a><br />Properties for the values that will
+            be rendered. (Content type and data type.)</dd></dl><h4 class="subHeading">Return Value</h4>Type: <span class="nolink">Single</span><br />A floating point value between 0 and 100 inclusively, indicating how 
+            well the specified content type and data type are supported.
+            <p><ul><li>100 = this factory produces renderers which are a perfect match for this content type and data type</li><li>75 = returned by the built-in bitmap and link renderer (if appropriate)</li><li>50 = returned by the built-in default renderer, regardless of content type or data type</li><li>25 = value returned by built-in renderers, if the content type and
+            data type may be rendered, but the renderer isn't particularly well
+            suited</li><li>0 = the content type/data type is not supported</li></ul>
+            For example, a custom image renderer which is better suited than the built-in Bitmap
+            renderer for rendering a certain content type should return a value higher than 75.0f.
+            </p><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5, 14.4, 14.3, 14.2, 14.1, 14.0, 12.5, 12.4, 12.3, 12.2, 12.1<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Application_Extension_ValueRendererFactory.htm">ValueRendererFactory Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Application_Extension.htm">Spotfire.Dxp.Application.Extension Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

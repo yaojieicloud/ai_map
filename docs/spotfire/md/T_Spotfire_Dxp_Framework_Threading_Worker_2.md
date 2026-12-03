@@ -1,0 +1,62 @@
+# WorkerTModel, TItem Class
+
+| WorkerTModel, TItem Class | Spotfire 15.1 API Reference |
+| --- | --- |
+Generic base class for workers.
+
+            To create a custom worker, inherit fromCustomWorkerand implement eitherDoWorkCoreorDoBatchWorkCore
+## Inheritance Hierarchy
+
+---
+SystemObject[Spotfire.Dxp.Framework.ThreadingWorker](T_Spotfire_Dxp_Framework_Threading_Worker.md)Spotfire.Dxp.Framework.ThreadingWorkerTModel, TItem[Spotfire.Dxp.Application.ExtensionCustomWorkerTModel, TItem](T_Spotfire_Dxp_Application_Extension_CustomWorker_2.md)[Spotfire.Dxp.Data.VirtualColumnsVirtualValueWorkerTModel](T_Spotfire_Dxp_Data_VirtualColumns_VirtualValueWorker_1.md)Namespace:[Spotfire.Dxp.Framework.Threading](N_Spotfire_Dxp_Framework_Threading.md)Assembly:Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 72.0.22513.4690 (72.0.22513.4690)
+## Syntax
+
+---
+C#
+```csharp
+public abstract class Worker<TModel, TItem> : Worker where TModel : DocumentNode where TItem : WorkItem
+```
+
+##### Type Parameters
+TModelWorkerModel type.TItemWorkItem type.
+The WorkerTModel, TItem type exposes the following members.
+
+## Properties
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [MaxBatchSize](P_Spotfire_Dxp_Framework_Threading_Worker_MaxBatchSize.md) | Gets or sets the maximum batch size. The default value is 1.(Inherited from[Worker](T_Spotfire_Dxp_Framework_Threading_Worker.md).) |
+Top
+## Methods
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [Cancel](M_Spotfire_Dxp_Framework_Threading_Worker_2_Cancel.md) | Cancel the work item. |
+|   | [CreateBatchPredicateCore](M_Spotfire_Dxp_Framework_Threading_Worker_2_CreateBatchPredicateCore.md) | Override to customize how work items are selected for batch work. The default implementation returns null, which selects all work items. |
+|   | [Dispose](M_Spotfire_Dxp_Framework_Threading_Worker_Dispose.md) | Override this method to clean up resources.(Inherited from[Worker](T_Spotfire_Dxp_Framework_Threading_Worker.md).) |
+|   | [DoBatchWorkCore](M_Spotfire_Dxp_Framework_Threading_Worker_2_DoBatchWorkCore.md) | Override this method to handle a batch of work items at a time. You must call ReturnItem for each work item in the batch. The default implementation calls DoWorkCore(TModel, TItem) followed by ReturnItem for each work item. |
+|   | [DoWorkCore](M_Spotfire_Dxp_Framework_Threading_Worker_2_DoWorkCore.md) | Override this method to handle a single work item at a time. This method is called by DoBatchWorkCore. The default implementation does nothing. |
+|   | Equals | Determines whether the specified object is equal to the current object.(Inherited fromObject.) |
+|   | Finalize | Allows an object to try to free resources and perform other cleanup operations before it is reclaimed by garbage collection.(Inherited fromObject.) |
+|   | GetHashCode | Serves as the default hash function.(Inherited fromObject.) |
+|   | [GetServiceTService](M_Spotfire_Dxp_Framework_Threading_Worker_2_GetService__1.md) | Gets the service of the given type. This method provides access to services on the analysis application level and upwards. |
+|   | GetType | Gets the Type of the current instance.(Inherited fromObject.) |
+|   | MemberwiseClone | Creates a shallow copy of the current Object.(Inherited fromObject.) |
+|   | ToString | Returns a string that represents the current object.(Inherited fromObject.) |
+Top
+## Version Information
+
+---
+
+##### 
+Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5, 14.4, 14.3, 14.2, 14.1, 14.0, 12.5, 12.4, 12.3, 12.2, 12.1
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Framework.Threading Namespace](N_Spotfire_Dxp_Framework_Threading.md)[WorkerTModel, TItemDoWorkCore(TModel, TItem)](M_Spotfire_Dxp_Framework_Threading_Worker_2_DoWorkCore.md)[WorkerTModel, TItemDoBatchWorkCore(IListTItem)](M_Spotfire_Dxp_Framework_Threading_Worker_2_DoBatchWorkCore.md)

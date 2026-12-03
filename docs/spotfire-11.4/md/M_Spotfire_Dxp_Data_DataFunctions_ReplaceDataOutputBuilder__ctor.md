@@ -1,0 +1,27 @@
+# ReplaceDataOutputBuilder Constructor
+
+| ReplaceDataOutputBuilder Constructor | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Initializes a new instance of the[ReplaceDataOutputBuilder](T_Spotfire_Dxp_Data_DataFunctions_ReplaceDataOutputBuilder.md)class.Namespace:[Spotfire.Dxp.Data.DataFunctions](N_Spotfire_Dxp_Data_DataFunctions.md)Assembly:Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public ReplaceDataOutputBuilder( DataTable dataTable )
+```
+
+##### Parameters
+dataTableType:[Spotfire.Dxp.DataDataTable](T_Spotfire_Dxp_Data_DataTable.md)The datatable to replace.
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[ReplaceDataOutputBuilder Class](T_Spotfire_Dxp_Data_DataFunctions_ReplaceDataOutputBuilder.md)[Spotfire.Dxp.Data.DataFunctions Namespace](N_Spotfire_Dxp_Data_DataFunctions.md)

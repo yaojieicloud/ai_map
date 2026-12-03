@@ -1,0 +1,82 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>BuiltInDataFunction.TimeSeriesSmoothing Field</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="TimeSeriesSmoothing field" />
+    <meta name="System.Keywords" content="BuiltInDataFunction.TimeSeriesSmoothing field" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Data.DataFunctions.BuiltInDataFunction.TimeSeriesSmoothing" />
+    <meta name="Microsoft.Help.Id" content="F:Spotfire.Dxp.Data.DataFunctions.BuiltInDataFunction.TimeSeriesSmoothing" />
+    <meta name="Description" content="A built-in data function for smoothing time series data. The function takes the following inputs: measurement_colThe measurement column for which to calculate the smoothing. Any numerical data type can be used." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Data.DataFunctions" />
+    <meta name="file" content="F_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction_TimeSeriesSmoothing" />
+    <meta name="guid" content="F_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction_TimeSeriesSmoothing" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>BuiltInDataFunction<span id="LST14595C9E_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST14595C9E_0?cpp=::|nu=.");</script>TimeSeriesSmoothing Field</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+             A built-in data function for smoothing time series data.
+            
+             <p>
+             The function takes the following inputs:
+             <ol><li><strong>measurement_col</strong> - The measurement column for which to calculate the smoothing. Any numerical data type can be used.
+             </li><li><strong>smoother</strong> - (Optional) The smoothing method to apply. Can be either <span class="code">Supersmoother</span> (default), <span class="code">LOESS</span>,
+             or <span class="code">Exponential</span>. The input is case insensitive.
+             <p><div class="tableSection"><table><tr><td>Supersmoother</td><td>
+             Friedman's supersmoother is an extension of the LOESS method, designed to produce a smooth curve that captures
+             both the underlying trend and the fluctuations in the data.</td></tr><tr><td>LOESS</td><td>
+             Locally Estimated Scatterplot Smoothing (LOESS) is often used when the time series has non-linear patterns or is
+             sensitive to outliers. It can capture these patterns and reduce the impact of outliers on the smoothed line.
+             </td></tr><tr><td>Exponential</td><td>
+             Simple exponential smoothing is used for smoothing time series data without a clear trend or seasonality,
+             particularly for data with much noise or random fluctuations.</td></tr></table></div></p></li><li><strong>smoothing_level</strong> - (Optional) The smoothing level for the selected smoothing method. The smoothing level has different
+             meanings for the various methods.
+             <p><div class="tableSection"><table><tr><td>Supersmoother</td><td>
+             The alpha value. It must be a real value between 0 and 1. A value of 0 corresponds to no smoothing and a value of
+             1 corresponds to the maximum smoothing. If nothing is specified, the alpha is determined automatically.
+             </td></tr><tr><td>LOESS</td><td>
+             The span value. Either the proportion of data points to use for each local fit (a real number between 0-1), or the
+             explicit number of data points to use (an integer larger than 1). Default is <span class="code">0.25</span>.
+             </td></tr><tr><td>Exponential</td><td>
+             The smoothing level. A high value gives more weight to the most recent observation and produces a smoother curve.
+             A low value gives less weight to the most recent observation and produces a curve with more fluctuations.
+             The value should be a real number between 0 and 1. Default is <span class="code">0.25</span>.</td></tr></table></div></p></li><li><strong>index_col</strong> - (Optional) An index column for the input data, for use with the <span class="code">Supersmoother</span> or <span class="code">LOESS</span>
+             smoothing methods. Supports date/time and numeric data types. The index must be unique. If no column is selected,
+             an evenly spaced integer index is created. Not applicable for <span class="code">Exponential</span>.</li></ol></p><p>
+             Outputs:
+             <div class="tableSection"><table /></div></p></div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Data_DataFunctions.htm">Spotfire.Dxp.Data.DataFunctions</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">readonly</span> <span class="identifier">BuiltInDataFunction</span> <span class="identifier">TimeSeriesSmoothing</span></pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Field Value</h4>Type: <a href="T_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction.htm">BuiltInDataFunction</a><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction.htm">BuiltInDataFunction Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Data_DataFunctions.htm">Spotfire.Dxp.Data.DataFunctions Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

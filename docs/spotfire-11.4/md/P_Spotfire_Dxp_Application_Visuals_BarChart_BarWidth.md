@@ -1,0 +1,39 @@
+# BarChartBarWidth Property
+
+| BarChartBarWidth Property | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Gets or sets the width of the bars.
+
+            Allowed values are in the range [0, 100].Namespace:[Spotfire.Dxp.Application.Visuals](N_Spotfire_Dxp_Application_Visuals.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public float BarWidth { get; set; }
+```
+
+##### Property Value
+Type:SingleThe width of the bars as a percentage. Defaults to 80.
+## Remarks
+
+---
+This property is only used when the x axis is categorical. A value of 
+
+            100 means the bar will occupy the full width of a category. A value of 0 
+
+            will cause the bars will have a minimum width.
+If the x axis is continuous, this property is ignored. If binning is used on the x axis, the bars will occupy the full width of the bins. If binning is not used, bars will have a minimum width.
+
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[BarChart Class](T_Spotfire_Dxp_Application_Visuals_BarChart.md)[Spotfire.Dxp.Application.Visuals Namespace](N_Spotfire_Dxp_Application_Visuals.md)

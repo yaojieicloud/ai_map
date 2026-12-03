@@ -1,0 +1,76 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>BuiltInDataFunction.TimeSeriesResampling Field</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="TimeSeriesResampling field" />
+    <meta name="System.Keywords" content="BuiltInDataFunction.TimeSeriesResampling field" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Data.DataFunctions.BuiltInDataFunction.TimeSeriesResampling" />
+    <meta name="Microsoft.Help.Id" content="F:Spotfire.Dxp.Data.DataFunctions.BuiltInDataFunction.TimeSeriesResampling" />
+    <meta name="Description" content="A built-in data function for resampling time series data." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Data.DataFunctions" />
+    <meta name="file" content="F_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction_TimeSeriesResampling" />
+    <meta name="guid" content="F_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction_TimeSeriesResampling" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>BuiltInDataFunction<span id="LST634D97B4_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST634D97B4_0?cpp=::|nu=.");</script>TimeSeriesResampling Field</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+             A built-in data function for resampling time series data.
+            
+             <p>
+             The function takes the following inputs:
+             <ol><li><strong>ts</strong> - A data table or columns where at least one column contains a Time, Date, DateTime, or an index,
+             and each of the other columns contains the values of different variables recorded at the corresponding times.
+             The values can be numeric or non-numeric.</li><li><strong>index_col</strong> - The column containing the timestamps or a numeric index. The index can be a time-related number,
+             for example, elapsed seconds. The index must be unique.</li><li><strong>rule</strong> - (Optional) The resampling frequency. A frequency string, optionally together with a quantifier.
+             Only applicable if the index column is a Date/Time/DateTime column. You must provide either this parameter or
+             a <span class="code">Number of samples</span>. For example, <span class="code">12hh</span> (12 hours), <span class="code">3dd</span> (3 days), or <span class="code">wk</span> (one week).
+             <p>
+             Allowed options are (case-insensitive):
+             <ul><li><span class="code">yy</span> or <span class="code">year</span></li><li><span class="code">qq</span> or <span class="code">quarter</span></li><li><span class="code">mm</span> or <span class="code">month</span></li><li><span class="code">dd</span> or <span class="code">day</span></li><li><span class="code">wk</span> or <span class="code">week</span></li><li><span class="code">hh</span> or <span class="code">hour</span></li><li><span class="code">mi</span> or <span class="code">minute</span></li><li><span class="code">ss</span> or <span class="code">second</span></li><li><span class="code">ms</span> or <span class="code">millisecond</span></li></ul></p></li><li><strong>n_samples</strong> - (Optional) The number of samples in the resulting data table. Must be an integer between 1 and 500000.
+             You must provide either this parameter or a <span class="code">rule</span>. If this input is provided, <span class="code">rule</span> is ignored.
+             </li><li><strong>fill_method</strong> - (Optional) The method to use to either fill missing values (upsampling) or to aggregate values
+             (downsampling). Default is <span class="code">previous</span>.
+             <p>
+             Allowed options (case-insensitive):
+             <ul><li><span class="code">nearest</span></li><li><span class="code">linear</span></li><li><span class="code">previous</span></li><li><span class="code">next</span></li><li><span class="code">mean</span></li><li><span class="code">median</span></li><li><span class="code">sum</span></li></ul>
+             Note that <span class="code">mean</span>, <span class="code">median</span>, and <span class="code">sum</span> are only available for downsampling. Non-numeric columns will
+             use the <span class="code">nearest</span> fill method instead of <span class="code">linear</span>, <span class="code">mean</span>, <span class="code">median</span>, or <span class="code">sum</span>.
+             </p></li></ol></p><p>
+             Outputs:
+             <div class="tableSection"><table /></div></p></div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Data_DataFunctions.htm">Spotfire.Dxp.Data.DataFunctions</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">readonly</span> <span class="identifier">BuiltInDataFunction</span> <span class="identifier">TimeSeriesResampling</span></pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Field Value</h4>Type: <a href="T_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction.htm">BuiltInDataFunction</a><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction.htm">BuiltInDataFunction Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Data_DataFunctions.htm">Spotfire.Dxp.Data.DataFunctions Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

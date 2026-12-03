@@ -1,0 +1,84 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>BuiltInDataFunction.DynamicTimeWarping Field</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="DynamicTimeWarping field" />
+    <meta name="System.Keywords" content="BuiltInDataFunction.DynamicTimeWarping field" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Data.DataFunctions.BuiltInDataFunction.DynamicTimeWarping" />
+    <meta name="Microsoft.Help.Id" content="F:Spotfire.Dxp.Data.DataFunctions.BuiltInDataFunction.DynamicTimeWarping" />
+    <meta name="Description" content="A built-in data function for applying dynamic time warping (DTW) on a set of sequences. The function takes the following inputs: sequence_dataA data table containing numeric data to be used to measure similarities between sequences." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Data.DataFunctions" />
+    <meta name="file" content="F_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction_DynamicTimeWarping" />
+    <meta name="guid" content="F_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction_DynamicTimeWarping" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>BuiltInDataFunction<span id="LST695128D3_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST695128D3_0?cpp=::|nu=.");</script>DynamicTimeWarping Field</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+             A built-in data function for applying dynamic time warping (DTW) on a set of sequences.
+            
+             <p>
+             The function takes the following inputs:
+             <ol><li><strong>sequence_data</strong> - A data table containing numeric data to be used to measure similarities between sequences.
+             For a given sequence, the order of the rows in the data table must correspond to the order of the data
+             points in the sequence. </li><li><strong>sequence_id</strong> - An ID column identifying the sequence that each row in <span class="code">sequence_data</span> belongs to.
+             The column must contain at least two distinct values (one reference value and at least one other value to
+             compare against the reference).</li><li><strong>reference_id</strong> - The ID of the reference sequence to compare all other sequences against. The reference ID
+             must be a value included in <span class="code">sequence_id</span> and is case-sensitive.</li><li><strong>extrapolation</strong> - (Optional) A boolean indicating whether to extrapolate (in addition to interpolating) missing
+             values. Used when there are leading or trailing missing values. If set to <span class="code">False</span>, and leading or
+             trailing missing data are found, the rows will be removed. Default is <span class="code">False</span>.</li><li><strong>normalization</strong> - (Optional) An optional string parameter indicating a method to use for normalization.
+             Default is <span class="code">None</span>.
+             <p>
+             Allowed values (case-insensitive):
+             <ul><li><span class="code">mean</span></li><li><span class="code">z-score</span></li><li><span class="code">min-max</span></li><li><span class="code">standard-deviation</span></li></ul></p></li><li><strong>detrending</strong> - (Optional) A boolean indicating whether detrending (adjusting data to get rid of long-term
+             trends) should be applied. If set to <span class="code">True</span>, linear detrending is applied as a preprocessing step. Default is
+             <span class="code">False</span>.</li><li><strong>smoothing</strong> - (Optional) An integer indicating the size window to use for smoothing. If a valid value is provided,
+             a moving average smoothing is applied as a preprocessing step. Valid values are integers greater than one and less
+             than or equal to the number of rows for the smallest sequence. Default is <span class="code">None</span>.</li><li><strong>result_type</strong> - (Optional) A string indicating the level of detail returned in the results. Default is <span class="code">minimal</span>.
+             <p>
+             Allowed values (case-insensitive):
+             <ul><li><span class="code">minimal</span></li><li><span class="code">detailed</span></li><li><span class="code">complete</span></li></ul></p></li></ol></p><p>
+             Outputs:
+             <div class="tableSection"><table><tr><td>warp_distance</td><td>A data table containing the warping distance for each feature and comparison sequence pair. This is the
+             only output returned when <span class="code">result_type</span> is <span class="code">minimal</span>.</td></tr><tr><td>warp_metrics</td><td>A data table containing the warping distance, path length and additional metrics for each feature and
+             comparison sequence pair. This output is returned when <span class="code">result_type</span> is <span class="code">detailed</span> or <span class="code">complete</span>.
+             </td></tr><tr><td>warp_paths</td><td>A data table containing the dynamic time warping paths. For each comparison sequence and feature, the
+             (Reference, Comparison) pair indicates the mapping of the corresponding sequence to the warped sequence. This output
+             is returned when <span class="code">result_type</span> is <span class="code">detailed</span> or <span class="code">complete</span>.</td></tr><tr><td>processed_sequence_data</td><td>A data table containing the intermediate sequence data after any specified preprocessing was applied to
+             the first input data. This is the actual data that was used as the input to the dynamic time warping calculation.
+             This output is returned when <span class="code">result_type</span> is <span class="code">complete</span>.</td></tr></table></div></p></div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Data_DataFunctions.htm">Spotfire.Dxp.Data.DataFunctions</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">readonly</span> <span class="identifier">BuiltInDataFunction</span> <span class="identifier">DynamicTimeWarping</span></pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Field Value</h4>Type: <a href="T_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction.htm">BuiltInDataFunction</a><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Data_DataFunctions_BuiltInDataFunction.htm">BuiltInDataFunction Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Data_DataFunctions.htm">Spotfire.Dxp.Data.DataFunctions Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

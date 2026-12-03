@@ -1,0 +1,62 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>CustomPanelView(T).ModifyCore Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="ModifyCore method" />
+    <meta name="System.Keywords" content="CustomPanelView%3CT%3E.ModifyCore method" />
+    <meta name="System.Keywords" content="CustomPanelView(Of T).ModifyCore method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Application.Extension.CustomPanelView`1.ModifyCore" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Application.Extension.CustomPanelView`1.ModifyCore(System.String,System.String,`0)" />
+    <meta name="Description" content="Override this method to modify the live node using the specified arguments." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Application.Extension" />
+    <meta name="file" content="M_Spotfire_Dxp_Application_Extension_CustomPanelView_1_ModifyCore" />
+    <meta name="guid" content="M_Spotfire_Dxp_Application_Extension_CustomPanelView_1_ModifyCore" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>CustomPanelView<span id="LST45F29857_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST45F29857_0?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script><span class="typeparameter">T</span><span id="LST45F29857_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST45F29857_1?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script><span id="LST45F29857_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST45F29857_2?cpp=::|nu=.");</script>ModifyCore Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 11.4 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Override this method to modify the live node using the specified arguments.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Application_Extension.htm">Spotfire.Dxp.Application.Extension</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 51.0.16121.3915 (51.0.16121.3915)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">protected</span> <span class="keyword">virtual</span> <span class="keyword">void</span> <span class="identifier">ModifyCore</span>(
+	<span class="identifier">string</span> <span class="parameter">method</span>,
+	<span class="identifier">string</span> <span class="parameter">args</span>,
+	T <span class="parameter">liveNode</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">method</span></dt><dd>Type: <span class="nolink">System<span id="LST45F29857_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST45F29857_3?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />The method. This string can be used to switch on what the UI needs to perform and
+            how the argument shall be interpreted.</dd><dt><span class="parameter">args</span></dt><dd>Type: <span class="nolink">System<span id="LST45F29857_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST45F29857_4?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />The arguments. Typically a serialized JSON object passed from the associated UI.</dd><dt><span class="parameter">liveNode</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Application_Extension_CustomPanelView_1.htm"><span class="typeparameter">T</span></a><br />The live node that is to be modified. That is, the <a href="T_Spotfire_Dxp_Application_Extension_CustomPanel.htm">CustomPanel</a> node in the document that this <a href="T_Spotfire_Dxp_Application_Extension_CustomPanelView.htm">CustomPanelView</a> implements view for.</dd></dl><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Remarks</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This method is called on the Application Thread and may modify the <a href="T_Spotfire_Dxp_Application_Extension_CustomPanel.htm">CustomPanel</a> that is passed as the <span class="parameter">liveNode</span> parameter.
+            To call this method from the HTML/Javascript UI, use <span class="code">Spotfire.modify("method", args);</span><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Application_Extension_CustomPanelView_1.htm">CustomPanelView<span id="LST45F29857_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST45F29857_5?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LST45F29857_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST45F29857_6?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script> Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Application_Extension.htm">Spotfire.Dxp.Application.Extension Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/22/2021.<p><a href="http://www.tibco.com" target="_blank">©2021 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

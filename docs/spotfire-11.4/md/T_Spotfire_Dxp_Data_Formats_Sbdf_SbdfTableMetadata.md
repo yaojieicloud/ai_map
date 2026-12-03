@@ -1,0 +1,71 @@
+# SbdfTableMetadata Class
+
+| SbdfTableMetadata Class | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Represents immutable table and column metadata in SBDF.
+## Inheritance Hierarchy
+
+---
+SystemObject[Spotfire.Dxp.Data.Formats.SbdfSbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md)Spotfire.Dxp.Data.Formats.SbdfSbdfTableMetadataNamespace:[Spotfire.Dxp.Data.Formats.Sbdf](N_Spotfire_Dxp_Data_Formats_Sbdf.md)Assembly:Spotfire.Dxp.Data.Formats.Sbdf (in Spotfire.Dxp.Data.Formats.Sbdf.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public sealed class SbdfTableMetadata : SbdfMetadataCollection
+```
+
+The SbdfTableMetadata type exposes the following members.
+
+## Properties
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [Columns](P_Spotfire_Dxp_Data_Formats_Sbdf_SbdfTableMetadata_Columns.md) | Gets the metadata for the columns of this table. |
+|   | [Count](P_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_Count.md) | Gets the number of properties in the collection.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | [IsImmutable](P_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_IsImmutable.md) | Gets a value indicating whether this instance is immutable or not.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+Top
+## Methods
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [AddMetadataCollection](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_AddMetadataCollection.md) | Adds the contents of source to this instance.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | [AddProperty(SbdfMetadataProperty)](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_AddProperty.md) | Adds a new metadata property to the collection.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | [AddProperty(String, Int32)](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_AddProperty_1.md) | Adds a new metadata property to the collection.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | [AddProperty(String, String)](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_AddProperty_2.md) | Adds a new metadata property to the collection.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | Equals | Determines whether the specified Object is equal to the current Object.(Inherited fromObject.) |
+|   | [GetEnumerator](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_GetEnumerator.md) | Gets an enumerator with all metadata properties in the collection.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | GetHashCode | Serves as a hash function for a particular type.(Inherited fromObject.) |
+|   | [GetPropertyT](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_GetProperty__1.md) | Gets the value of a metadata property.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | GetType | Gets the Type of the current instance.(Inherited fromObject.) |
+|   | [Read](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfTableMetadata_Read.md) | Reads a SbdfTableMetadata instance from an input stream. |
+|   | [RemoveProperty](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_RemoveProperty.md) | Removes the property with the specified name from the collection.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | ToString | Returns a string that represents the current object.(Inherited fromObject.) |
+|   | [TryGetProperty(String, SbdfMetadataProperty)](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_TryGetProperty.md) | Looks up a metadata property by name.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | [TryGetPropertyT(String, T)](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_TryGetProperty__1.md) | Gets the value of a metadata property.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+|   | [Write](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfTableMetadata_Write.md) | Writes this instance to the binary writer. |
+Top
+## Explicit Interface Implementations
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [IEnumerableGetEnumerator](M_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection_System_Collections_IEnumerable_GetEnumerator.md) | Gets an enumerator with all metadata properties in the collection.(Inherited from[SbdfMetadataCollection](T_Spotfire_Dxp_Data_Formats_Sbdf_SbdfMetadataCollection.md).) |
+Top
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Data.Formats.Sbdf Namespace](N_Spotfire_Dxp_Data_Formats_Sbdf.md)

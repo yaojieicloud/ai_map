@@ -1,0 +1,39 @@
+# ProgressTryReportProgress Method (Int64)
+
+| ProgressTryReportProgress Method (Int64) | TIBCO Spotfire 11.4 API Reference |
+| --- | --- |
+Report one or more steps of progress to the currently
+
+            executing subtask.Namespace:[Spotfire.Dxp.Framework.ApplicationModel](N_Spotfire_Dxp_Framework_ApplicationModel.md)Assembly:Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 51.0.16121.3915 (51.0.16121.3915)
+## Syntax
+
+---
+C#
+```csharp
+public abstract void TryReportProgress( long progressIncrement )
+```
+
+##### Parameters
+progressIncrementType:SystemInt64The amount of progress to report, 
+
+            for example the number of lines read, the number of records processed, etc.
+## Exceptions
+
+---
+
+| Exception | Condition |
+| --- | --- |
+| ArgumentException | IfprogressIncrementis zero or a negative number. |
+
+## Version Information
+
+---
+
+##### 
+Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11
+## See Also
+
+---
+
+##### Reference
+[Progress Class](T_Spotfire_Dxp_Framework_ApplicationModel_Progress.md)TryReportProgress Overload[Spotfire.Dxp.Framework.ApplicationModel Namespace](N_Spotfire_Dxp_Framework_ApplicationModel.md)

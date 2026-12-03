@@ -1,0 +1,73 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>HierarchicalClustering.Compute Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="Compute method" />
+    <meta name="System.Keywords" content="HierarchicalClustering.Compute method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Data.Computations.Clustering.HierarchicalClustering.Compute" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Data.Computations.Clustering.HierarchicalClustering.Compute(Spotfire.Dxp.Data.DataRowReader,Spotfire.Dxp.Data.Computations.Clustering.HierarchicalClusteringSettings,Spotfire.Dxp.Data.Computations.Clustering.HierarchicalClusteringSettings,Spotfire.Dxp.Data.Computations.Clustering.HierarchicalClusteringOptions)" />
+    <meta name="Description" content="Computes the Hierarchical clustering requested in row and column settings." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Data.Computations.Clustering" />
+    <meta name="file" content="M_Spotfire_Dxp_Data_Computations_Clustering_HierarchicalClustering_Compute" />
+    <meta name="guid" content="M_Spotfire_Dxp_Data_Computations_Clustering_HierarchicalClustering_Compute" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>HierarchicalClustering<span id="LST98048CD_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST98048CD_0?cpp=::|nu=.");</script>Compute Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Computes the Hierarchical clustering requested in row and column settings.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Data_Computations_Clustering.htm">Spotfire.Dxp.Data.Computations.Clustering</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">HierarchicalClusteringOutput</span> <span class="identifier">Compute</span>(
+	<span class="identifier">DataRowReader</span> <span class="parameter">matrixOfDoublesReader</span>,
+	<span class="identifier">HierarchicalClusteringSettings</span> <span class="parameter">rowSettings</span>,
+	<span class="identifier">HierarchicalClusteringSettings</span> <span class="parameter">columnSettings</span>,
+	<span class="identifier">HierarchicalClusteringOptions</span> <span class="parameter">clusteringOptions</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">matrixOfDoublesReader</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Data_DataRowReader.htm">Spotfire.Dxp.Data<span id="LST98048CD_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST98048CD_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>DataRowReader</a><br />
+            This <a href="T_Spotfire_Dxp_Data_DataRowReader.htm">DataRowReader</a>
+            must provide a matrix of doubles, without any missing values.
+            </dd><dt><span class="parameter">rowSettings</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Data_Computations_Clustering_HierarchicalClusteringSettings.htm">Spotfire.Dxp.Data.Computations.Clustering<span id="LST98048CD_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST98048CD_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>HierarchicalClusteringSettings</a><br />
+            Clustering requested on the rows (null allowed if
+            <span class="code">columnSettings</span>is not null).
+            </dd><dt><span class="parameter">columnSettings</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Data_Computations_Clustering_HierarchicalClusteringSettings.htm">Spotfire.Dxp.Data.Computations.Clustering<span id="LST98048CD_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST98048CD_3?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>HierarchicalClusteringSettings</a><br />
+            Clustering requested on the columns (null allowed if
+            <span class="code">rowSettings</span>is not null).
+            </dd><dt><span class="parameter">clusteringOptions</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Data_Computations_Clustering_HierarchicalClusteringOptions.htm">Spotfire.Dxp.Data.Computations.Clustering<span id="LST98048CD_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST98048CD_4?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>HierarchicalClusteringOptions</a><br />
+            Options for thread and memory limits, as a ClusteringOptions object
+            (null is allowed giving the same options as <span class="code">ClusteringOptions.Default</span>).
+            </dd></dl><h4 class="subHeading">Return Value</h4>Type: <a href="T_Spotfire_Dxp_Data_Computations_Clustering_HierarchicalClusteringOutput.htm">HierarchicalClusteringOutput</a><br />
+            A <a href="T_Spotfire_Dxp_Data_Computations_Clustering_HierarchicalClusteringOutput.htm">HierarchicalClusteringOutput</a> object.
+            <div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 15.1, 15.0, 14.8, 14.7, 14.6, 14.5, 14.4, 14.3, 14.2, 14.1, 14.0, 12.5, 12.4, 12.3, 12.2, 12.1<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Data_Computations_Clustering_HierarchicalClustering.htm">HierarchicalClustering Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Data_Computations_Clustering.htm">Spotfire.Dxp.Data.Computations.Clustering Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

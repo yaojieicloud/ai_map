@@ -1,0 +1,93 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>SafeMonitor Class</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="SafeMonitor class" />
+    <meta name="System.Keywords" content="Spotfire.Dxp.Framework.Threading.SafeMonitor class" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Framework.Threading.SafeMonitor" />
+    <meta name="Microsoft.Help.Id" content="T:Spotfire.Dxp.Framework.Threading.SafeMonitor" />
+    <meta name="Description" content="This class encapsulates the complexity around handling Monitor.Enter / Monitor.Wait when called on the UI-thread on Vista; the thread can be hi-jacked and messages will be pumped (including WM_PAINT) which potentially can cause deadlocks." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.Threading" />
+    <meta name="file" content="T_Spotfire_Dxp_Framework_Threading_SafeMonitor" />
+    <meta name="guid" content="T_Spotfire_Dxp_Framework_Threading_SafeMonitor" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>SafeMonitor Class</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 11.4 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">This class encapsulates the complexity around handling Monitor.Enter / Monitor.Wait
+            when called on the UI-thread on Vista; the thread can be hi-jacked and 
+            messages will be pumped (including WM_PAINT) which potentially can cause 
+            deadlocks.
+            This class keeps track of the UI thread and handles calls to Enter and Wait
+            in a safe way.
+            </div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Inheritance Hierarchy</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><span class="nolink">System<span id="LST8ECCBB6F_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST8ECCBB6F_0?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Object</span><br />  <span class="selflink">Spotfire.Dxp.Framework.Threading<span id="LST8ECCBB6F_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST8ECCBB6F_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>SafeMonitor</span><br /><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Framework_Threading.htm">Spotfire.Dxp.Framework.Threading</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 51.0.16121.3915 (51.0.16121.3915)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">class</span> <span class="identifier">SafeMonitor</span></pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><p>The <span class="selflink">SafeMonitor</span> type exposes the following members.</p><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Methods</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="methodList"><tr><th class="ps_iconColumn">
+								 
+							</th><th>Name</th><th>Description</th></tr><tr data="public;static;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /><img src="../icons/static.gif" alt="Static member" title="Static member" /></td><td><a href="M_Spotfire_Dxp_Framework_Threading_SafeMonitor_Lock.htm">Lock</a></td><td> <strong>Obsolete. </strong><div class="summary">Creates a lock that will work on the UI-thread as well as on background threads.
+            It must be called within a using-statement to assure that the Monitor is exited.
+            </div></td></tr><tr data="public;static;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /><img src="../icons/static.gif" alt="Static member" title="Static member" /></td><td><a href="M_Spotfire_Dxp_Framework_Threading_SafeMonitor_PulseAll.htm">PulseAll</a></td><td> <strong>Obsolete. </strong><div class="summary">
+            Pulses all threads waiting on the lock.
+            </div></td></tr><tr data="public;static;declared;notNetfw;SHFB_VBPI_Lbl_2D2816FE;"><td><img src="../icons/pubmethod.gif" alt="Public method" title="Public method" /><img src="../icons/static.gif" alt="Static member" title="Static member" /></td><td><a href="M_Spotfire_Dxp_Framework_Threading_SafeMonitor_Wait.htm">Wait</a></td><td> <strong>Obsolete. </strong><div class="summary">Blocks until the waitDelegate returns false.
+            </div></td></tr></table><a href="#mainBody">Top</a><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Remarks</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            On Vista, the UI thread can be hijacked and used to pump Paint messages when 
+            it calls Monitor.Wait(), Monitor.Enter() and several other operations that one 
+            expects would suspend the calling thread (e.g. Thread.Join etc). 
+            Vista will hijack the thread if the wait is too long in order to keep the UI resposive.
+            <p>
+            Hijacking of the UI thread must be avoided since it can cause the deadlocks in the 
+            runtime property framework. The deadlock scenario is as follows:
+            <ol><li>
+            Events from the document are raised on the UI thread to a control C. 
+            </li><li>
+            The handler that is invoked reads a runtime property A in the model. Since A is not yet 
+            computed, it is marked as being under computation and the UI thread continues to compute 
+            A.
+            </li><li>
+            The computer for A reads another runtime property, say FilteredRows, that is being computed by 
+            a worker thread. The UI thread must then wait for the worker thread to complete its computation
+            and calls Monitor.Wait().
+            </li><li>
+            Vista hijacks the UI thread and dispatches a Paint message to the same control, C. 
+            </li><li>
+            The handler for the paint message read the runtime property A. Since this runtime property is marked 
+            as being under computation, the UI thread must wait for computation of A to finish. 
+            </li><li>
+            We now have a deadlock situation since the UI thread is waiting for itself -- a situation that would never 
+            occur in any sensible threading model.
+            </li><li>
+            The technical reason appears to be a change in CoWaitForMultipleHandles, which under Vista now dispatches WM_PAINT.
+            </li></ol></p><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 11.4, 11.3, 11.2, 11.1, 11.0, 10.10, 7.11<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Framework_Threading.htm">Spotfire.Dxp.Framework.Threading Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/22/2021.<p><a href="http://www.tibco.com" target="_blank">©2021 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

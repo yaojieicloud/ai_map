@@ -1,0 +1,56 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>AiModel.ChatCompletion Method (AiChatHistory, IEnumerable(AiTool), CompletionSettings)</title>
+    <meta name="Language" content="en-us" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Framework.Ai.AiModel.ChatCompletion(Spotfire.Dxp.Framework.Ai.AiChatHistory,System.Collections.Generic.IEnumerable{Spotfire.Dxp.Framework.Ai.AiTool},Spotfire.Dxp.Framework.Ai.CompletionSettings)" />
+    <meta name="Description" content="Gets a chat completion from the AI model based on the provided chat history and tools. The model may invoke tools during the conversation and will return the final text response." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.Ai" />
+    <meta name="file" content="M_Spotfire_Dxp_Framework_Ai_AiModel_ChatCompletion_2" />
+    <meta name="guid" content="M_Spotfire_Dxp_Framework_Ai_AiModel_ChatCompletion_2" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>AiModel<span id="LST31F6E1DF_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST31F6E1DF_0?cpp=::|nu=.");</script>ChatCompletion Method (AiChatHistory, IEnumerable<span id="LST31F6E1DF_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST31F6E1DF_1?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script>AiTool<span id="LST31F6E1DF_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST31F6E1DF_2?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script>, CompletionSettings)</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">Spotfire 15.1 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Gets a chat completion from the AI model based on the provided chat history and tools.
+            The model may invoke tools during the conversation and will return the final text response.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Framework_Ai.htm">Spotfire.Dxp.Framework.Ai</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 72.0.22513.4690 (72.0.22513.4690)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">abstract</span> <span class="identifier">string</span> <span class="identifier">ChatCompletion</span>(
+	<span class="identifier">AiChatHistory</span> <span class="parameter">history</span>,
+	<span class="identifier">IEnumerable</span>&lt;<span class="identifier">AiTool</span>&gt; <span class="parameter">tools</span>,
+	<span class="identifier">CompletionSettings</span> <span class="parameter">settings</span> = <span class="keyword">null</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">history</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Framework_Ai_AiChatHistory.htm">Spotfire.Dxp.Framework.Ai<span id="LST31F6E1DF_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST31F6E1DF_3?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>AiChatHistory</a><br />The chat history.</dd><dt><span class="parameter">tools</span></dt><dd>Type: <span class="nolink">System.Collections.Generic<span id="LST31F6E1DF_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST31F6E1DF_4?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>IEnumerable</span><span id="LST31F6E1DF_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST31F6E1DF_5?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script><a href="T_Spotfire_Dxp_Framework_Ai_AiTool.htm">AiTool</a><span id="LST31F6E1DF_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST31F6E1DF_6?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script><br />The tools available for the model to call during completion.</dd><dt><span class="parameter">settings</span> (Optional)</dt><dd>Type: <a href="T_Spotfire_Dxp_Framework_Ai_CompletionSettings.htm">Spotfire.Dxp.Framework.Ai<span id="LST31F6E1DF_7"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST31F6E1DF_7?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>CompletionSettings</a><br />The completion settings for the model.</dd></dl><h4 class="subHeading">Return Value</h4>Type: <span class="nolink">String</span><br />The final text response from the model.<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Exceptions</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><a href="T_Spotfire_Dxp_Framework_Ai_AiModelException.htm">AiModelException</a></td><td>Thrown when the AI model provider returns an error.</td></tr></table></div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 15.1, 15.0<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Framework_Ai_AiModel.htm">AiModel Class</a></div><div class="seeAlsoStyle"><a href="Overload_Spotfire_Dxp_Framework_Ai_AiModel_ChatCompletion.htm">ChatCompletion Overload</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Framework_Ai.htm">Spotfire.Dxp.Framework.Ai Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 11/10/2026.<p><a href="https://spotfire.tibco.com" target="_blank">©2026 Cloud Software Group, Inc. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

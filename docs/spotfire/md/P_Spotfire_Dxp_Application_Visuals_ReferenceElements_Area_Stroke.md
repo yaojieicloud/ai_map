@@ -1,0 +1,27 @@
+# AreaStroke Property
+
+| AreaStroke Property | Spotfire 15.1 API Reference |
+| --- | --- |
+Gets or sets an object describing the stroke property of the area.Namespace:[Spotfire.Dxp.Application.Visuals.ReferenceElements](N_Spotfire_Dxp_Application_Visuals_ReferenceElements.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 72.0.22513.4690 (72.0.22513.4690)
+## Syntax
+
+---
+C#
+```csharp
+public Stroke Stroke { get; set; }
+```
+
+##### Property Value
+Type:[Stroke](T_Spotfire_Dxp_Application_Visuals_Styles_Stroke.md)
+## Version Information
+
+---
+
+##### 
+Supported in: 15.1, 15.0, 14.8, 14.7, 14.6
+## See Also
+
+---
+
+##### Reference
+[Area Class](T_Spotfire_Dxp_Application_Visuals_ReferenceElements_Area.md)[Spotfire.Dxp.Application.Visuals.ReferenceElements Namespace](N_Spotfire_Dxp_Application_Visuals_ReferenceElements.md)
