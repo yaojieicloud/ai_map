@@ -1,0 +1,29 @@
+# BorderRadiusEquality Operator
+
+| BorderRadiusEquality Operator | TIBCO Spotfire 10.10 API Reference |
+| --- | --- |
+Compares two BorderRadius structures for equality.Namespace:[Spotfire.Dxp.Framework.Styles](N_Spotfire_Dxp_Framework_Styles.md)Assembly:Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 46.0.14903.4133 (46.0.14903.4133)
+## Syntax
+
+---
+C#
+```csharp
+public static bool operator ==( BorderRadius r1, BorderRadius r2 )
+```
+
+##### Parameters
+r1Type:[Spotfire.Dxp.Framework.StylesBorderRadius](T_Spotfire_Dxp_Framework_Styles_BorderRadius.md)The first radius to compare.r2Type:[Spotfire.Dxp.Framework.StylesBorderRadius](T_Spotfire_Dxp_Framework_Styles_BorderRadius.md)The second radius to compare.
+##### Return Value
+Type:Booleantrueif the X, Y properties of r1 and r2 are equal; otherwise,false.
+## Version Information
+
+---
+
+##### 
+Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11
+## See Also
+
+---
+
+##### Reference
+[BorderRadius Structure](T_Spotfire_Dxp_Framework_Styles_BorderRadius.md)[Spotfire.Dxp.Framework.Styles Namespace](N_Spotfire_Dxp_Framework_Styles.md)

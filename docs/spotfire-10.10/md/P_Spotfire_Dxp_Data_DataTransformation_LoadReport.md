@@ -1,0 +1,33 @@
+# DataTransformationLoadReport Property
+
+| DataTransformationLoadReport Property | TIBCO Spotfire 10.10 API Reference |
+| --- | --- |
+Gets the[PartialDataLoadReport](T_Spotfire_Dxp_Data_PartialDataLoadReport.md)that can be used to
+
+            report errors during connection.Namespace:[Spotfire.Dxp.Data](N_Spotfire_Dxp_Data.md)Assembly:Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 46.0.14903.4133 (46.0.14903.4133)
+## Syntax
+
+---
+C#
+```csharp
+public PartialDataLoadReport LoadReport { get; }
+```
+
+##### Property Value
+Type:[PartialDataLoadReport](T_Spotfire_Dxp_Data_PartialDataLoadReport.md)
+## Remarks
+
+---
+This property may benullwhen no reporting is possible.
+## Version Information
+
+---
+
+##### 
+Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11
+## See Also
+
+---
+
+##### Reference
+[DataTransformation Class](T_Spotfire_Dxp_Data_DataTransformation.md)[Spotfire.Dxp.Data Namespace](N_Spotfire_Dxp_Data.md)

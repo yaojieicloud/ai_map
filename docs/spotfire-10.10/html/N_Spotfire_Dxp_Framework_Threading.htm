@@ -1,0 +1,88 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Spotfire.Dxp.Framework.Threading Namespace</title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="Spotfire.Dxp.Framework.Threading namespace" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Framework.Threading" />
+    <meta name="Microsoft.Help.Id" content="N:Spotfire.Dxp.Framework.Threading" />
+    <meta name="Description" content="The Spotfire.Dxp.Framework.Threading namespace contains classes used to create jobs and work items that are retrieved on background threads." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.Threading" />
+    <meta name="file" content="N_Spotfire_Dxp_Framework_Threading" />
+    <meta name="guid" content="N_Spotfire_Dxp_Framework_Threading" />
+    
+    <link type="text/css" rel="stylesheet" href="../styles/highlight.css" />
+    <script type="text/javascript" src="../scripts/highlight.js"> </script>
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>Spotfire.Dxp.Framework.Threading Namespace</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 10.10 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+                The <b>Spotfire.Dxp.Framework.Threading</b> namespace contains classes used to create jobs and work items that are retrieved on background threads.
+            </div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Classes</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="classList"><tr><th class="ps_iconColumn">
+					 
+				</th><th>Class</th><th>Description</th></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_CacheableObject.htm">CacheableObject</a></td><td><div class="summary">A class that carries a cachable object.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_CachingBehavior.htm">CachingBehavior</a></td><td><div class="summary">
+            The caching behavior for <a href="P_Spotfire_Dxp_Framework_Threading_WorkItem_ImmutableResult.htm">ImmutableResult</a> given
+            the <a href="T_Spotfire_Dxp_Framework_Threading_WorkerFactory.htm">WorkerFactory</a>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_SafeMonitor.htm">SafeMonitor</a></td><td><div class="summary">This class encapsulates the complexity around handling Monitor.Enter / Monitor.Wait
+            when called on the UI-thread on Vista; the thread can be hi-jacked and 
+            messages will be pumped (including WM_PAINT) which potentially can cause 
+            deadlocks.
+            This class keeps track of the UI thread and handles calls to Enter and Wait
+            in a safe way.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_ThreadingModel.htm">ThreadingModel</a></td><td><div class="summary">
+            Specifies the threading model 
+            for a Worker.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_WorkDispatcher.htm">WorkDispatcher</a></td><td><div class="summary">Base class for typed work dispatchers.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_WorkDispatcher_1.htm">WorkDispatcher<span id="LSTFE150B58_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_0?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>TItem<span id="LSTFE150B58_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_1?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a></td><td><div class="summary">Allows work items to be queued and sent to a worker for processing.
+            A work dispatcher is created by the work manager service.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_Worker.htm">Worker</a></td><td><div class="summary">Base class for workers.
+            A worker processes work items on a background thread.
+            To create a custom worker, inherit from <span class="code">CustomWorker</span>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_Worker_2.htm">Worker<span id="LSTFE150B58_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_2?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>TModel, TItem<span id="LSTFE150B58_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_3?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a></td><td><div class="summary">Generic base class for workers.
+            To create a custom worker, inherit from <span class="code">CustomWorker</span> and implement either <span class="code">DoWorkCore</span> or <span class="code">DoBatchWorkCore</span></div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_WorkerFactory.htm">WorkerFactory</a></td><td><div class="summary">Base class for all factory classes that create 
+            <span class="code">Worker</span> instances.
+            To create a custom worker factory, inherit from <span class="code">CustomWorkerFactory</span>.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_WorkerFactory_2.htm">WorkerFactory<span id="LSTFE150B58_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_4?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>TWorker, TModel<span id="LSTFE150B58_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_5?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a></td><td><div class="summary">Template base class for all factory classes that create 
+            <span class="code">Worker</span> instances.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_WorkItem.htm">WorkItem</a></td><td><div class="summary">Base class for work items. Inherit from this class to
+            declare custom worker input and result properties.
+            </div></td></tr><tr data="class; public"><td><img src="../icons/pubclass.gif" alt="Public class" title="Public class" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_WorkManager.htm">WorkManager</a></td><td><div class="summary">Manages workers and work dispatchers. It is available as a global service.
+            </div></td></tr></table><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Delegates</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><table class="members" id="delegateList"><tr><th class="ps_iconColumn">
+					 
+				</th><th>Delegate</th><th>Description</th></tr><tr data="delegate; public"><td><img src="../icons/pubdelegate.gif" alt="Public delegate" title="Public delegate" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_SafeMonitor_WaitUntilFalseComputer.htm">SafeMonitor<span id="LSTFE150B58_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_6?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>WaitUntilFalseComputer</a></td><td><div class="summary">Used for determining the condition for waiting on a Monitor.
+            Shall return <span class="code">false</span> when the condition is satisfied and the calling thread should stop waiting.
+            </div></td></tr><tr data="delegate; public"><td><img src="../icons/pubdelegate.gif" alt="Public delegate" title="Public delegate" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_WorkerModelChangedHandler_1.htm">WorkerModelChangedHandler<span id="LSTFE150B58_7"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_7?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>TItem<span id="LSTFE150B58_8"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_8?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a></td><td><div class="summary">Delegate for handling worker model changed events.
+            </div></td></tr><tr data="delegate; public"><td><img src="../icons/pubdelegate.gif" alt="Public delegate" title="Public delegate" /><img src="../icons/CodeExample.png" alt="Code example" title="Code example" /></td><td><a href="T_Spotfire_Dxp_Framework_Threading_WorkItemHandler_1.htm">WorkItemHandler<span id="LSTFE150B58_9"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_9?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>TItem<span id="LSTFE150B58_10"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_10?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a></td><td><div class="summary">Delegate for handling processed work items.
+            The handler must call <a href="M_Spotfire_Dxp_Framework_Threading_WorkItem_ReturnItem.htm">ReturnItem<span id="LSTFE150B58_11"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTFE150B58_11?cs=()|vb=|cpp=()|nu=()|fs=()");</script></a> when it is finished with the work item.
+            </div></td></tr></table></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/12/2020.<p><a href="http://www.tibco.com" target="_blank">©2020 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

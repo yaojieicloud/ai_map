@@ -1,0 +1,35 @@
+# NotificationServiceAddErrorNotification Method
+
+| NotificationServiceAddErrorNotification Method | TIBCO Spotfire 10.10 API Reference |
+| --- | --- |
+Add a notification that contains an error.Namespace:[Spotfire.Dxp.Framework.ApplicationModel](N_Spotfire_Dxp_Framework_ApplicationModel.md)Assembly:Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 46.0.14903.4133 (46.0.14903.4133)
+## Syntax
+
+---
+C#
+```csharp
+public void AddErrorNotification( string title, string summary, string details )
+```
+
+##### Parameters
+titleType:SystemStringThe title of the notification.summaryType:SystemStringThe summary of the notification, may be null.detailsType:SystemStringThe details of the notification, may be null.
+## Exceptions
+
+---
+
+| Exception | Condition |
+| --- | --- |
+| ArgumentException | Thrown if the title is null or the empty string. |
+
+## Version Information
+
+---
+
+##### 
+Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11
+## See Also
+
+---
+
+##### Reference
+[NotificationService Class](T_Spotfire_Dxp_Framework_ApplicationModel_NotificationService.md)[Spotfire.Dxp.Framework.ApplicationModel Namespace](N_Spotfire_Dxp_Framework_ApplicationModel.md)

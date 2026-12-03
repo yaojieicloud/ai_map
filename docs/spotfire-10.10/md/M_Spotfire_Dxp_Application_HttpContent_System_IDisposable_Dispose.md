@@ -1,0 +1,27 @@
+# HttpContentIDisposableDispose Method
+
+| HttpContentIDisposableDispose Method | TIBCO Spotfire 10.10 API Reference |
+| --- | --- |
+Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.Namespace:[Spotfire.Dxp.Application](N_Spotfire_Dxp_Application.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 46.0.14903.4133 (46.0.14903.4133)
+## Syntax
+
+---
+C#
+```csharp
+void IDisposable.Dispose()
+```
+
+##### Implements
+IDisposableDispose
+## Version Information
+
+---
+
+##### 
+Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3
+## See Also
+
+---
+
+##### Reference
+[HttpContent Class](T_Spotfire_Dxp_Application_HttpContent.md)[Spotfire.Dxp.Application Namespace](N_Spotfire_Dxp_Application.md)

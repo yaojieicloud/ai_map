@@ -1,0 +1,66 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>DragDropHelper.DoDragDropWithImage Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="DoDragDropWithImage method" />
+    <meta name="System.Keywords" content="DragDropHelper.DoDragDropWithImage method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Forms.Components.DragDropHelper.DoDragDropWithImage" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Forms.Components.DragDropHelper.DoDragDropWithImage(System.Windows.Forms.Control,System.Windows.Forms.IDataObject,System.Windows.Forms.DragDropEffects,System.Drawing.Image,System.Drawing.Point,System.Single)" />
+    <meta name="Description" content="Performs drag and drop while displaying a provided image that is moved with the cursor." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Forms.Components" />
+    <meta name="file" content="M_Spotfire_Dxp_Forms_Components_DragDropHelper_DoDragDropWithImage" />
+    <meta name="guid" content="M_Spotfire_Dxp_Forms_Components_DragDropHelper_DoDragDropWithImage" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>DragDropHelper<span id="LSTDCD64988_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDCD64988_0?cpp=::|nu=.");</script>DoDragDropWithImage Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 10.10 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Performs drag and drop while displaying a provided image that is moved with the cursor.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Forms_Components.htm">Spotfire.Dxp.Forms.Components</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Forms (in Spotfire.Dxp.Forms.dll) Version: 46.0.14903.4133 (46.0.14903.4133)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">DragDropEffects</span> <span class="identifier">DoDragDropWithImage</span>(
+	<span class="identifier">Control</span> <span class="parameter">sourceControl</span>,
+	<span class="identifier">IDataObject</span> <span class="parameter">dataObject</span>,
+	<span class="identifier">DragDropEffects</span> <span class="parameter">allowedEffects</span>,
+	<span class="identifier">Image</span> <span class="parameter">image</span>,
+	<span class="identifier">Point</span> <span class="parameter">hotSpot</span>,
+	<span class="identifier">float</span> <span class="parameter">opacity</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">sourceControl</span></dt><dd>Type: <span class="nolink">System.Windows.Forms<span id="LSTDCD64988_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDCD64988_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Control</span><br />The control that initiates the drag operation.</dd><dt><span class="parameter">dataObject</span></dt><dd>Type: <span class="nolink">System.Windows.Forms<span id="LSTDCD64988_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDCD64988_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>IDataObject</span><br />The data to drag.</dd><dt><span class="parameter">allowedEffects</span></dt><dd>Type: <span class="nolink">System.Windows.Forms<span id="LSTDCD64988_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDCD64988_3?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>DragDropEffects</span><br />One of the <span class="nolink">DragDropEffects</span>values.</dd><dt><span class="parameter">image</span></dt><dd>Type: <span class="nolink">System.Drawing<span id="LSTDCD64988_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDCD64988_4?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Image</span><br />Image to show while dragging.</dd><dt><span class="parameter">hotSpot</span></dt><dd>Type: <span class="nolink">System.Drawing<span id="LSTDCD64988_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDCD64988_5?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Point</span><br />The coordinate of the hot spot in image coordinates. 
+            This is the point where the cursor will be. This point does not need to be within the image.
+            For instance, if both X and Y are negative, the image will be displayed below and to the right
+            of the cursor.</dd><dt><span class="parameter">opacity</span></dt><dd>Type: <span class="nolink">System<span id="LSTDCD64988_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTDCD64988_6?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Single</span><br />Overall opacity to use for the image. Valid values are in the range [0, 1.0], where 1.0 means totally opaque.</dd></dl><h4 class="subHeading">Return Value</h4>Type: <span class="nolink">DragDropEffects</span><br />
+            A <span class="nolink">DragDropEffects</span> value that represents the final result.
+            <div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Forms_Components_DragDropHelper.htm">DragDropHelper Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Forms_Components.htm">Spotfire.Dxp.Forms.Components Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/12/2020.<p><a href="http://www.tibco.com" target="_blank">©2020 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

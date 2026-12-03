@@ -1,0 +1,63 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>DataConnectionOperation.ReplaceTransformations Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="ReplaceTransformations method" />
+    <meta name="System.Keywords" content="DataConnectionOperation.ReplaceTransformations method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Data.DataOperations.DataConnectionOperation.ReplaceTransformations" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Data.DataOperations.DataConnectionOperation.ReplaceTransformations(System.Collections.Generic.IEnumerable{Spotfire.Dxp.Data.DataTransformation})" />
+    <meta name="Description" content="Replaces the current (if any) s performed on the result of the output, with the supplied transformations." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Data.DataOperations" />
+    <meta name="file" content="M_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation_ReplaceTransformations" />
+    <meta name="guid" content="M_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation_ReplaceTransformations" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>DataConnectionOperation<span id="LST62265933_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST62265933_0?cpp=::|nu=.");</script>ReplaceTransformations Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 10.10 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Replaces the current (if any) <a href="T_Spotfire_Dxp_Data_DataTransformation.htm">DataTransformation</a>s performed on the result of the <a href="T_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation.htm">DataConnectionOperation</a> output, 
+            with the supplied transformations.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Data_DataOperations.htm">Spotfire.Dxp.Data.DataOperations</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 46.0.14903.4133 (46.0.14903.4133)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">ReplaceTransformations</span>(
+	<span class="identifier">IEnumerable</span>&lt;<span class="identifier">DataTransformation</span>&gt; <span class="parameter">transformations</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">transformations</span></dt><dd>Type: <span class="nolink">System.Collections.Generic<span id="LST62265933_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST62265933_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>IEnumerable</span><span id="LST62265933_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST62265933_2?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script><a href="T_Spotfire_Dxp_Data_DataTransformation.htm">DataTransformation</a><span id="LST62265933_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST62265933_3?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script><br />The new transformations.</dd></dl><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Exceptions</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><span class="nolink">InvalidOperationException</span></td><td>Thrown if replacing the transformations is not possible.</td></tr></table></div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Remarks</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            Before calling this method, validate that <a href="M_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation_CanReplaceTransformations.htm">CanReplaceTransformations<span id="LST62265933_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST62265933_4?cs=()|vb=|cpp=()|nu=()|fs=()");</script></a> is <span class="code">true</span>.
+            <p>
+            To remove all transformations, supply an empty <span class="parameter">transformations</span> parameter.
+            </p><p>
+            The data operation will be refreshed synchronously, which includes reading data from the connection.
+            </p><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 10.10, 10.9, 10.8<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation.htm">DataConnectionOperation Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Data_DataOperations.htm">Spotfire.Dxp.Data.DataOperations Namespace</a></div><div class="seeAlsoStyle"><a href="M_Spotfire_Dxp_Data_DataOperations_DataConnectionOperation_GetTransformations.htm">DataConnectionOperation<span id="LST62265933_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST62265933_5?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>GetTransformations<span id="LST62265933_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST62265933_6?cs=()|vb=|cpp=()|nu=()|fs=()");</script></a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/12/2020.<p><a href="http://www.tibco.com" target="_blank">©2020 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

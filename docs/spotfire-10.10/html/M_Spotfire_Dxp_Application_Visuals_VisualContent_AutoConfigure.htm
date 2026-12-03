@@ -1,0 +1,61 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>VisualContent.AutoConfigure Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="AutoConfigure method" />
+    <meta name="System.Keywords" content="VisualContent.AutoConfigure method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Application.Visuals.VisualContent.AutoConfigure" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Application.Visuals.VisualContent.AutoConfigure" />
+    <meta name="Description" content="Configures a newly created visual with reasonable default values given the current data set." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Application.Visuals" />
+    <meta name="file" content="M_Spotfire_Dxp_Application_Visuals_VisualContent_AutoConfigure" />
+    <meta name="guid" content="M_Spotfire_Dxp_Application_Visuals_VisualContent_AutoConfigure" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>VisualContent<span id="LST8537509A_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST8537509A_0?cpp=::|nu=.");</script>AutoConfigure Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 10.10 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">Configures a newly created visual with reasonable default
+            values given the current data set.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Application_Visuals.htm">Spotfire.Dxp.Application.Visuals</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 46.0.14903.4133 (46.0.14903.4133)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">AutoConfigure</span>()</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Exceptions</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><span class="nolink">InvalidOperationException</span></td><td>The node is not attached to the document.</td></tr></table></div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Remarks</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This method is called when a visual is created by the user, but the
+            exact configuration produced is undefined and can change between versions.
+            This method should only be used if you want to mimic the user's action in the application,
+            and it should only be called once. 
+            It implicity calls <a href="M_Spotfire_Dxp_Application_Visuals_VisualContent_ApplyUserPreferences.htm">ApplyUserPreferences<span id="LST8537509A_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST8537509A_1?cs=()|vb=|cpp=()|nu=()|fs=()");</script></a>.<br />
+            Code samples on how to create and configure a visualization are available in Spotfire Technology Network.
+            Additional action needed for the Map Chart: in order to load the default layers (i.e. base map layer) you need to explicitly call <a href="M_Spotfire_Dxp_Application_Visuals_Maps_MapChart_AutoConfigureLayers.htm">AutoConfigureLayers<span id="LST8537509A_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST8537509A_2?cs=()|vb=|cpp=()|nu=()|fs=()");</script></a>.<br /><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Application_Visuals_VisualContent.htm">VisualContent Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Application_Visuals.htm">Spotfire.Dxp.Application.Visuals Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/12/2020.<p><a href="http://www.tibco.com" target="_blank">©2020 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

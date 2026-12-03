@@ -1,0 +1,76 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>ScaleLabels.SetLevelSettings Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="SetLevelSettings method" />
+    <meta name="System.Keywords" content="ScaleLabels.SetLevelSettings method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Application.Visuals.ScaleLabels.SetLevelSettings" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Application.Visuals.ScaleLabels.SetLevelSettings(System.String,Spotfire.Dxp.Framework.DocumentModel.TypeIdentifier)" />
+    <meta name="Description" content="Sets the scale value renderer type for a hierarchy level on a categorical axis." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Application.Visuals" />
+    <meta name="file" content="M_Spotfire_Dxp_Application_Visuals_ScaleLabels_SetLevelSettings" />
+    <meta name="guid" content="M_Spotfire_Dxp_Application_Visuals_ScaleLabels_SetLevelSettings" />
+    
+    <link type="text/css" rel="stylesheet" href="../styles/highlight.css" />
+    <script type="text/javascript" src="../scripts/highlight.js"> </script>
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>ScaleLabels<span id="LSTEC9D0532_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEC9D0532_0?cpp=::|nu=.");</script>SetLevelSettings Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 10.10 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Sets the scale value renderer type for a hierarchy level on a categorical axis.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Application_Visuals.htm">Spotfire.Dxp.Application.Visuals</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 46.0.14903.4133 (46.0.14903.4133)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">void</span> <span class="identifier">SetLevelSettings</span>(
+	<span class="identifier">string</span> <span class="parameter">expressionDisplayName</span>,
+	<span class="identifier">TypeIdentifier</span> <span class="parameter">typeId</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">expressionDisplayName</span></dt><dd>Type: <span class="nolink">System<span id="LSTEC9D0532_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEC9D0532_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />The display name of the expression to be rendered.</dd><dt><span class="parameter">typeId</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Framework_DocumentModel_TypeIdentifier.htm">Spotfire.Dxp.Framework.DocumentModel<span id="LSTEC9D0532_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEC9D0532_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>TypeIdentifier</a><br />The type id for the renderer.</dd></dl><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Remarks</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>This feature will only have effect on the following axes: Bar chart x axis,
+            Line chart x axis, Combination Chart x axis, Scatter plot x and y axes and Heat map x 
+            and y axes, and Cross Table horizontal and vertical axes. For the Cross Table the size
+            can not be set via this API. Instead use the setters for cell and header size avaiable 
+            on the Cross Table plot itself. For the case when the axis can be both continuous and 
+            categorical, the feature will only have effect when the axis is in categorical mode.
+            <div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Examples</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            The way to set a renderer and interact with its settings, assuming that there is an expression
+            with display name "Images" on the current axis, is as follows:
+            <div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACABA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACABA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACABA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve">axis.ScaleLabels.SetLevelSettings(<span class="highlight-literal">"Images"</span>, ValueRendererTypeIdentifiers.BitmapRenderer);
+axis.ScaleLabels[<span class="highlight-literal">"Images"</span>].Size = <span class="highlight-number">40</span>;</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACABA");</script>
+            and in a more complicated case where the developer needs to use a custom renderer
+            and also interact with its settings:
+            <div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EAAABA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EAAABA');return false;" title="Copy">Copy</a></div></div><div id="ID0EAAABA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve">axis.ScaleLabels.SetLevelSettings(<span class="highlight-literal">"Images"</span>, MyValueRendererTypeIdentifiers.MyValueRenderer);
+axis.ScaleLabels[<span class="highlight-literal">"Images"</span>].Size = <span class="highlight-number">40</span>;
+MyValueRendererSettings mySettings = 
+   (MyValueRendererSettings)axis.ScaleLabels[<span class="highlight-literal">"Images"</span>].RendererSettings;
+mySettings.MyBestProperty = <span class="highlight-literal">"Good"</span>;</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EAAABA");</script><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Application_Visuals_ScaleLabels.htm">ScaleLabels Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Application_Visuals.htm">Spotfire.Dxp.Application.Visuals Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/12/2020.<p><a href="http://www.tibco.com" target="_blank">©2020 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

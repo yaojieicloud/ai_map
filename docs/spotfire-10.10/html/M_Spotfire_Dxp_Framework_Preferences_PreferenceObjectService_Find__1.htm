@@ -1,0 +1,86 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>PreferenceObjectService.Find(T) Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="Find%3CT%3E method" />
+    <meta name="System.Keywords" content="Find(Of T) method" />
+    <meta name="System.Keywords" content="PreferenceObjectService.Find%3CT%3E method" />
+    <meta name="System.Keywords" content="PreferenceObjectService.Find(Of T) method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Framework.Preferences.PreferenceObjectService.Find``1" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Framework.Preferences.PreferenceObjectService.Find``1(System.String,``0,Spotfire.Dxp.Framework.Preferences.PreferenceObjectIdentifier)" />
+    <meta name="Description" content="Finds the one and only in the class defined by that has the same value as and the id as . If no such object is not found, the first object in the class that has the same value as T will be returned even if it doesn't have the same id as ." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.Preferences" />
+    <meta name="file" content="M_Spotfire_Dxp_Framework_Preferences_PreferenceObjectService_Find__1" />
+    <meta name="guid" content="M_Spotfire_Dxp_Framework_Preferences_PreferenceObjectService_Find__1" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>PreferenceObjectService<span id="LSTEB086D48_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEB086D48_0?cpp=::|nu=.");</script>Find<span id="LSTEB086D48_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEB086D48_1?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script><span class="typeparameter">T</span><span id="LSTEB086D48_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEB086D48_2?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script> Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 10.10 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Finds the one and only <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObject_1.htm">PreferenceObject<span id="LSTEB086D48_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEB086D48_3?cs=&lt;|vb=(Of |cpp=&lt;|nu=(|fs=&lt;'");</script>T<span id="LSTEB086D48_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEB086D48_4?cs=&gt;|vb=)|cpp=&gt;|nu=)|fs=&gt;");</script></a> in the class 
+            defined by <span class="parameter">className</span> that has the same value as
+            <span class="parameter">value</span> and the id as <span class="parameter">objectId</span>. If
+            no such object is not found, the first object in the class that has
+            the same value as T will be returned even if it 
+            doesn't have the same id as <span class="parameter">objectId</span>. If no object with 
+            the same value as T is found, a default object
+            defined for the class will be returned.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Framework_Preferences.htm">Spotfire.Dxp.Framework.Preferences</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 46.0.14903.4133 (46.0.14903.4133)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">PreferenceObjectIdentifier</span> <span class="identifier">Find</span>&lt;T&gt;(
+	<span class="identifier">string</span> <span class="parameter">className</span>,
+	T <span class="parameter">value</span>,
+	<span class="identifier">PreferenceObjectIdentifier</span> <span class="parameter">objectId</span>
+)
+</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">className</span></dt><dd>Type: <span class="nolink">System<span id="LSTEB086D48_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEB086D48_5?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>String</span><br />
+            The name of the preference class for which the object will be found.
+            </dd><dt><span class="parameter">value</span></dt><dd>Type: <span class="selflink"><span class="typeparameter">T</span></span><br />
+            The value of the preference object to compare with.
+            </dd><dt><span class="parameter">objectId</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectIdentifier.htm">Spotfire.Dxp.Framework.Preferences<span id="LSTEB086D48_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LSTEB086D48_6?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>PreferenceObjectIdentifier</a><br />
+            The id of the preference object to compare with.
+            </dd></dl><h4 class="subHeading">Type Parameters</h4><dl><dt><span class="parameter">T</span></dt><dd>
+            The type of the preference value for this preference object.
+            </dd></dl><h4 class="subHeading">Return Value</h4>Type: <a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectIdentifier.htm">PreferenceObjectIdentifier</a><br />
+            The preference object that match the class, value and id
+            given by <span class="parameter">className</span>, <span class="parameter">value</span>,
+            and <span class="parameter">objectId</span>. If no exact match is found, a best match
+            is performed (see above).
+            <div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Exceptions</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="tableSection"><table><tr><th class="ps_exceptionNameColumn">Exception</th><th class="ps_exceptionConditionColumn">Condition</th></tr><tr><td><span class="nolink">ArgumentNullException</span></td><td>If
+            <span class="parameter">value</span>, <span class="parameter">className</span> or
+            <span class="parameter">objectId</span> is <span class="code">null</span>.</td></tr><tr><td><span class="nolink">ArgumentException</span></td><td>If <span class="parameter">className</span>
+            is an empty string, if the preference class is not defined, or if
+            T is of wrong type.
+            </td></tr></table></div><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Framework_Preferences_PreferenceObjectService.htm">PreferenceObjectService Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Framework_Preferences.htm">Spotfire.Dxp.Framework.Preferences Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/12/2020.<p><a href="http://www.tibco.com" target="_blank">©2020 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

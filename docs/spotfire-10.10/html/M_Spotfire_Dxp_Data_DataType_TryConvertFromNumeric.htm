@@ -1,0 +1,59 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>DataType.TryConvertFromNumeric Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="TryConvertFromNumeric method" />
+    <meta name="System.Keywords" content="DataType.TryConvertFromNumeric method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Data.DataType.TryConvertFromNumeric" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Data.DataType.TryConvertFromNumeric(System.Double,System.Object@,Spotfire.Dxp.Data.DataType)" />
+    <meta name="Description" content="Converts a value from a numeric (double) representation, to the value representation defined by ." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Data" />
+    <meta name="file" content="M_Spotfire_Dxp_Data_DataType_TryConvertFromNumeric" />
+    <meta name="guid" content="M_Spotfire_Dxp_Data_DataType_TryConvertFromNumeric" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>DataType<span id="LST77D03F75_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST77D03F75_0?cpp=::|nu=.");</script>TryConvertFromNumeric Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 10.10 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Converts a value from a numeric (<span class="code">double</span>) representation, to the value representation
+            defined by <span class="parameter">dataType</span>.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Data.htm">Spotfire.Dxp.Data</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Data (in Spotfire.Dxp.Data.dll) Version: 46.0.14903.4133 (46.0.14903.4133)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="keyword">static</span> <span class="identifier">bool</span> <span class="identifier">TryConvertFromNumeric</span>(
+	<span class="identifier">double</span> <span class="parameter">numericValue</span>,
+	<span class="keyword">out</span> <span class="identifier">Object</span> <span class="parameter">value</span>,
+	<span class="identifier">DataType</span> <span class="parameter">dataType</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">numericValue</span></dt><dd>Type: <span class="nolink">System<span id="LST77D03F75_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST77D03F75_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Double</span><br />A numeric value.</dd><dt><span class="parameter">value</span></dt><dd>Type: <span class="nolink">System<span id="LST77D03F75_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST77D03F75_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>Object</span><span id="LST77D03F75_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST77D03F75_3?cpp=%");</script><br />The converted value.</dd><dt><span class="parameter">dataType</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Data_DataType.htm">Spotfire.Dxp.Data<span id="LST77D03F75_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST77D03F75_4?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>DataType</a><br />A data type that determines the type of the converted value.</dd></dl><h4 class="subHeading">Return Value</h4>Type: <span class="nolink">Boolean</span><br /><span class="code">true</span> if conversion was possible; otherwise <span class="code">false</span>.<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Data_DataType.htm">DataType Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Data.htm">Spotfire.Dxp.Data Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/12/2020.<p><a href="http://www.tibco.com" target="_blank">©2020 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

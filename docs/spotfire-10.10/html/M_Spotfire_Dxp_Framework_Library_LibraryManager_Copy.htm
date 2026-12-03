@@ -1,0 +1,63 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>LibraryManager.Copy Method </title>
+    <meta name="Language" content="en-us" />
+    <meta name="System.Keywords" content="Copy method" />
+    <meta name="System.Keywords" content="LibraryManager.Copy method" />
+    <meta name="Microsoft.Help.F1" content="Spotfire.Dxp.Framework.Library.LibraryManager.Copy" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Framework.Library.LibraryManager.Copy(System.Collections.Generic.IEnumerable{Spotfire.Dxp.Framework.Library.LibraryItem},Spotfire.Dxp.Framework.Library.LibraryItem,Spotfire.Dxp.Framework.Library.LibraryManager.ConflictResolution)" />
+    <meta name="Description" content="Copy one or more library items to the specified folder. If an item to copy is a folder, all contained items and folders are included. The items and any descendants will all be given new IDs." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.Library" />
+    <meta name="file" content="M_Spotfire_Dxp_Framework_Library_LibraryManager_Copy" />
+    <meta name="guid" content="M_Spotfire_Dxp_Framework_Library_LibraryManager_Copy" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>LibraryManager<span id="LST1DDE808C_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_0?cpp=::|nu=.");</script>Copy Method </h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 10.10 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">Copy one or more library items to the specified folder.
+            If an item to copy is a folder, all contained items and folders are included.
+            The items and any descendants will all be given new IDs.
+            All ancestors will also be updated with a new "Updated By Principal" and "Updated Timestamp".
+            If an error occurs all changes will be rolled back.</div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Framework_Library.htm">Spotfire.Dxp.Framework.Library</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 46.0.14903.4133 (46.0.14903.4133)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">public</span> <span class="identifier">LibraryItemCollection</span> <span class="identifier">Copy</span>(
+	<span class="identifier">IEnumerable</span>&lt;<span class="identifier">LibraryItem</span>&gt; <span class="parameter">itemsToCopy</span>,
+	<span class="identifier">LibraryItem</span> <span class="parameter">folderToCopyItemsTo</span>,
+	<span class="identifier">LibraryManager<span id="LST1DDE808C_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>ConflictResolution</span> <span class="parameter">conflictResolution</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">itemsToCopy</span></dt><dd>Type: <span class="nolink">System.Collections.Generic<span id="LST1DDE808C_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>IEnumerable</span><span id="LST1DDE808C_3"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_3?cs=&lt;|vb=(Of |cpp=&lt;|fs=&lt;'|nu=(");</script><a href="T_Spotfire_Dxp_Framework_Library_LibraryItem.htm">LibraryItem</a><span id="LST1DDE808C_4"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_4?cs=&gt;|vb=)|cpp=&gt;|fs=&gt;|nu=)");</script><br />The items to copy.
+            Use <a href="M_Spotfire_Dxp_Framework_Library_LibraryManager_TryGetItem_1.htm">TryGetItem(String, LibraryItemType, LibraryItem<span id="LST1DDE808C_5"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_5?cpp=%");</script>, <span id="LST1DDE808C_6"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_6?cpp=array&lt;");</script>LibraryItemRetrievalOption<span id="LST1DDE808C_7"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_7?cpp=&gt;|cs=[]|vb=()|nu=[]|fs=[]");</script>)</a>,
+            <a href="M_Spotfire_Dxp_Framework_Library_LibraryManager_TryGetItem.htm">TryGetItem(Guid, LibraryItem<span id="LST1DDE808C_8"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_8?cpp=%");</script>, <span id="LST1DDE808C_9"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_9?cpp=array&lt;");</script>LibraryItemRetrievalOption<span id="LST1DDE808C_10"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_10?cpp=&gt;|cs=[]|vb=()|nu=[]|fs=[]");</script>)</a> or
+            <a href="M_Spotfire_Dxp_Framework_Library_LibraryManager_Search.htm">Search(String, <span id="LST1DDE808C_11"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_11?cpp=array&lt;");</script>LibraryItemRetrievalOption<span id="LST1DDE808C_12"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_12?cpp=&gt;|cs=[]|vb=()|nu=[]|fs=[]");</script>)</a> to retrieve the items.</dd><dt><span class="parameter">folderToCopyItemsTo</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Framework_Library_LibraryItem.htm">Spotfire.Dxp.Framework.Library<span id="LST1DDE808C_13"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_13?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>LibraryItem</a><br />The folder to copy the items to.</dd><dt><span class="parameter">conflictResolution</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Framework_Library_LibraryManager_ConflictResolution.htm">Spotfire.Dxp.Framework.Library<span id="LST1DDE808C_14"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_14?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>LibraryManager<span id="LST1DDE808C_15"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST1DDE808C_15?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>ConflictResolution</a><br />The conflict resolution to use when items with the same name exists in the destination folder.</dd></dl><h4 class="subHeading">Return Value</h4>Type: <a href="T_Spotfire_Dxp_Framework_Library_LibraryItemCollection.htm">LibraryItemCollection</a><br />The items copied to the new folder.<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Framework_Library_LibraryManager.htm">LibraryManager Class</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Framework_Library.htm">Spotfire.Dxp.Framework.Library Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/12/2020.<p><a href="http://www.tibco.com" target="_blank">©2020 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>

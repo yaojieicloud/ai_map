@@ -1,0 +1,70 @@
+# DefaultVisualizationSubset Class
+
+| DefaultVisualizationSubset Class | TIBCO Spotfire 10.10 API Reference |
+| --- | --- |
+Represents one of the default subsets in a visualization. Objects of this class cannot be directly instantiated,
+
+            but they can be accessed through one of the following properties on[VisualizationSubsetCollection](T_Spotfire_Dxp_Application_Visuals_VisualizationSubsetCollection.md):[Default](P_Spotfire_Dxp_Application_Visuals_VisualizationSubsetCollection_Default.md),[DefaultComplement](P_Spotfire_Dxp_Application_Visuals_VisualizationSubsetCollection_DefaultComplement.md),[All](P_Spotfire_Dxp_Application_Visuals_VisualizationSubsetCollection_All.md).
+## Inheritance Hierarchy
+
+---
+SystemObjectNode[Spotfire.Dxp.Framework.DocumentModelDocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md)[Spotfire.Dxp.Application.VisualsVisualizationSubset](T_Spotfire_Dxp_Application_Visuals_VisualizationSubset.md)Spotfire.Dxp.Application.VisualsDefaultVisualizationSubsetNamespace:[Spotfire.Dxp.Application.Visuals](N_Spotfire_Dxp_Application_Visuals.md)Assembly:Spotfire.Dxp.Application (in Spotfire.Dxp.Application.dll) Version: 46.0.14903.4133 (46.0.14903.4133)
+## Syntax
+
+---
+C#
+```csharp
+[SerializableAttribute] [PersistenceVersionAttribute(12, 0)] public sealed class DefaultVisualizationSubset : VisualizationSubset
+```
+
+The DefaultVisualizationSubset type exposes the following members.
+
+## Properties
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [Context](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Context.md) | Gets the context of this node.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [DisplayName](P_Spotfire_Dxp_Application_Visuals_VisualizationSubset_DisplayName.md) | Gets the display name. If ManualDisplayName is not null or empty, it is returned. Otherwise an automatically generated name is returned.(Inherited from[VisualizationSubset](T_Spotfire_Dxp_Application_Visuals_VisualizationSubset.md).) |
+|   | [Enabled](P_Spotfire_Dxp_Application_Visuals_VisualizationSubset_Enabled.md) | Gets or sets a value indicating whether this VisualizationSubset is enabled.(Inherited from[VisualizationSubset](T_Spotfire_Dxp_Application_Visuals_VisualizationSubset.md).) |
+|   | [Interactive](P_Spotfire_Dxp_Application_Visuals_VisualizationSubset_Interactive.md) | Gets or sets a value indicating whether this VisualizationSubset is interactive. That is, if is should participate in marking and highlighting operations.(Inherited from[VisualizationSubset](T_Spotfire_Dxp_Application_Visuals_VisualizationSubset.md).) |
+|   | [IsAttached](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_IsAttached.md) | Gets a value indicating whether this node is attached.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ManualDisplayName](P_Spotfire_Dxp_Application_Visuals_VisualizationSubset_ManualDisplayName.md) | Gets or sets the manual display name. If this property is not null or an empty string, it will be used as the value for the DisplayName property.(Inherited from[VisualizationSubset](T_Spotfire_Dxp_Application_Visuals_VisualizationSubset.md).) |
+|   | [Transactions](P_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Transactions.md) | Gets a collection of methods for executing transactions on the document.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+Top
+## Methods
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | GetType | Gets the Type of the current instance.(Inherited fromObject.) |
+|   | ToString | Returns a string that represents the current object.(Inherited fromObject.) |
+Top
+## Explicit Interface Implementations
+
+---
+
+|   | Name | Description |
+| --- | --- | --- |
+|   | [INodeContextGetAncestorT](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_INodeContext_GetAncestor__1.md) | Implements GetAncestorT.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [INodeContextGetServiceT](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_INodeContext_GetService__1.md) | Implements GetServiceT.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [INodeContextIsDescendantOf](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_INodeContext_IsDescendantOf.md) | Implements IsDescendantOf(DocumentNode).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsBeginAggregatedTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_BeginAggregatedTransaction.md) | Implements BeginAggregatedTransaction.(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsExecuteInvisibleTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_ExecuteInvisibleTransaction.md) | Implements ExecuteInvisibleTransaction(Executor).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsExecuteStickyTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_ExecuteStickyTransaction.md) | Implements ExecuteStickyTransaction(Guid, Executor).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+|   | [ITransactionsExecuteTransaction](M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_Spotfire_Dxp_Framework_DocumentModel_ITransactions_ExecuteTransaction.md) | Implements ExecuteTransaction(Executor).(Inherited from[DocumentNode](T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.md).) |
+Top
+## Version Information
+
+---
+
+##### 
+Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11
+## See Also
+
+---
+
+##### Reference
+[Spotfire.Dxp.Application.Visuals Namespace](N_Spotfire_Dxp_Application_Visuals.md)

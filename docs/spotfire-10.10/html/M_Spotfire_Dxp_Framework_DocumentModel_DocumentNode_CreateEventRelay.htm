@@ -1,0 +1,61 @@
+﻿<html>
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <link rel="shortcut icon" href="../icons/favicon.ico" />
+    <style type="text/css">.OH_CodeSnippetContainerTabLeftActive, .OH_CodeSnippetContainerTabLeft,.OH_CodeSnippetContainerTabLeftDisabled { }.OH_CodeSnippetContainerTabRightActive, .OH_CodeSnippetContainerTabRight,.OH_CodeSnippetContainerTabRightDisabled { }.OH_footer { }</style>
+    <link rel="stylesheet" type="text/css" href="../styles/branding.css" />
+    <link rel="stylesheet" type="text/css" href="../styles/branding-en-US.css" />
+    <script type="text/javascript" src="../scripts/branding.js"> </script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>DocumentNode.CreateEventRelay Method (PropertyName, StatelessDependencyDeclarer)</title>
+    <meta name="Language" content="en-us" />
+    <meta name="Microsoft.Help.Id" content="M:Spotfire.Dxp.Framework.DocumentModel.DocumentNode.CreateEventRelay(Spotfire.Dxp.Framework.DocumentModel.PropertyName,Spotfire.Dxp.Framework.DocumentModel.StatelessDependencyDeclarer)" />
+    <meta name="Description" content="Creates an event relay. An event relay is a property in the document model which propagates event. An event is raised for the event relay whenever when the trigger returned by the specified fires." />
+    <meta name="Microsoft.Help.ContentType" content="Reference" />
+    <meta name="BrandingAware" content="true" />
+    
+    <meta name="container" content="Spotfire.Dxp.Framework.DocumentModel" />
+    <meta name="file" content="M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_CreateEventRelay" />
+    <meta name="guid" content="M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_CreateEventRelay" />
+    
+    <script type="text/javascript" src="../scripts/clipboard.min.js"></script>
+  </head>
+  <body onload="OnLoad('cs')">
+    <input type="hidden" id="userDataCache" class="userDataStyle" />
+    <div class="OH_outerDiv">
+      <div class="OH_outerContent">
+        <table class="TitleTable">
+          <tr>
+            <td class="OH_tdTitleColumn">
+              <h1>DocumentNode<span id="LST984164ED_0"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST984164ED_0?cpp=::|nu=.");</script>CreateEventRelay Method (PropertyName, StatelessDependencyDeclarer)</h1>
+            </td>
+            <td class="OH_tdRunningTitleColumn">TIBCO Spotfire 10.10 API Reference</td>
+          </tr>
+        </table>
+        <div id="mainSection">
+          <div id="mainBody">
+            <span class="introStyle">
+              <span style="background-color:#FFFFFF; font-size:0px;"></span>
+            </span> <div class="summary">
+            Creates an event relay. An event relay is a property in the document model 
+            which propagates event.
+            
+            An event is raised for the event relay whenever when the trigger returned by the 
+            specified <span class="parameter">dependencyDeclarer</span> fires.
+            </div><p> </p>
+    <strong>Namespace:</strong> 
+   <a href="N_Spotfire_Dxp_Framework_DocumentModel.htm">Spotfire.Dxp.Framework.DocumentModel</a><br />
+    <strong>Assembly:</strong>
+   Spotfire.Dxp.Framework (in Spotfire.Dxp.Framework.dll) Version: 46.0.14903.4133 (46.0.14903.4133)<div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Syntax</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><div class="OH_CodeSnippetContainer"><div class="OH_CodeSnippetContainerTabs"><div class="OH_CodeSnippetContainerTabLeftActive" id="ID0EACA_tabimgleft"> </div><div id="ID0EACA_tab1" class="OH_CodeSnippetContainerTabSolo">C#</div><div class="OH_CodeSnippetContainerTabRightActive" id="ID0EACA_tabimgright"> </div></div><div class="OH_CodeSnippetContainerCodeCollection"><div class="OH_CodeSnippetToolBar"><div class="OH_CodeSnippetToolBarText"><a id="ID0EACA_copyCode" href="#" class="OH_copyCodeSnippet" onclick="javascript:CopyToClipboard('ID0EACA');return false;" title="Copy">Copy</a></div></div><div id="ID0EACA_code_Div1" class="OH_CodeSnippetContainerCode" style="display: block"><pre xml:space="preserve"><span class="keyword">protected</span> <span class="keyword">void</span> <span class="identifier">CreateEventRelay</span>(
+	<span class="identifier">PropertyName</span> <span class="parameter">propertyName</span>,
+	<span class="identifier">StatelessDependencyDeclarer</span> <span class="parameter">dependencyDeclarer</span>
+)</pre></div></div></div><script type="text/javascript">AddLanguageTabSet("ID0EACA");</script><h4 class="subHeading">Parameters</h4><dl><dt><span class="parameter">propertyName</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Framework_DocumentModel_PropertyName.htm">Spotfire.Dxp.Framework.DocumentModel<span id="LST984164ED_1"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST984164ED_1?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>PropertyName</a><br />The name of the property.</dd><dt><span class="parameter">dependencyDeclarer</span></dt><dd>Type: <a href="T_Spotfire_Dxp_Framework_DocumentModel_StatelessDependencyDeclarer.htm">Spotfire.Dxp.Framework.DocumentModel<span id="LST984164ED_2"></span><script type="text/javascript">AddLanguageSpecificTextSet("LST984164ED_2?cs=.|vb=.|cpp=::|nu=.|fs=.");</script>StatelessDependencyDeclarer</a><br />A delegate that declares the properties that the created event relay depends on.</dd></dl><div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Remarks</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div>
+            This method is the same as calling <a href="M_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_CreateEventRelay_1.htm">CreateEventRelay(PropertyName, StatelessDependencyDeclarer, EventRelayMode)</a>
+            and passing <a href="T_Spotfire_Dxp_Framework_DocumentModel_EventRelayMode.htm">PropagateEventsInAffectedViews</a> as the event relay mode.
+            <div class="OH_CollapsibleAreaRegion"><div class="OH_regiontitle">Version Information</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading"> </h4>Supported in: 10.10, 10.9, 10.8, 10.7, 10.6, 10.5, 10.4, 10.3, 10.2, 10.1, 10.0, 7.14, 7.13, 7.12, 7.11<br /><div class="OH_CollapsibleAreaRegion" id="seeAlsoSection"><div class="OH_regiontitle">See Also</div><div class="OH_CollapsibleArea_HrDiv"><hr class="OH_CollapsibleArea_Hr" /></div></div><div class="OH_clear"> </div><h4 class="subHeading">Reference</h4><div class="seeAlsoStyle"><a href="T_Spotfire_Dxp_Framework_DocumentModel_DocumentNode.htm">DocumentNode Class</a></div><div class="seeAlsoStyle"><a href="Overload_Spotfire_Dxp_Framework_DocumentModel_DocumentNode_CreateEventRelay.htm">CreateEventRelay Overload</a></div><div class="seeAlsoStyle"><a href="N_Spotfire_Dxp_Framework_DocumentModel.htm">Spotfire.Dxp.Framework.DocumentModel Namespace</a></div></div>
+        </div>
+      </div>
+    </div>
+    <div id="OH_footer" class="OH_footer">Built: 06/12/2020.<p><a href="http://www.tibco.com" target="_blank">©2020 TIBCO. All Rights Reserved.</a></p> </div>
+  </body>
+</html>
